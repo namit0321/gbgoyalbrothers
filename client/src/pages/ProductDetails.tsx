@@ -244,26 +244,37 @@ Thank you.`
         </div>
         </section>
 
-      {showImage && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6"
-          onClick={() => setShowImage(false)}
-        >
-          <button
-            className="absolute right-6 top-6 rounded-full bg-white p-2 shadow-lg"
-          >
-            <X className="h-6 w-6" />
-          </button>
+     {showImage && (
+  <div
+    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+    onClick={() => setShowImage(false)}
+    role="dialog"
+    aria-modal="true"
+    aria-label={`${product.name} enlarged image`}
+  >
+    {/* Close Button */}
+    <button
+      type="button"
+      aria-label="Close enlarged product image"
+      onClick={() => setShowImage(false)}
+      className="absolute right-5 top-5 z-10 rounded-full bg-white p-3 text-slate-900 shadow-xl transition hover:scale-110 hover:bg-slate-100"
+    >
+      <X
+        className="h-6 w-6"
+        aria-hidden="true"
+      />
+    </button>
 
-          <img
-            src={product.image}
-            alt={product.name}
-            className="max-h-[90vh] max-w-[90vw] rounded-2xl bg-white p-6 object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
-
+    {/* Enlarged Image */}
+    <img
+      src={product.image}
+      alt={product.name}
+      onClick={(e) => e.stopPropagation()}
+      className="max-h-[90vh] max-w-[95vw] rounded-2xl bg-white p-4 object-contain shadow-2xl md:max-w-[85vw] md:p-6"
+    />
+  </div>
+     )}
+     
     </MainLayout>
   );
 }
