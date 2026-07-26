@@ -8,6 +8,12 @@ import { Button } from "@/components/ui/button";
 export default function ProductDetails() {
   const { id } = useParams();
   const [showImage, setShowImage] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const closeImage = () => {
+  setShowImage(false);
+  setIsZoomed(false);
+};
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -246,34 +252,38 @@ Thank you.`
 
      {showImage && (
   <div
-    className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-    onClick={() => setShowImage(false)}
+    className="fixed inset-0 z-[9999] overflow-auto bg-black/90 backdrop-blur-sm"
+    onClick={closeImage}
     role="dialog"
     aria-modal="true"
     aria-label={`${product.name} enlarged image`}
   >
-    {/* Close Button */}
     <button
       type="button"
       aria-label="Close enlarged product image"
-      onClick={() => setShowImage(false)}
-      className="absolute right-5 top-5 z-10 rounded-full bg-white p-3 text-slate-900 shadow-xl transition hover:scale-110 hover:bg-slate-100"
+      onClick={closeImage}
+      className="fixed right-5 top-5 z-20 rounded-full bg-white p-3 text-slate-900 shadow-xl transition hover:scale-110 hover:bg-slate-100"
     >
-      <X
-        className="h-6 w-6"
-        aria-hidden="true"
-      />
+      <X className="h-6 w-6" aria-hidden="true" />
     </button>
 
-    {/* Enlarged Image */}
-    <img
-      src={product.image}
-      alt={product.name}
-      onClick={(e) => e.stopPropagation()}
-      className="max-h-[90vh] max-w-[95vw] rounded-2xl bg-white p-4 object-contain shadow-2xl md:max-w-[85vw] md:p-6"
-    />
+    <div className="flex min-h-screen min-w-full items-center justify-center p-6">
+      <img
+        src={product.image}
+        alt={product.name}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsZoomed(!isZoomed);
+        }}
+        className={`rounded-2xl bg-white object-contain shadow-2xl transition-transform duration-300 ${
+          isZoomed
+            ? "max-w-none cursor-zoom-out scale-[2]"
+            : "max-h-[90vh] max-w-[90vw] cursor-zoom-in"
+        }`}
+      />
+    </div>
   </div>
-     )}
+)}
      
     </MainLayout>
   );
