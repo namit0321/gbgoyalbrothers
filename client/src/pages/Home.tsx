@@ -6,6 +6,7 @@ import FeaturedProducts from "../components/home/FeaturedProducts";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import Industries from "../components/home/Industries";
 import CTA from "../components/home/CTA";
+import PromoBanner from "../components/home/PromoBanner";
 
 export default function Home() {
   return (
@@ -68,9 +69,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Homepage Sections */}
-      <Categories />
-      <FeaturedProducts />
+    {/* Homepage Sections */}
+<PromoBanner />
+<Categories />
+<FeaturedProducts />
       <WhyChooseUs />
       <Industries />
       <CTA />
