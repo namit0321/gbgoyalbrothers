@@ -8,24 +8,30 @@ export default function Quote() {
 
   const productName = searchParams.get("product") || "";
 
-  const [form, setForm] = useState({
-    company: "",
-    person: "",
-    mobile: "",
-    email: "",
-    product: productName,
-    quantity: "",
-    message: "",
-  });
+ const [form, setForm] = useState({
+  company: "",
+  person: "",
+  mobile: "",
+  email: "",
+  product: productName,
+  quantity: "",
+  requestPhotos: false,
+  message: "",
+});
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-  };
+  e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+) => {
+  const { name, value } = e.target;
+
+  setForm({
+    ...form,
+    [name]:
+      e.target instanceof HTMLInputElement && e.target.type === "checkbox"
+        ? e.target.checked
+        : value,
+  });
+};
 
   const handleSubmit = () => {
     const whatsappMessage = encodeURIComponent(
@@ -44,6 +50,8 @@ export default function Quote() {
 📦 Product Required: ${form.product}
 
 🔢 Quantity: ${form.quantity}
+
+📸 More Product Photos Required: ${form.requestPhotos ? "Yes" : "No"}
 
 📝 Message:
 ${form.message}`
@@ -180,6 +188,29 @@ ${form.message}`
                 className="w-full rounded-xl border p-4 outline-none focus:border-blue-700"
               />
             </div>
+
+            <div>
+  <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-blue-300 hover:bg-blue-50/50">
+    <input
+      type="checkbox"
+      name="requestPhotos"
+      checked={form.requestPhotos}
+      onChange={handleChange}
+      className="mt-1 h-5 w-5 cursor-pointer accent-blue-700"
+    />
+
+    <div>
+      <p className="font-bold text-slate-900">
+        Request More Product Photos
+      </p>
+
+      <p className="mt-1 text-sm leading-6 text-slate-500">
+        Select this option if you would like additional images of the
+        product before placing your order.
+      </p>
+    </div>
+  </label>
+</div>
 
             <div>
               <label className="mb-2 block font-semibold">
