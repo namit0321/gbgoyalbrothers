@@ -7,7 +7,6 @@ import FeaturedProducts from "../components/home/FeaturedProducts";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import Industries from "../components/home/Industries";
 import CTA from "../components/home/CTA";
-import PromoBanner from "../components/home/PromoBanner";
 import BrandMarquee from "../components/home/BrandMarquee";
 import { products } from "@/data/products";
 import { site } from "@/lib/site";
@@ -162,7 +161,6 @@ export default function Home() {
 
       {/* Homepage Sections */}
       <BrandMarquee />
-      <PromoBanner />
       <Categories />
       <FeaturedProducts />
       <WhyChooseUs />
