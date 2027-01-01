@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const serverDir = join(root, "dist-server");
 
-const { render, allPaths, seoFor, headHtml, absoluteUrl, SITE_URL } = await import(
+const { render, allPaths, privatePaths, seoFor, headHtml, absoluteUrl, SITE_URL } = await import(
   pathToFileURL(join(serverDir, "entry-server.js")).href
 );
 
@@ -21,7 +21,7 @@ if (!template.includes(START) || !template.includes(END) || !template.includes('
 }
 
 const paths = allPaths();
-for (const path of paths) {
+for (const path of [...paths, ...privatePaths()]) {
   const seo = seoFor(path);
   const appHtml = render(path);
   const html = template

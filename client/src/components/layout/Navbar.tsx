@@ -4,6 +4,7 @@ import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { navLinks, site } from "@/lib/site";
+import CartLink from "@/components/cart/CartLink";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -113,18 +114,23 @@ export default function Navbar() {
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </Button>
+
+          <CartLink />
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(true)}
-          className="border border-neutral-300 bg-white p-2.5 text-black transition hover:bg-neutral-100 lg:hidden"
-        >
-          <Menu aria-hidden="true" className="h-6 w-6" />
-        </button>
+        {/* Mobile: cart and menu buttons */}
+        <div className="flex items-center gap-1 lg:hidden">
+          <CartLink />
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+            className="border border-neutral-300 bg-white p-2.5 text-black transition hover:bg-neutral-100"
+          >
+            <Menu aria-hidden="true" className="h-6 w-6" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

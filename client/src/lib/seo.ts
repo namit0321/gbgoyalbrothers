@@ -5,6 +5,8 @@ import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { site } from "@/lib/site";
 import { categoryList } from "@/lib/catalog";
+import { formatRupees, priceOf } from "@/lib/pricing";
+import { SAMPLE_PRICES } from "@/lib/env";
 
 export const SITE_URL = "https://www.gbgoyalbrothers.com";
 export const DEFAULT_IMAGE = "/images/og-banner.jpg";
@@ -121,10 +123,11 @@ function breadcrumbs(items: { name: string; path: string }[]) {
 
 export function productSeo(product: Product): PageSeo {
   const path = `/products/${product.id}`;
+  const price = priceOf(product, SAMPLE_PRICES);
   return {
     title: `${product.name} | ${product.brand} Wholesale Delhi NCR | Goyal Brothers`,
     description: clip(
-      `${product.name} by ${product.brand}, wholesale and bulk supply across Delhi NCR from Goyal Brothers. ${ensureStop(product.description)} Price on request.`
+      `${product.name} by ${product.brand}, wholesale and bulk supply across Delhi NCR from Goyal Brothers. ${ensureStop(product.description)} ${price !== null ? `${formatRupees(price)}, order online.` : "Price on request."}`
     ),
     path,
     image: product.image,
@@ -140,6 +143,18 @@ export function productSeo(product: Product): PageSeo {
         brand: { "@type": "Brand", name: product.brand },
         category: product.category,
         url: absoluteUrl(path),
+        ...(price !== null
+          ? {
+              offers: {
+                "@type": "Offer",
+                price: price.toFixed(2),
+                priceCurrency: "INR",
+                availability: "https://schema.org/InStock",
+                url: absoluteUrl(path),
+                seller: { "@id": `${SITE_URL}/#business` },
+              },
+            }
+          : {}),
       },
       breadcrumbs([
         { name: "Home", path: "/" },
@@ -229,6 +244,34 @@ const staticPages: Record<string, Omit<PageSeo, "path">> = {
   },
 };
 
+// Pages for shoppers that Google should not list (no sitemap entry, noindex)
+const privatePages: Record<string, Omit<PageSeo, "path">> = {
+  "/cart": {
+    title: "Your Cart | Goyal Brothers",
+    description: staticPages["/"].description,
+    image: DEFAULT_IMAGE,
+    type: "website",
+    jsonLd: [],
+    noindex: true,
+  },
+  "/checkout": {
+    title: "Checkout | Goyal Brothers",
+    description: staticPages["/"].description,
+    image: DEFAULT_IMAGE,
+    type: "website",
+    jsonLd: [],
+    noindex: true,
+  },
+  "/order/success": {
+    title: "Thank You for Your Order | Goyal Brothers",
+    description: staticPages["/"].description,
+    image: DEFAULT_IMAGE,
+    type: "website",
+    jsonLd: [],
+    noindex: true,
+  },
+};
+
 export function seoFor(pathname: string): PageSeo {
   const path = pathname.replace(/\/+$/, "") || "/";
 
@@ -244,7 +287,7 @@ export function seoFor(pathname: string): PageSeo {
     if (category) return categorySeo(category);
   }
 
-  const page = staticPages[path];
+  const page = staticPages[path] ?? privatePages[path];
   if (page) return { ...page, path };
 
   return {
@@ -265,6 +308,11 @@ export function allPaths() {
     ...categoryList.map(categoryPath),
     ...products.map((product) => `/products/${product.id}`),
   ];
+}
+
+// Pages that get their own HTML file but no sitemap entry
+export function privatePaths() {
+  return Object.keys(privatePages);
 }
 
 // ---------- Head tags ----------

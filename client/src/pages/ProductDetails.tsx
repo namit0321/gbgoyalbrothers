@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   Check,
@@ -8,6 +8,8 @@ import {
   Mail,
   MessageCircle,
   Phone,
+  ShoppingBag,
+  Truck,
   X,
 } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
@@ -16,6 +18,10 @@ import { Button } from "@/components/ui/button";
 import ProductCard from "../components/products/ProductCard";
 import { site } from "@/lib/site";
 import { categoryPath } from "@/lib/seo";
+import { formatRupees, priceOf } from "@/lib/pricing";
+import { SAMPLE_PRICES } from "@/lib/env";
+import { cart } from "@/lib/cart";
+import QtyStepper from "@/components/cart/QtyStepper";
 
 const features = [
   "Premium Quality",
@@ -32,6 +38,11 @@ export default function ProductDetails() {
   const { id } = useParams();
   const [showImage, setShowImage] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
+  // Quantity picked on this product page (back to 1 on another product)
+  const [picked, setPicked] = useState({ id: "", qty: 1 });
+  const qty = picked.id === id ? picked.qty : 1;
+  const setQty = (next: number) => setPicked({ id: id ?? "", qty: next });
+  const navigate = useNavigate();
 
   const closeImage = () => {
     setShowImage(false);
@@ -75,6 +86,8 @@ export default function ProductDetails() {
       </MainLayout>
     );
   }
+
+  const price = priceOf(product, SAMPLE_PRICES);
 
   const relatedProducts = products
     .filter((item) => item.category === product.category && item.id !== product.id)
@@ -183,14 +196,53 @@ Thank you.`
                 {product.description}
               </p>
 
+              {/* Price and cart, for products that have a price */}
+              {price !== null && (
+                <div className="mt-8 border border-neutral-200 p-5">
+                  <p className="text-3xl font-black text-black">{formatRupees(price)}</p>
+                  <p className="mt-1 flex items-center gap-2 text-sm text-neutral-500">
+                    <Truck aria-hidden="true" className="h-4 w-4" />
+                    Pay online and get it delivered in Delhi NCR
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <QtyStepper value={qty} onChange={setQty} label={product.name} />
+                    <Button
+                      type="button"
+                      onClick={() => cart.add(product.id, qty)}
+                      className="h-11 flex-1 rounded-none bg-black px-6 text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-neutral-800"
+                    >
+                      <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+                      Add to cart
+                    </Button>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      cart.add(product.id, qty);
+                      navigate("/checkout");
+                    }}
+                    className="mt-3 h-11 w-full rounded-none border-black text-sm font-bold uppercase tracking-[0.15em] text-black"
+                  >
+                    Buy now
+                  </Button>
+                </div>
+              )}
+
               {/* Actions */}
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-black text-base font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800 sm:col-span-2"
+                  className={
+                    price !== null
+                      ? "h-12 rounded-full border border-neutral-300 bg-white text-base font-semibold text-neutral-800 hover:bg-neutral-100 sm:col-span-2"
+                      : "h-12 rounded-full bg-black text-base font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800 sm:col-span-2"
+                  }
                 >
                   <Link to={quoteLink}>
-                    Request Quote
+                    {price !== null ? "Bulk order? Request Quote" : "Request Quote"}
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 </Button>

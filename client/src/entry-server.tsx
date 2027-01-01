@@ -5,7 +5,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 
-export { allPaths, headHtml, seoFor, absoluteUrl, SITE_URL } from "./lib/seo";
+export { allPaths, privatePaths, headHtml, seoFor, absoluteUrl, SITE_URL } from "./lib/seo";
 
 export function render(url: string) {
   return renderToString(

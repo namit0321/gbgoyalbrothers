@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
-import { MessageSquareQuote } from "lucide-react";
+import { MessageSquareQuote, ShoppingBag } from "lucide-react";
 import type { Product } from "../../types/product";
 import { cardImageProps, quoteHref } from "@/lib/catalog";
+import { formatRupees, priceOf } from "@/lib/pricing";
+import { SAMPLE_PRICES } from "@/lib/env";
+import { cart } from "@/lib/cart";
 
 interface ProductCardProps {
   product: Product;
@@ -9,6 +12,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const detailHref = `/products/${product.id}`;
+  const price = priceOf(product, SAMPLE_PRICES);
 
   return (
     <article className="group flex flex-col">
@@ -34,15 +38,26 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
-        {/* Quote button that slides up on hover (desktop) */}
+        {/* Add to cart, or quote when there is no price, slides up on hover (desktop) */}
         <div className="absolute inset-x-0 bottom-0 hidden translate-y-full transition duration-300 group-hover:translate-y-0 group-focus-within:translate-y-0 lg:block">
-          <Link
-            to={quoteHref(product)}
-            className="flex h-11 w-full items-center justify-center gap-2 bg-black text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-neutral-800"
-          >
-            <MessageSquareQuote aria-hidden="true" className="h-4 w-4" />
-            Get quote
-          </Link>
+          {price !== null ? (
+            <button
+              type="button"
+              onClick={() => cart.add(product.id)}
+              className="flex h-11 w-full items-center justify-center gap-2 bg-black text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-neutral-800"
+            >
+              <ShoppingBag aria-hidden="true" className="h-4 w-4" />
+              Add to cart
+            </button>
+          ) : (
+            <Link
+              to={quoteHref(product)}
+              className="flex h-11 w-full items-center justify-center gap-2 bg-black text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-neutral-800"
+            >
+              <MessageSquareQuote aria-hidden="true" className="h-4 w-4" />
+              Get quote
+            </Link>
+          )}
         </div>
       </div>
 
@@ -59,14 +74,30 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
 
         <div className="mt-1.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.1em] text-neutral-600">Price on request</span>
-          <Link
-            to={quoteHref(product)}
-            aria-label={`Get quote for ${product.name}`}
-            className="text-[11px] font-bold uppercase tracking-[0.12em] text-black underline underline-offset-4 lg:hidden"
-          >
-            Quote
-          </Link>
+          {price !== null ? (
+            <>
+              <span className="text-sm font-bold text-black">{formatRupees(price)}</span>
+              <button
+                type="button"
+                onClick={() => cart.add(product.id)}
+                aria-label={`Add ${product.name} to cart`}
+                className="text-[11px] font-bold uppercase tracking-[0.12em] text-black underline underline-offset-4 lg:hidden"
+              >
+                Add
+              </button>
+            </>
+          ) : (
+            <>
+              <span className="text-xs font-semibold uppercase tracking-[0.1em] text-neutral-600">Price on request</span>
+              <Link
+                to={quoteHref(product)}
+                aria-label={`Get quote for ${product.name}`}
+                className="text-[11px] font-bold uppercase tracking-[0.12em] text-black underline underline-offset-4 lg:hidden"
+              >
+                Quote
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </article>

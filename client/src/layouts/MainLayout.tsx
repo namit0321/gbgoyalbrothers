@@ -8,6 +8,8 @@ import FloatingIndiaMart from "../components/layout/FloatingIndiaMart";
 import FloatingMaps from "../components/layout/FloatingMaps";
 import MobileActionBar from "../components/layout/MobileActionBar";
 import AnnouncementBar from "../components/store/AnnouncementBar";
+import AddedToast from "../components/cart/AddedToast";
+import { SAMPLE_PRICES } from "@/lib/env";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -25,6 +27,11 @@ export default function MainLayout({ children }: MainLayoutProps) {
       {/* Main Content */}
       <main className="flex-1 pt-20">
         <AnnouncementBar />
+        {SAMPLE_PRICES && (
+          <p className="bg-amber-100 px-4 py-2 text-center text-xs font-semibold text-amber-900">
+            Test preview: some products have sample prices so you can try the checkout with Razorpay test mode. The live site never shows these.
+          </p>
+        )}
         {children}
       </main>
 
@@ -42,6 +49,8 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
       {/* Footer */}
       <Footer />
+
+      <AddedToast />
     </div>
   );
 }
