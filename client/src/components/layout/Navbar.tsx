@@ -1,208 +1,217 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { navLinks, site } from "@/lib/site";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:h-24 md:px-6">
+  const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
+  // Close the mobile menu whenever the page changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  // Add a shadow once the page is scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Stop the page behind the mobile menu from scrolling, and close on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b bg-white/80 backdrop-blur-xl transition-shadow duration-300",
+        scrolled
+          ? "border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
+          : "border-transparent"
+      )}
+    >
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex min-w-0 items-center gap-3">
           <img
             src="/images/logo.png"
             alt="GB Goyal Brothers"
-            className="h-14 w-14 object-contain md:h-20 md:w-20"
+            width={56}
+            height={56}
+            className="h-12 w-12 shrink-0 object-contain md:h-14 md:w-14"
           />
 
-          <div>
-            <h1 className="text-lg font-extrabold leading-none text-blue-800 md:text-3xl">
+          <div className="min-w-0">
+            <p className="truncate text-base font-extrabold leading-none tracking-tight text-blue-800 sm:text-lg md:text-xl">
               GB GOYAL BROTHERS
-            </h1>
+            </p>
 
-            <p className="mt-1 hidden text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 md:block">
+            <p className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-500 sm:block">
               A UNIT OF DISTRIBUTIONS
             </p>
           </div>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-10 lg:flex">
-          <Link to="/" className="font-semibold text-slate-700 hover:text-blue-700">
-            Home
-          </Link>
-
-          <Link to="/products" className="font-semibold text-slate-700 hover:text-blue-700">
-            Products
-          </Link>
-
-          <Link to="/about" className="font-semibold text-slate-700 hover:text-blue-700">
-            About
-          </Link>
-
-          <Link to="/contact" className="font-semibold text-slate-700 hover:text-blue-700">
-            Contact
-          </Link>
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-white/70 p-1 shadow-sm lg:flex"
+        >
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                cn(
+                  "rounded-full px-5 py-2 text-sm font-semibold transition-colors",
+                  isActive
+                    ? "bg-blue-700 text-white shadow-sm"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                )
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
 
         {/* Desktop Buttons */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <a href="tel:+919311226400">
-            <Button
-              variant="outline"
-              className="border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white"
-            >
-              <Phone
-  aria-hidden="true"
-  className="mr-2 h-4 w-4"
-/>
-              Call Now
-            </Button>
-          </a>
-
-          <Link to="/quote">
-            <Button className="bg-blue-700 text-white hover:bg-blue-800">
-              Request Quote
-            </Button>
-          </Link>
-        </div>
-
-{/* Mobile Menu Button */}
-<button
-  aria-label="Open navigation menu"
-  onClick={() => setMenuOpen(true)}
-  className="rounded-lg p-2 transition hover:bg-slate-100 lg:hidden"
->
-  <Menu
-  aria-hidden="true"
-  className="h-7 w-7 text-slate-700"
-/>
-</button>
-      
-
-      </div>
-      {menuOpen && (
-  <div className="fixed inset-0 z-[999] lg:hidden">
-
-    {/* Dark Overlay */}
-    <div
-      onClick={() => setMenuOpen(false)}
-      className="absolute inset-0 bg-black/40 transition-opacity duration-300"
-    />
-
-    {/* Drawer */}
-    
-     <div
-  className="
-    absolute
-    z-10
-    top-0
-    right-0
-    h-screen
-    w-[85%]
-    max-w-[340px]
-    bg-white
-    border-l
-    border-slate-200
-    shadow-2xl
-  "
->
-      {/* Header */}
-      <div className="flex items-center justify-between border-b px-6 py-5">
-
-        <div>
-
-          <h2 className="text-xl font-black text-blue-700">
-            GB GOYAL BROTHERS
-          </h2>
-
-          <p className="mt-1 text-xs uppercase tracking-[0.25em] text-slate-500">
-            A UNIT OF DISTRIBUTIONS
-          </p>
-
-        </div>
-
-       <button
-  aria-label="Close navigation menu"
-  onClick={() => setMenuOpen(false)}
-  className="rounded-full p-2 transition hover:bg-slate-100"
->
-          <span className="text-3xl leading-none">×</span>
-        </button>
-
-      </div>
-
-      {/* Navigation */}
-
-      <div className="flex flex-col px-6 py-6">
-
-        <Link
-          to="/"
-          onClick={() => setMenuOpen(false)}
-          className="border-b border-slate-200 py-4 text-lg font-semibold hover:text-blue-700"
-        >
-          Home
-        </Link>
-
-        <Link
-          to="/products"
-          onClick={() => setMenuOpen(false)}
-          className="border-b border-slate-200 py-4 text-lg font-semibold hover:text-blue-700"
-        >
-         Products
-        </Link>
-
-        <Link
-          to="/about"
-          onClick={() => setMenuOpen(false)}
-          className="border-b border-slate-200 py-4 text-lg font-semibold hover:text-blue-700"
-        >
-           About
-        </Link>
-
-        <Link
-          to="/contact"
-          onClick={() => setMenuOpen(false)}
-          className="border-b border-slate-200 py-4 text-lg font-semibold hover:text-blue-700"
-        >
-           Contact
-        </Link>
-
-      </div>
-
-      {/* Bottom Buttons */}
-
-      <div className="absolute bottom-6 left-6 right-6 space-y-3">
-
-        <a href="tel:+919311226400">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Button
+            asChild
+            variant="ghost"
+            className="h-10 rounded-full px-4 font-semibold text-slate-700"
+          >
+            <a href={site.phoneHref}>
+              <Phone aria-hidden="true" className="h-4 w-4 text-blue-700" />
+              {site.phoneDisplay}
+            </a>
+          </Button>
 
           <Button
-            variant="outline"
-            className="w-full border-blue-700 text-blue-700"
+            asChild
+            className="h-10 rounded-full bg-blue-700 px-5 font-semibold text-white shadow-md shadow-blue-700/20 hover:bg-blue-800"
           >
-            <Phone className="mr-2 h-4 w-4" />
-            Call Now
+            <Link to="/quote">
+              Request Quote
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </Button>
+        </div>
 
-        </a>
-
-        <Link
-          to="/quote"
-          onClick={() => setMenuOpen(false)}
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+          className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
         >
-          <Button className="w-full bg-blue-700 text-white">
-            Request Quote
-          </Button>
-        </Link>
-
+          <Menu aria-hidden="true" className="h-6 w-6" />
+        </button>
       </div>
 
-    </div>
+      {/* Mobile Drawer */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-[999] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div
+            onClick={() => setMenuOpen(false)}
+            className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
+          />
 
-  </div>
-)}
+          <div className="absolute inset-y-0 right-0 z-10 flex h-dvh w-[85%] max-w-[360px] flex-col bg-white shadow-2xl [animation:slideIn_250ms_ease-out]">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/logo.png"
+                  alt=""
+                  className="h-10 w-10 object-contain"
+                />
+                <div>
+                  <p className="text-base font-extrabold leading-none text-blue-800">
+                    GB GOYAL BROTHERS
+                  </p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                    A UNIT OF DISTRIBUTIONS
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100"
+              >
+                <X aria-hidden="true" className="h-6 w-6" />
+              </button>
+            </div>
+
+            {/* Navigation */}
+            <nav aria-label="Mobile" className="flex flex-col gap-1 px-3 py-4">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === "/"}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition",
+                      isActive
+                        ? "bg-blue-50 text-blue-700"
+                        : "text-slate-700 hover:bg-slate-50"
+                    )
+                  }
+                >
+                  {link.label}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 opacity-40" />
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Bottom Buttons */}
+            <div className="mt-auto space-y-3 border-t border-slate-100 p-5">
+              <Button
+                asChild
+                variant="outline"
+                className="h-12 w-full rounded-xl border-blue-200 text-base font-semibold text-blue-700"
+              >
+                <a href={site.phoneHref}>
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  Call Now
+                </a>
+              </Button>
+
+              <Button
+                asChild
+                className="h-12 w-full rounded-xl bg-blue-700 text-base font-semibold text-white hover:bg-blue-800"
+              >
+                <Link to="/quote" onClick={() => setMenuOpen(false)}>
+                  Request Quote
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

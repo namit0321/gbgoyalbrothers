@@ -1,4 +1,9 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Building2, CalendarDays, FileText, MapPin, Users } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
+import PageHero from "../components/common/PageHero";
+import SectionHeading from "../components/common/SectionHeading";
+import { Button } from "@/components/ui/button";
 
 const brands = [
   "Aristo",
@@ -14,170 +19,128 @@ const brands = [
   "Saaj",
 ];
 
+const highlights = [
+  { value: "2011", label: "Established" },
+  { value: "GST", label: "Registered Business" },
+  { value: "11+", label: "Trusted Brands" },
+  { value: "PAN India", label: "Supply Network" },
+];
+
+const companyInfo = [
+  { icon: Building2, label: "Firm Name", value: ["Goyal Brothers"] },
+  { icon: FileText, label: "Nature of Business", value: ["Distributor & Wholesale Supplier"] },
+  { icon: CalendarDays, label: "Established", value: ["2011"] },
+  { icon: Users, label: "Partners", value: ["Manish Goyal", "Pramod Goyal"] },
+  { icon: FileText, label: "GSTIN", value: ["07AAJFG9258K1ZS"] },
+  {
+    icon: MapPin,
+    label: "Address",
+    value: ["Plot No. 45A,", "Khasra No. 22/7,", "Matiala Extension,", "Delhi – 110059"],
+  },
+];
+
 export default function About() {
   return (
     <MainLayout>
       {/* Hero */}
-      <section className="bg-gradient-to-r from-blue-900 via-blue-700 to-blue-600 py-24 text-white">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-6xl font-black tracking-tight">
-            About GB Goyal Brothers
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-blue-100">
-            Trusted Distributor of Household & Commercial  Products Since 2011.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="ABOUT US"
+        breadcrumb="About"
+        title="About GB Goyal Brothers"
+        description="Trusted Distributor of Household & Commercial Products Since 2011."
+      />
 
       {/* About */}
-      <section className="bg-white py-20">
-        <div className="mx-auto max-w-7xl px-6">
-
-          <div className="grid gap-16 lg:grid-cols-2">
-
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <div>
+              <SectionHeading
+                align="left"
+                eyebrow="WHO WE ARE"
+                title="About GB Goyal Brothers"
+              />
 
-              <p className="font-semibold uppercase tracking-[0.35em] text-blue-700">
-  WHO WE ARE
-</p>
-
-<h2 className="mt-3 text-5xl font-black text-slate-900">
-  About GB Goyal Brothers
-</h2>
-
-<div className="mt-4 h-1 w-24 rounded-full bg-blue-700"></div>
-
-              <p className="mt-8 text-lg leading-8 text-slate-600">
+              <p className="mt-6 text-lg leading-8 text-slate-600">
                 GB Goyal Brothers is a Delhi-based distributor and wholesale
                 supplier of premium household, kitchenware, storage and
-                commercial plastic products.
-
-                Since 2011, we have been supplying quality products to
-                retailers, wholesalers, institutions, schools, hotels,
-                hospitals, offices and businesses across India.
+                commercial plastic products. Since 2011, we have been supplying
+                quality products to retailers, wholesalers, institutions,
+                schools, hotels, hospitals, offices and businesses across India.
               </p>
 
-              <div className="mt-10 grid grid-cols-2 gap-6">
+              <dl className="mt-10 grid grid-cols-2 gap-4">
+                {highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-6"
+                  >
+                    <dd className="text-2xl font-bold tracking-tight text-blue-700 sm:text-3xl">
+                      {item.value}
+                    </dd>
+                    <dt className="mt-1 text-sm font-medium text-slate-600">{item.label}</dt>
+                  </div>
+                ))}
+              </dl>
 
-                <div className="rounded-2xl bg-slate-50 p-6">
-                  <h3 className="text-3xl font-black text-blue-700">
-                    2011
-                  </h3>
-
-                  <p>Established</p>
-                </div>
-
-                <div className="rounded-2xl bg-slate-50 p-6">
-                  <h3 className="text-3xl font-black text-blue-700">
-                    GST
-                  </h3>
-
-                  <p>Registered Business</p>
-                </div>
-
-                <div className="rounded-2xl bg-slate-50 p-6">
-                  <h3 className="text-3xl font-black text-blue-700">
-                    11+
-                  </h3>
-
-                  <p>Trusted Brands</p>
-                </div>
-
-                <div className="rounded-2xl bg-slate-50 p-6">
-                  <h3 className="text-3xl font-black text-blue-700">
-                    PAN India
-                  </h3>
-
-                  <p>Supply Network</p>
-                </div>
-
-              </div>
-
+              <Button
+                asChild
+                className="mt-10 h-12 rounded-full bg-blue-700 px-7 text-base font-semibold text-white hover:bg-blue-800"
+              >
+                <Link to="/products">
+                  Explore Products
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </Button>
             </div>
 
-            <div className="rounded-3xl bg-slate-50 p-10">
+            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 lg:self-start">
+              <h2 className="text-xl font-semibold text-slate-900">Company Information</h2>
 
-              <h2 className="text-3xl font-black">
-                Company Information
-              </h2>
-
-              <div className="mt-8 space-y-5">
-
-                <div>
-                  <strong>Firm Name:</strong><br />
-                  Goyal Brothers
-                </div>
-
-                <div>
-                  <strong>Nature of Business:</strong><br />
-                  Distributor & Wholesale Supplier
-                </div>
-
-                <div>
-                  <strong>Established:</strong><br />
-                  2011
-                </div>
-
-                <div>
-                  <strong>Partners:</strong><br />
-                  Manish Goyal<br />
-                  Pramod Goyal
-                </div>
-
-                <div>
-                  <strong>GSTIN:</strong><br />
-                  07AAJFG9258K1ZS
-                </div>
-
-                <div>
-                  <strong>Address:</strong><br />
-                  Plot No. 45A,<br />
-                  Khasra No. 22/7,<br />
-                  Matiala Extension,<br />
-                  Delhi – 110059
-                </div>
-
-              </div>
-
+              <dl className="mt-6 divide-y divide-slate-200">
+                {companyInfo.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.label} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-blue-700 ring-1 ring-slate-200">
+                        <Icon aria-hidden="true" className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+                          {item.label}
+                        </dt>
+                        <dd className="mt-1 font-medium leading-7 text-slate-900">
+                          {item.value.map((line) => (
+                            <span key={line} className="block">
+                              {line}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
+              </dl>
             </div>
-
           </div>
-
         </div>
       </section>
 
       {/* Brands */}
-      <section className="bg-slate-50 py-20">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="border-t border-slate-200 bg-slate-50 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHeading eyebrow="OUR BRANDS" title="Brands We Deal In" />
 
-          <div className="text-center">
-
-            <p className="font-semibold uppercase tracking-[0.35em] text-blue-700">
-              OUR BRANDS
-            </p>
-
-            <h2 className="mt-4 text-5xl font-black">
-              Brands We Deal In
-            </h2>
-
-          </div>
-
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {brands.map((brand) => (
               <div
                 key={brand}
-                className="rounded-2xl bg-white p-6 text-center shadow transition hover:-translate-y-2 hover:shadow-xl"
+                className="flex h-20 items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 text-center transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
               >
-                <h3 className="text-xl font-bold">
-                  {brand}
-                </h3>
+                <h3 className="text-base font-semibold text-slate-800">{brand}</h3>
               </div>
             ))}
-
           </div>
-
         </div>
       </section>
     </MainLayout>

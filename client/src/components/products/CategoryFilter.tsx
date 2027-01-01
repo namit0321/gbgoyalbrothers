@@ -31,39 +31,43 @@ const categories = [
 interface Props {
   selected: string;
   onSelect: (value: string) => void;
+  counts?: Record<string, number>;
 }
 
-export default function CategoryFilter({
-  selected,
-  onSelect,
-}: Props) {
- return (
-  <div className="flex flex-wrap gap-3">
-    {categories.map((category) => {
-      const active = selected === category;
+export default function CategoryFilter({ selected, onSelect, counts }: Props) {
+  return (
+    <div className="relative">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        {categories.map((category) => {
+          const active = selected === category;
+          const count = counts?.[category];
 
-      return (
-        <button
-          key={category}
-          onClick={() => onSelect(category)}
-          className={`group flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px] text-sm font-semibold transition-all duration-300 ${
-            active
-              ? "border-blue-700 bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-200"
-              : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
-          }`}
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              active
-                ? "bg-white"
-                : "bg-slate-300 group-hover:bg-blue-600"
-            }`}
-          />
-
-          {category}
-        </button>
-      );
-    })}
-  </div>
-);
+          return (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onSelect(category)}
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
+                active
+                  ? "border-blue-700 bg-blue-700 text-white shadow-sm shadow-blue-700/25"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+              }`}
+            >
+              {category}
+              {count !== undefined && (
+                <span
+                  className={`rounded-full px-1.5 text-[11px] font-semibold tabular-nums ${
+                    active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

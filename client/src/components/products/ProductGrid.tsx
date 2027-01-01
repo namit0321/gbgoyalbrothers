@@ -1,60 +1,39 @@
+import { SearchX } from "lucide-react";
 import type { Product } from "@/types/product";
 import ProductCard from "./ProductCard";
 
 interface ProductGridProps {
   products: Product[];
+  onReset?: () => void;
 }
 
-export default function ProductGrid({
-  products,
-}: ProductGridProps) {
-  return (
-    <section className="bg-slate-50 py-20">
-      <div className="mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-        <div className="mb-14 text-center">
-          <p className="font-semibold uppercase tracking-[0.35em] text-blue-700">
-            OUR PRODUCT CATALOGUE
-          </p>
-
-          <h2 className="mt-4 text-5xl font-black text-slate-900">
-            Explore 200+ Premium Products
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
-            Browse our extensive collection of household products, kitchenware,
-            borosilicate glassware, storage solutions and commercial utility
-            products from India's leading brands.
-          </p>
-        </div>
-
-        {/* No Products */}
-        {products.length === 0 && (
-          <div className="rounded-2xl bg-white py-20 text-center shadow">
-            <h3 className="text-3xl font-bold">
-              No Products Found
-            </h3>
-
-            <p className="mt-3 text-slate-500">
-              Try another search or category.
-            </p>
-          </div>
+export default function ProductGrid({ products, onReset }: ProductGridProps) {
+  if (products.length === 0) {
+    return (
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+          <SearchX aria-hidden="true" className="h-7 w-7" />
+        </span>
+        <h3 className="mt-5 text-2xl font-semibold text-slate-900">No Products Found</h3>
+        <p className="mt-2 text-slate-500">Try another search or category.</p>
+        {onReset && (
+          <button
+            type="button"
+            onClick={onReset}
+            className="mt-6 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
+          >
+            Clear all filters
+          </button>
         )}
-
-        {/* Product Grid */}
-        {products.length > 0 && (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
-            ))}
-          </div>
-        )}
-
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} />
+      ))}
+    </div>
   );
 }

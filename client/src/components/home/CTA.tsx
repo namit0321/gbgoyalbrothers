@@ -1,88 +1,90 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, MessageCircle } from "lucide-react";
+import { Check, Phone, Mail, MessageCircle } from "lucide-react";
+import { site } from "@/lib/site";
+
+const highlights = ["Bulk Orders", "Wholesale Supply", "PAN India Delivery"];
 
 export default function CTA() {
   return (
-    <section className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-r from-blue-700 to-blue-900 p-12 text-white shadow-2xl">
+    <section className="bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 p-8 text-white shadow-2xl shadow-blue-900/20 sm:p-12 lg:p-14">
+          <div
+            aria-hidden="true"
+            className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-sky-400/30 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-32 -left-16 -z-10 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl"
+          />
 
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-
+          <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
             {/* Left */}
             <div>
-              <p className="font-semibold uppercase tracking-[0.35em] text-blue-200">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-200">
                 REQUEST A QUOTE
               </p>
 
-              <h2 className="mt-4 text-5xl font-black leading-tight">
+              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
                 Need Plastic Products in Bulk?
               </h2>
 
-              <p className="mt-6 text-lg text-blue-100">
+              <p className="mt-5 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">
                 We supply premium household, commercial and industrial plastic
                 products to retailers, schools, hospitals, hotels, offices,
                 malls and factories across India.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <span className="rounded-full bg-white/10 px-4 py-2">
-                  ✔ Bulk Orders
-                </span>
-
-                <span className="rounded-full bg-white/10 px-4 py-2">
-                  ✔ Wholesale Supply
-                </span>
-
-                <span className="rounded-full bg-white/10 px-4 py-2">
-                  ✔ PAN India Delivery
-                </span>
-              </div>
+              <ul className="mt-7 flex flex-wrap gap-2.5">
+                {highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/15"
+                  >
+                    <Check aria-hidden="true" className="h-4 w-4 text-sky-300" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Right */}
-            <div className="flex flex-col gap-5">
-
-              {/* Request Quote */}
-              <Link to="/quote">
-                <Button
-                  size="lg"
-                  className="w-full bg-white text-blue-800 hover:bg-slate-100"
-                >
-                  <MessageCircle className="mr-2 h-5 w-5" />
+            <div className="flex flex-col gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 sm:p-5">
+              <Button
+                asChild
+                size="lg"
+                className="h-13 w-full rounded-xl bg-white text-base font-semibold text-blue-800 hover:bg-blue-50 hover:text-blue-900"
+              >
+                <Link to="/quote">
+                  <MessageCircle aria-hidden="true" className="h-5 w-5" />
                   Request Quote
-                </Button>
-              </Link>
+                </Link>
+              </Button>
 
-              {/* Call Now */}
-              <a href="tel:+919311226400">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="w-full"
-                >
-                  <Phone className="mr-2 h-5 w-5" />
+              <Button
+                asChild
+                size="lg"
+                className="h-13 w-full rounded-xl bg-white/10 text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
+              >
+                <a href={site.phoneHref}>
+                  <Phone aria-hidden="true" className="h-5 w-5" />
                   Call Now
-                </Button>
-              </a>
+                </a>
+              </Button>
 
-              {/* Email */}
-              <a href="mailto:goyalbrothers43@yahoo.com">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-white text-white hover:bg-white hover:text-blue-700"
-                >
-                  <Mail className="mr-2 h-5 w-5" />
+              <Button
+                asChild
+                size="lg"
+                className="h-13 w-full rounded-xl bg-transparent text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/10"
+              >
+                <a href={`mailto:${site.email}`}>
+                  <Mail aria-hidden="true" className="h-5 w-5" />
                   Email Us
-                </Button>
-              </a>
-
+                </a>
+              </Button>
             </div>
-
           </div>
-
         </div>
       </div>
     </section>

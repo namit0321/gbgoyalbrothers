@@ -8,27 +8,33 @@ const brands = [
 interface Props {
   selected: string;
   onSelect: (value: string) => void;
+  available?: Set<string>;
 }
 
-export default function BrandFilter({
-  selected,
-  onSelect,
-}: Props) {
+export default function BrandFilter({ selected, onSelect, available }: Props) {
   return (
-    <div className="flex flex-wrap gap-3">
-      {brands.map((brand) => (
-        <button
-          key={brand}
-          onClick={() => onSelect(brand)}
-          className={`rounded-full px-5 py-2 transition ${
-            selected === brand
-              ? "bg-blue-700 text-white"
-              : "bg-slate-100 hover:bg-slate-200"
-          }`}
-        >
-          {brand}
-        </button>
-      ))}
+    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      {brands.map((brand) => {
+        const active = selected === brand;
+        const disabled = brand !== "All" && available !== undefined && !available.has(brand);
+
+        return (
+          <button
+            key={brand}
+            type="button"
+            aria-pressed={active}
+            disabled={disabled}
+            onClick={() => onSelect(brand)}
+            className={`shrink-0 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+              active
+                ? "border-slate-900 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+            }`}
+          >
+            {brand}
+          </button>
+        );
+      })}
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../../types/product";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 interface ProductCardProps {
@@ -9,66 +8,56 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <Link to={`/products/${product.id}`}>
-      <div className="group relative cursor-pointer overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-3 hover:border-blue-600 hover:shadow-[0_20px_60px_rgba(37,99,235,0.18)]">
-
-        {/* Top Accent */}
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-400 to-blue-600 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-        {/* Featured Badge */}
+    <Link
+      to={`/products/${product.id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_20px_50px_-15px_rgba(29,78,216,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-200"
+    >
+      {/* Product Image */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white">
         {product.featured && (
-          <div className="absolute left-4 top-4 z-10 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-amber-400 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-950 shadow-sm">
             Featured
-          </div>
+          </span>
         )}
 
-        {/* Product Image */}
-        <div className="overflow-hidden bg-gradient-to-b from-slate-50 to-white">
-          <img
-  src={product.image}
-  alt={product.name}
-  loading="lazy"
-  decoding="async"
-  draggable={false}
-  width={400}
-  height={400}
-  className="h-80 w-full object-contain p-6 transition-all duration-700 group-hover:scale-105 group-hover:rotate-1"
-/>
-        </div>
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          width={400}
+          height={400}
+          className="aspect-square w-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
 
-        {/* Content */}
-        <div className="p-6">
-
-          {/* Brand */}
-          <span className="inline-flex rounded-full bg-gradient-to-r from-blue-600 to-blue-700 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow">
+      {/* Content */}
+      <div className="flex flex-1 flex-col border-t border-slate-100 p-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-blue-700 ring-1 ring-blue-100">
             {product.brand}
           </span>
-
-          {/* Product Name */}
-          <h3 className="mt-4 min-h-[64px] line-clamp-2 text-2xl font-black text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
-            {product.name}
-          </h3>
-
-          {/* Category */}
-          <div className="mt-3">
-            <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-              {product.category}
-            </span>
-          </div>
-
-          {/* Description */}
-          <p className="mt-4 min-h-[52px] line-clamp-2 text-[15px] leading-7 text-slate-600">
-            {product.description}
-          </p>
-
-          {/* Button */}
-          <Button className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 py-6 text-base font-semibold shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-blue-800">
-            View Details
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-
+          <span className="truncate text-xs font-medium text-slate-500">
+            {product.category}
+          </span>
         </div>
 
+        <h3 className="mt-3 line-clamp-2 text-lg font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700">
+          {product.name}
+        </h3>
+
+        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600">
+          {product.description}
+        </p>
+
+        <span className="mt-5 inline-flex items-center justify-between rounded-xl bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 transition group-hover:bg-blue-700 group-hover:text-white group-hover:ring-blue-700">
+          View Details
+          <ArrowRight
+            aria-hidden="true"
+            className="h-4 w-4 transition-transform group-hover:translate-x-1"
+          />
+        </span>
       </div>
     </Link>
   );

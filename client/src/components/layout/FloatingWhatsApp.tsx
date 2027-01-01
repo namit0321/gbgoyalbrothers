@@ -1,8 +1,7 @@
 import { MessageCircle } from "lucide-react";
+import { site } from "@/lib/site";
 
 export default function FloatingWhatsApp() {
-  const phone = "919311226400";
-
   const message = encodeURIComponent(
     `Hello GB Goyal Brothers,
 
@@ -15,19 +14,18 @@ Thank you.`
 
   return (
     <a
-      href={`https://wa.me/${phone}?text=${message}`}
+      href={`https://wa.me/${site.whatsappNumber}?text=${message}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with GB Goyal Brothers on WhatsApp"
-      className="fixed bottom-6 right-6 z-50"
+      className="relative flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-sm font-semibold text-white shadow-xl shadow-green-900/25 transition hover:-translate-y-0.5 hover:bg-[#1ebe5b] md:px-5"
     >
-      <div className="flex items-center gap-2 rounded-full bg-green-700 px-4 py-3 text-sm font-medium text-white shadow-2xl transition hover:scale-105 hover:bg-green-800 md:gap-3 md:px-5 md:py-4 md:text-base">
-        <MessageCircle
-          className="h-5 w-5 md:h-6 md:w-6"
-          aria-hidden="true"
-        />
-        <span>WhatsApp</span>
-      </div>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/40 [animation-duration:2.5s]"
+      />
+      <MessageCircle aria-hidden="true" className="h-6 w-6" />
+      <span className="hidden md:inline">WhatsApp</span>
     </a>
   );
 }

@@ -1,180 +1,175 @@
+import type { ReactNode } from "react";
 import MainLayout from "../layouts/MainLayout";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import PageHero from "../components/common/PageHero";
+import { Phone, Mail, MapPin, MessageCircle, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
+
+const inputClass =
+  "h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100";
+
+function InfoRow({
+  icon,
+  title,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+        {icon}
+      </span>
+      <div>
+        <h3 className="text-sm font-semibold text-slate-500">{title}</h3>
+        <div className="mt-1 text-slate-900">{children}</div>
+      </div>
+    </div>
+  );
+}
 
 export default function Contact() {
   return (
     <MainLayout>
       {/* Hero */}
-      <section className="bg-blue-700 py-20 text-white">
-        <div className="mx-auto max-w-7xl px-6 text-center">
-          <h1 className="text-5xl font-black">
-            Contact Us
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-blue-100">
-            Have a question or need a quotation? Get in touch with our team.
-            We're here to help you with all your plastic product requirements.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="CONTACT"
+        breadcrumb="Contact"
+        title="Contact Us"
+        description="Have a question or need a quotation? Get in touch with our team. We're here to help you with all your plastic product requirements."
+      />
 
       {/* Contact Section */}
-      <section className="bg-slate-50 py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
-
+      <section className="py-14 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr]">
           {/* Contact Information */}
-          <div className="rounded-3xl bg-white p-10 shadow-xl">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Get in Touch</h2>
 
-            <h2 className="text-3xl font-black text-slate-900">
-              Get in Touch
-            </h2>
-
-            <p className="mt-4 text-slate-600">
-              Contact us for wholesale orders, product enquiries,
-              dealership opportunities and bulk quotations.
+            <p className="mt-3 leading-7 text-slate-600">
+              Contact us for wholesale orders, product enquiries, dealership
+              opportunities and bulk quotations.
             </p>
 
-            <div className="mt-10 space-y-8">
+            <div className="mt-8 space-y-6">
+              <InfoRow icon={<Phone aria-hidden="true" className="h-5 w-5" />} title="Phone">
+                <a href={site.phoneHref} className="font-medium hover:text-blue-700">
+                  {site.phoneDisplay}
+                </a>
+              </InfoRow>
 
-              {/* Phone */}
-              <div className="flex items-start gap-4">
-                <Phone className="mt-1 h-6 w-6 text-blue-700" />
+              <InfoRow icon={<Mail aria-hidden="true" className="h-5 w-5" />} title="Email">
+                <a href={`mailto:${site.email}`} className="break-all font-medium hover:text-blue-700">
+                  {site.email}
+                </a>
+              </InfoRow>
 
-                <div>
-                  <h3 className="font-bold">Phone</h3>
-
-                  <a
-                    href="tel:+919311226400"
-                    className="text-slate-600 hover:text-blue-700"
-                  >
-                    +91 9311226400
-                  </a>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex items-start gap-4">
-                <Mail className="mt-1 h-6 w-6 text-blue-700" />
-
-                <div>
-                  <h3 className="font-bold">Email</h3>
-
-                  <a
-                    href="mailto:goyalbrothers43@yahoo.com"
-                    className="text-slate-600 hover:text-blue-700"
-                  >
-                    goyalbrothers43@yahoo.com
-                  </a>
-                </div>
-              </div>
-
-              {/* Address */}
-              <div className="flex items-start gap-4">
-                <MapPin className="mt-1 h-6 w-6 text-blue-700" />
-
-                <div>
-                  <h3 className="font-bold">Office Address</h3>
-
-                  <p className="mt-2 leading-7 text-slate-600">
-                    Plot No. 45A,<br />
-                    Khasra No. 22/7,<br />
-                    Matiala Extension,<br />
-                    New Delhi – 110059,<br />
-                    Delhi, India
-                  </p>
-                </div>
-              </div>
-
-              {/* GST */}
-              <div>
-                <h3 className="font-bold text-slate-900">
-                  GSTIN
-                </h3>
-
-                <p className="mt-2 text-slate-600">
-                  07AAJFG9258K1ZS
+              <InfoRow icon={<MapPin aria-hidden="true" className="h-5 w-5" />} title="Office Address">
+                <p className="leading-7">
+                  {site.addressLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </p>
-              </div>
+              </InfoRow>
 
+              <InfoRow icon={<FileText aria-hidden="true" className="h-5 w-5" />} title="GSTIN">
+                <p className="font-medium">{site.gstin}</p>
+              </InfoRow>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-4">
-
-              <a
-                href="https://wa.me/919311226400"
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="mt-10 grid gap-3 sm:grid-cols-3">
+              <Button
+                asChild
+                className="h-11 rounded-xl bg-[#25D366] font-semibold text-white hover:bg-[#1ebe5b]"
               >
-                <Button className="bg-green-600 hover:bg-green-700">
-                  <MessageCircle className="mr-2 h-4 w-4" />
+                <a
+                  href={`https://wa.me/${site.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle aria-hidden="true" className="h-4 w-4" />
                   WhatsApp
-                </Button>
-              </a>
+                </a>
+              </Button>
 
-              <a href="tel:+919311226400">
-                <Button variant="outline">
-                  <Phone className="mr-2 h-4 w-4" />
+              <Button asChild variant="outline" className="h-11 rounded-xl border-slate-300 font-semibold">
+                <a href={site.phoneHref}>
+                  <Phone aria-hidden="true" className="h-4 w-4" />
                   Call Now
-                </Button>
-              </a>
+                </a>
+              </Button>
 
-              <a
-                href="https://www.google.com/maps?daddr=28.612867,77.047516"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="outline">
-                  <MapPin className="mr-2 h-4 w-4" />
+              <Button asChild variant="outline" className="h-11 rounded-xl border-slate-300 font-semibold">
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  <MapPin aria-hidden="true" className="h-4 w-4" />
                   Get Directions
-                </Button>
-              </a>
-
+                </a>
+              </Button>
             </div>
-
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-3xl bg-white p-10 shadow-xl">
-
-            <h2 className="text-3xl font-black">
-              Send us a Message
-            </h2>
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Send us a Message</h2>
 
             <form className="mt-8 space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">Your Name</span>
+                  <input type="text" placeholder="Your Name" className={inputClass} />
+                </label>
 
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="w-full rounded-xl border p-4 outline-none focus:border-blue-700"
-              />
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-700">Mobile Number</span>
+                  <input type="tel" placeholder="Mobile Number" className={inputClass} />
+                </label>
+              </div>
 
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="w-full rounded-xl border p-4 outline-none focus:border-blue-700"
-              />
+              <label className="block">
+                <span className="mb-2 block text-sm font-semibold text-slate-700">Email Address</span>
+                <input type="email" placeholder="Email Address" className={inputClass} />
+              </label>
 
-              <input
-                type="tel"
-                placeholder="Mobile Number"
-                className="w-full rounded-xl border p-4 outline-none focus:border-blue-700"
-              />
+              <label className="block">
+                <span className="mb-2 block text-sm font-semibold text-slate-700">Message</span>
+                <textarea
+                  rows={6}
+                  placeholder="Write your message..."
+                  className={`${inputClass} h-auto py-3`}
+                />
+              </label>
 
-              <textarea
-                rows={6}
-                placeholder="Write your message..."
-                className="w-full rounded-xl border p-4 outline-none focus:border-blue-700"
-              />
-
-              <Button className="w-full bg-blue-700 py-6 hover:bg-blue-800">
+              <Button className="h-12 w-full rounded-xl bg-blue-700 text-base font-semibold text-white hover:bg-blue-800">
                 Send Message
               </Button>
-
             </form>
-
           </div>
+        </div>
+      </section>
 
+      {/* Map link */}
+      <section className="pb-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <a
+            href={site.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex min-h-[180px] items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 p-8 text-center text-white"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:32px_32px]"
+            />
+            <div className="relative">
+              <MapPin aria-hidden="true" className="mx-auto h-8 w-8 text-red-400 transition group-hover:-translate-y-1" />
+              <p className="mt-3 text-lg font-semibold">Open in Google Maps</p>
+              <p className="mt-1 text-sm text-slate-300">Matiala Extension, New Delhi – 110059</p>
+            </div>
+          </a>
         </div>
       </section>
     </MainLayout>

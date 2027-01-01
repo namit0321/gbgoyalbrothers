@@ -1,15 +1,17 @@
 import { Store } from "lucide-react";
+import { site } from "@/lib/site";
 
 export default function FloatingIndiaMart() {
   return (
     <a
-      href="https://www.indiamart.com/goyalbrothers-225358488/"
+      href={site.indiaMartUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-[5.5rem] right-3 z-50 flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-blue-700 md:bottom-24 md:right-6 md:gap-3 md:px-5 md:py-3 md:text-base"
+      aria-label="View GB Goyal Brothers on IndiaMART"
+      className="group flex items-center gap-2 rounded-full bg-white p-3 text-sm font-semibold text-slate-800 shadow-lg shadow-slate-900/10 ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-xl md:px-5"
     >
-      <Store className="h-4 w-4 md:h-5 md:w-5" />
-      <span className="font-semibold">IndiaMART</span>
+      <Store aria-hidden="true" className="h-5 w-5 text-blue-700" />
+      <span className="hidden md:inline">IndiaMART</span>
     </a>
   );
 }

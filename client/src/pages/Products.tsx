@@ -1,56 +1,97 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { SlidersHorizontal, X } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
+import PageHero from "../components/common/PageHero";
 import ProductGrid from "../components/products/ProductGrid";
 import ProductSearch from "../components/products/ProductSearch";
 import CategoryFilter from "../components/products/CategoryFilter";
-import { products } from "../data/products";
 import BrandFilter from "../components/products/BrandFilter";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { products } from "../data/products";
+
+const PAGE_SIZE = 24;
+
+const categoryCounts = products.reduce<Record<string, number>>((counts, product) => {
+  counts[product.category] = (counts[product.category] ?? 0) + 1;
+  counts.All = (counts.All ?? 0) + 1;
+  return counts;
+}, {});
 
 export default function Products() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
-  const [openFilter, setOpenFilter] = useState<"categories" | "brands" | null>(null);
+  const [visible, setVisible] = useState(PAGE_SIZE);
+  const [showBrands, setShowBrands] = useState(false);
 
   useEffect(() => {
     const selectedCategory = searchParams.get("category") || "All";
     setCategory(selectedCategory);
   }, [searchParams]);
 
+  // Start from the first page whenever the filters change
+  useEffect(() => {
+    setVisible(PAGE_SIZE);
+  }, [search, category, brand]);
+
+  const selectCategory = (value: string) => {
+    setCategory(value);
+    setBrand("All");
+    const next = new URLSearchParams(searchParams);
+    if (value === "All") next.delete("category");
+    else next.set("category", value);
+    setSearchParams(next, { replace: true });
+  };
+
+  const resetFilters = () => {
+    setSearch("");
+    setBrand("All");
+    selectCategory("All");
+  };
+
   // Filter Products
- // Filter Products
-const filteredProducts = useMemo(() => {
-  return products.filter((product) => {
-   const matchesSearch =
-  product.name.toLowerCase().includes(search.toLowerCase()) ||
-  product.brand.toLowerCase().includes(search.toLowerCase()) ||
-  product.category.toLowerCase().includes(search.toLowerCase()) ||
-  product.description.toLowerCase().includes(search.toLowerCase());
-  
-    const matchesCategory =
-      category === "All" || product.category === category;
+  const filteredProducts = useMemo(() => {
+    const query = search.toLowerCase();
 
-    const matchesBrand =
-      brand === "All" || product.brand === brand;
+    return products.filter((product) => {
+      const matchesSearch =
+        product.name.toLowerCase().includes(query) ||
+        product.brand.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query);
 
-    return matchesSearch && matchesCategory && matchesBrand;
-  });
-}, [search, category, brand]);
+      const matchesCategory =
+        category === "All" || product.category === category;
+
+      const matchesBrand = brand === "All" || product.brand === brand;
+
+      return matchesSearch && matchesCategory && matchesBrand;
+    });
+  }, [search, category, brand]);
+
+  // Brands that have products in the chosen category
+  const availableBrands = useMemo(
+    () =>
+      new Set(
+        products
+          .filter((product) => category === "All" || product.category === category)
+          .map((product) => product.brand)
+      ),
+    [category]
+  );
 
   // Stats
   const totalProducts = filteredProducts.length;
 
-  const totalCategories = [
-    ...new Set(filteredProducts.map((product) => product.category)),
-  ].length;
+  const totalCategories = new Set(
+    filteredProducts.map((product) => product.category)
+  ).size;
 
-  const totalBrands = [
-    ...new Set(filteredProducts.map((product) => product.brand)),
-  ].length;
+  const totalBrands = new Set(
+    filteredProducts.map((product) => product.brand)
+  ).size;
 
   // Dynamic Hero
   const pageTitle =
@@ -63,171 +104,126 @@ const filteredProducts = useMemo(() => {
       ? "Browse our complete collection of premium household products, kitchenware, borosilicate glassware, storage solutions, commercial dustbins and utility products from India's leading brands."
       : `Browse our premium collection of ${category.toLowerCase()} from India's leading brands.`;
 
+  const hasFilters = search !== "" || category !== "All" || brand !== "All";
+  const shownProducts = filteredProducts.slice(0, visible);
+
+  const stats = [
+    { value: totalProducts, label: category === "All" ? "Products" : "Products Found" },
+    { value: totalCategories, label: "Categories" },
+    { value: totalBrands, label: "Brands" },
+  ];
+
   return (
     <MainLayout>
       {/* Hero */}
-      <section className="bg-gradient-to-r from-blue-700 via-blue-800 to-blue-900 py-16 md:py-20 text-white">
-<div className="mx-auto max-w-7xl px-6 text-center">
-         <p className="font-semibold uppercase tracking-[0.35em] text-blue-200">
-            PRODUCT CATALOGUE
-          </p>
+      <PageHero
+        eyebrow="PRODUCT CATALOGUE"
+        breadcrumb="Products"
+        title={pageTitle}
+        description={pageDescription}
+      >
+        <dl className="flex flex-wrap gap-3">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="min-w-[120px] rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur"
+            >
+              <dd className="text-2xl font-bold tabular-nums">{stat.value}</dd>
+              <dt className="text-sm text-slate-300">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
-         <h1 className="mt-4 text-5xl font-black leading-tight md:text-6xl lg:text-7xl">
-            {pageTitle}
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-blue-100">
-            {pageDescription}
-          </p>
-
-         <div className="mt-12 flex flex-wrap justify-center gap-6">
-
-            <div className="rounded-3xl border border-white/20 bg-white/10 px-8 py-5 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:bg-white/15">
-              <p className="text-3xl font-black">
-                {totalProducts}
-              </p>
-              <p className="text-blue-100">
-                {category === "All" ? "Products" : "Products Found"}
-              </p>
+      {/* Search + Filters */}
+      <section className="sticky top-20 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
+          <div className="flex gap-3">
+            <div className="flex-1">
+              <ProductSearch value={search} onChange={setSearch} />
             </div>
 
-            <div className="rounded-2xl border border-white/20 bg-white/10 px-6 py-4 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/15">
-              <p className="text-3xl font-black">
-                {totalCategories}
-              </p>
-              <p className="text-blue-100">
-                Categories
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/20 bg-white/10 px-6 py-4 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/15">
-              <p className="text-3xl font-black">
-                {totalBrands}
-              </p>
-              <p className="text-blue-100">
-                Brands
-              </p>
-            </div>
-
+            <button
+              type="button"
+              onClick={() => setShowBrands((open) => !open)}
+              aria-expanded={showBrands}
+              className={`inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${
+                showBrands || brand !== "All"
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden sm:inline">
+                {brand === "All" ? "Brands" : brand}
+              </span>
+            </button>
           </div>
 
+          {showBrands && (
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+                Browse by manufacturer
+              </p>
+              <BrandFilter
+                selected={brand}
+                onSelect={setBrand}
+                available={availableBrands}
+              />
+            </div>
+          )}
+
+          <CategoryFilter
+            selected={category}
+            onSelect={selectCategory}
+            counts={categoryCounts}
+          />
         </div>
       </section>
-
-     {/* Search + Filters */}
-<section className="border-b border-slate-200 bg-white py-10">
-    <div className="mx-auto max-w-7xl px-6">
-
-    <div className="space-y-8">
-
-      {/* Search */}
-      <ProductSearch
-        value={search}
-        onChange={setSearch}
-      />
-
-      {/* Categories */}
-    {/* Categories */}
-
-<div className="rounded-2xl border border-slate-200">
-
-  <button
-    onClick={() =>
-  setOpenFilter(
-    openFilter === "categories" ? null : "categories"
-  )
-}
-    className="flex w-full items-center justify-between px-5 py-4 text-left transition hover:bg-slate-50"
-  >
-    <div>
-      <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-700">
-        Categories
-      </h3>
-      <p className="mt-1 text-sm text-slate-500">
-        Browse by product category
-      </p>
-    </div>
-
-   {openFilter === "categories" ? (
-      <ChevronUp className="h-5 w-5 text-slate-500" />
-    ) : (
-      <ChevronDown className="h-5 w-5 text-slate-500" />
-    )}
-  </button>
-
-   {openFilter === "categories" && (
-    <div className="border-t border-slate-200 p-5">
-      <CategoryFilter
-        selected={category}
-        onSelect={(value) => {
-          setCategory(value);
-          setBrand("All");
-        }}
-      />
-    </div>
-  )}
-
-</div>
-      {/* Brands */}
-     {/* Brands */}
-
-<div className="rounded-2xl border border-slate-200">
-
-  <button
-    onClick={() =>
-  setOpenFilter(
-    openFilter === "brands" ? null : "brands"
-  )
-}
-    className="flex w-full items-center justify-between px-5 py-4 text-left transition hover:bg-slate-50"
-  >
-    <div>
-      <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-700">
-        Brands
-      </h3>
-
-      <p className="mt-1 text-sm text-slate-500">
-        Browse by manufacturer
-      </p>
-    </div>
-
-   {openFilter === "brands" ? (
-      <ChevronUp className="h-5 w-5 text-slate-500" />
-    ) : (
-      <ChevronDown className="h-5 w-5 text-slate-500" />
-    )}
-  </button>
-
-   {openFilter === "brands" && (
-    <div className="border-t border-slate-200 p-5">
-      <BrandFilter
-        selected={brand}
-        onSelect={setBrand}
-      />
-    </div>
-  )}
-
-</div>
-
-      {/* Product Count */}
-     
-
-    </div>
-
-  </div>
-</section>
 
       {/* Products */}
-    <section className="bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16">
-        <div className="mx-auto max-w-7xl px-6">
+      <section className="py-10 md:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-slate-600">
+              Showing{" "}
+              <span className="font-semibold text-slate-900">
+                {Math.min(visible, totalProducts)}
+              </span>{" "}
+              of <span className="font-semibold text-slate-900">{totalProducts}</span>{" "}
+              products
+            </p>
 
-          <ProductGrid
-            products={filteredProducts}
-          />
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+                Clear filters
+              </button>
+            )}
+          </div>
 
+          <ProductGrid products={shownProducts} onReset={resetFilters} />
+
+          {visible < totalProducts && (
+            <div className="mt-12 flex flex-col items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setVisible((count) => count + PAGE_SIZE)}
+                className="rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-blue-700 hover:bg-blue-700 hover:text-white"
+              >
+                Load more products
+              </button>
+              <p className="text-xs text-slate-500">
+                {totalProducts - visible} more to see
+              </p>
+            </div>
+          )}
         </div>
       </section>
-
     </MainLayout>
   );
 }

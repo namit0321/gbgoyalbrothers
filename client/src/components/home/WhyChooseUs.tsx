@@ -1,16 +1,11 @@
-import {
-  ShieldCheck,
-  Truck,
-  PackageCheck,
-  Users,
-} from "lucide-react";
+import { ShieldCheck, Truck, PackageCheck, Users } from "lucide-react";
+import SectionHeading from "../common/SectionHeading";
 
 const features = [
   {
     icon: ShieldCheck,
     title: "Quality Assured",
-    description:
-      "We supply high-quality plastic products from trusted brands.",
+    description: "We supply high-quality plastic products from trusted brands.",
   },
   {
     icon: PackageCheck,
@@ -34,49 +29,45 @@ const features = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-slate-50 py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-white py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="WHY CHOOSE US"
+          title="Why GB Goyal Brothers?"
+          description="We are committed to providing premium products, competitive pricing and dependable service for every customer."
+        />
 
-        <div className="text-center">
-          <p className="font-semibold uppercase tracking-[0.35em] text-blue-700">
-            WHY CHOOSE US
-          </p>
-
-          <h2 className="mt-4 text-5xl font-black text-slate-900">
-            Why GB Goyal Brothers?
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-600">
-            We are committed to providing premium products,
-            competitive pricing and dependable service for every customer.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((item) => {
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((item, index) => {
             const Icon = item.icon;
 
             return (
               <div
                 key={item.title}
-                className="rounded-3xl bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-xl"
+                className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100">
-                  <Icon className="h-8 w-8 text-blue-700" />
+                <span
+                  aria-hidden="true"
+                  className="absolute right-5 top-4 text-5xl font-extrabold text-slate-100"
+                >
+                  0{index + 1}
+                </span>
+
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white shadow-md shadow-blue-700/25">
+                  <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
-                <h3 className="mt-6 text-2xl font-bold">
+                <h3 className="relative mt-6 text-lg font-semibold text-slate-900">
                   {item.title}
                 </h3>
 
-                <p className="mt-4 text-slate-600 leading-7">
+                <p className="relative mt-2 text-sm leading-6 text-slate-600">
                   {item.description}
                 </p>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
