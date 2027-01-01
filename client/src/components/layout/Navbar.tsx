@@ -6,14 +6,14 @@ import { cn } from "@/lib/utils";
 import { navLinks, site } from "@/lib/site";
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  // Close the mobile menu whenever the page changes
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
+  // The mobile menu remembers the page it was opened on, so it closes by
+  // itself whenever the page changes
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const menuOpen = openOn === location.pathname;
+  const setMenuOpen = (open: boolean) => setOpenOn(open ? location.pathname : null);
 
   // Add a shadow once the page is scrolled
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Navbar() {
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenOn(null);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;

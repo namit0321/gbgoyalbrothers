@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, X } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
@@ -21,23 +21,20 @@ export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
-  const [visible, setVisible] = useState(PAGE_SIZE);
   const [showBrands, setShowBrands] = useState(false);
 
-  useEffect(() => {
-    const selectedCategory = searchParams.get("category") || "All";
-    setCategory(selectedCategory);
-  }, [searchParams]);
+  // The category lives in the page address, so links and the back button work
+  const category = searchParams.get("category") || "All";
 
-  // Start from the first page whenever the filters change
-  useEffect(() => {
-    setVisible(PAGE_SIZE);
-  }, [search, category, brand]);
+  // "Load more" count, which starts again from the first page whenever the
+  // filters change
+  const filterKey = `${search}|${category}|${brand}`;
+  const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
+  const visible = paging.key === filterKey ? paging.count : PAGE_SIZE;
+  const showMore = () => setPaging({ key: filterKey, count: visible + PAGE_SIZE });
 
   const selectCategory = (value: string) => {
-    setCategory(value);
     setBrand("All");
     const next = new URLSearchParams(searchParams);
     if (value === "All") next.delete("category");
@@ -212,7 +209,7 @@ export default function Products() {
             <div className="mt-12 flex flex-col items-center gap-3">
               <button
                 type="button"
-                onClick={() => setVisible((count) => count + PAGE_SIZE)}
+                onClick={showMore}
                 className="rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-blue-700 hover:bg-blue-700 hover:text-white"
               >
                 Load more products
