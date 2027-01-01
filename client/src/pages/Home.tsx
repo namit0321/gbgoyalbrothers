@@ -3,8 +3,6 @@ import { ArrowRight, BadgeCheck, Boxes, Tag, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import HeroSlider, { type Slide } from "../components/store/HeroSlider";
 import ProductRail from "../components/store/ProductRail";
-import InStoreStrip from "../components/store/InStoreStrip";
-import VisitStore from "../components/store/VisitStore";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { brandNames } from "@/lib/site";
@@ -81,7 +79,6 @@ export default function Home() {
         Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
       </h1>
       <HeroSlider slides={slides} />
-      <InStoreStrip />
 
       {/* Shop by category */}
       <section className="bg-paper pt-20 md:pt-28">
@@ -142,7 +139,11 @@ export default function Home() {
       {/* Two banners */}
       <section className="bg-paper pb-4">
         <div data-reveal className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:gap-6">
-          <Link to="/quote" className="grain group flex min-h-[340px] flex-col justify-end bg-ink p-8 text-paper sm:p-12">
+          <Link to="/quote" className="group flex min-h-[340px] flex-col">
+            {/* Striped shop awning over the banner */}
+            <div aria-hidden="true" className="awning" />
+            <div aria-hidden="true" className="awning-edge relative z-10" />
+            <div className="grain -mt-[14px] flex flex-1 flex-col justify-end bg-ink p-8 pt-14 text-paper sm:p-12 sm:pt-16">
             <p className="eyebrow text-[#c9b69f]">Buying in bulk?</p>
             <p className="font-display mt-4 text-[56px] leading-[0.92] sm:text-[72px]">
               Get a <em>quote</em>
@@ -151,6 +152,7 @@ export default function Home() {
               <span className="link-draw">Send your list</span>
               <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
+            </div>
           </Link>
 
           <Link
@@ -211,8 +213,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <VisitStore />
 
       {/* Why buy from us */}
       <section className="border-t border-ink/10 bg-tile">
