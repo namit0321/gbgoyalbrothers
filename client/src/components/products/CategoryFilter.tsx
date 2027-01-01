@@ -1,32 +1,6 @@
-const categories = [
-  "All",
-  "Buckets & Mugs",
-  "Dustbins",
-  "Packing Containers",
-  "Storage Containers",
-  "Lunch Boxes",
+import { categoryList } from "@/lib/catalog";
 
-  "Fridge Bottles",
-  "School Bottles",
-  "Steel Bottles & Flasks",
-
-  "Kitchenware",
-  "Shopping & Laundry Baskets",
-  "Utility Baskets",
-  "Stools & Patla",
-  "Drawers & Racks",
-  "Bathroom Accessories",
-  "Cleaning",
-  "Masala & Dry Fruit Boxes",
-  "Multi Utility Stands",
-  "Borosilicate Glassware",
-  "Cutlery & Kitchen Tools",
-  "Kids Series",
-  "Drums",
-  "Planters",
-  "Ice Boxes",
-  "Crates",
-];
+const categories = ["All", ...categoryList];
 
 interface Props {
   selected: string;

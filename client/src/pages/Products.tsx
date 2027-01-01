@@ -1,226 +1,351 @@
-import { useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ChevronDown, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
-import PageHero from "../components/common/PageHero";
 import ProductGrid from "../components/products/ProductGrid";
 import ProductSearch from "../components/products/ProductSearch";
-import CategoryFilter from "../components/products/CategoryFilter";
-import BrandFilter from "../components/products/BrandFilter";
+import FilterPanel from "../components/products/FilterPanel";
 import { products } from "../data/products";
+import { countBy } from "@/lib/catalog";
+import type { Product } from "@/types/product";
 
 const PAGE_SIZE = 24;
 
-const categoryCounts = products.reduce<Record<string, number>>((counts, product) => {
-  counts[product.category] = (counts[product.category] ?? 0) + 1;
-  counts.All = (counts.All ?? 0) + 1;
-  return counts;
-}, {});
+type Sort = "featured" | "name-asc" | "name-desc" | "brand";
+
+const sortOptions: { value: Sort; label: string }[] = [
+  { value: "featured", label: "Featured" },
+  { value: "name-asc", label: "Name, A to Z" },
+  { value: "name-desc", label: "Name, Z to A" },
+  { value: "brand", label: "Brand" },
+];
+
+const sorters: Record<Sort, (a: Product, b: Product) => number> = {
+  featured: (a, b) => Number(b.featured) - Number(a.featured),
+  "name-asc": (a, b) => a.name.localeCompare(b.name),
+  "name-desc": (a, b) => b.name.localeCompare(a.name),
+  brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name),
+};
+
+function matchesSearch(product: Product, query: string) {
+  if (!query) return true;
+  return (
+    product.name.toLowerCase().includes(query) ||
+    product.brand.toLowerCase().includes(query) ||
+    product.category.toLowerCase().includes(query) ||
+    product.description.toLowerCase().includes(query)
+  );
+}
 
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [search, setSearch] = useState("");
-  const [brand, setBrand] = useState("All");
-  const [showBrands, setShowBrands] = useState(false);
-
   // The category lives in the page address, so links and the back button work
   const category = searchParams.get("category") || "All";
 
+  const [search, setSearch] = useState("");
+  const [brands, setBrands] = useState<string[]>([]);
+  const [sort, setSort] = useState<Sort>("featured");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
   // "Load more" count, which starts again from the first page whenever the
-  // filters change
-  const filterKey = `${search}|${category}|${brand}`;
+  // filters or the sort order change
+  const filterKey = `${search}|${category}|${brands.join(",")}|${sort}`;
   const [paging, setPaging] = useState({ key: filterKey, count: PAGE_SIZE });
   const visible = paging.key === filterKey ? paging.count : PAGE_SIZE;
   const showMore = () => setPaging({ key: filterKey, count: visible + PAGE_SIZE });
 
+  // Lock the page behind the mobile filter drawer, and close it with Escape
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setFiltersOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [filtersOpen]);
+
   const selectCategory = (value: string) => {
-    setBrand("All");
+    setBrands([]);
     const next = new URLSearchParams(searchParams);
     if (value === "All") next.delete("category");
     else next.set("category", value);
     setSearchParams(next, { replace: true });
   };
 
+  const toggleBrand = (value: string) =>
+    setBrands((current) =>
+      current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value]
+    );
+
   const resetFilters = () => {
     setSearch("");
-    setBrand("All");
+    setBrands([]);
     selectCategory("All");
   };
 
-  // Filter Products
-  const filteredProducts = useMemo(() => {
-    const query = search.toLowerCase();
+  const query = search.trim().toLowerCase();
 
-    return products.filter((product) => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(query) ||
-        product.brand.toLowerCase().includes(query) ||
-        product.category.toLowerCase().includes(query) ||
-        product.description.toLowerCase().includes(query);
-
-      const matchesCategory =
-        category === "All" || product.category === category;
-
-      const matchesBrand = brand === "All" || product.brand === brand;
-
-      return matchesSearch && matchesCategory && matchesBrand;
-    });
-  }, [search, category, brand]);
-
-  // Brands that have products in the chosen category
-  const availableBrands = useMemo(
-    () =>
-      new Set(
-        products
-          .filter((product) => category === "All" || product.category === category)
-          .map((product) => product.brand)
-      ),
-    [category]
+  // Products matching the search, before category and brand filters
+  const searched = useMemo(
+    () => products.filter((product) => matchesSearch(product, query)),
+    [query]
   );
 
-  // Stats
+  const inCategory = useMemo(
+    () =>
+      category === "All"
+        ? searched
+        : searched.filter((product) => product.category === category),
+    [searched, category]
+  );
+
+  const filteredProducts = useMemo(() => {
+    const list =
+      brands.length === 0
+        ? inCategory
+        : inCategory.filter((product) => brands.includes(product.brand));
+    return [...list].sort(sorters[sort]);
+  }, [inCategory, brands, sort]);
+
+  const categoryCounts = useMemo(() => countBy(searched, "category"), [searched]);
+  const brandCounts = useMemo(() => countBy(inCategory, "brand"), [inCategory]);
+
   const totalProducts = filteredProducts.length;
+  const shownProducts = filteredProducts.slice(0, visible);
+  const activeCount = (category !== "All" ? 1 : 0) + brands.length;
+  const hasFilters = activeCount > 0 || search !== "";
 
-  const totalCategories = new Set(
-    filteredProducts.map((product) => product.category)
-  ).size;
-
-  const totalBrands = new Set(
-    filteredProducts.map((product) => product.brand)
-  ).size;
-
-  // Dynamic Hero
-  const pageTitle =
-    category === "All"
-      ? `Explore ${totalProducts}+ Premium Products`
-      : `Explore ${category}`;
+  const pageTitle = category === "All" ? "All products" : category;
 
   const pageDescription =
     category === "All"
       ? "Browse our complete collection of premium household products, kitchenware, borosilicate glassware, storage solutions, commercial dustbins and utility products from India's leading brands."
       : `Browse our premium collection of ${category.toLowerCase()} from India's leading brands.`;
 
-  const hasFilters = search !== "" || category !== "All" || brand !== "All";
-  const shownProducts = filteredProducts.slice(0, visible);
-
-  const stats = [
-    { value: totalProducts, label: category === "All" ? "Products" : "Products Found" },
-    { value: totalCategories, label: "Categories" },
-    { value: totalBrands, label: "Brands" },
-  ];
+  const filterPanel = (
+    <FilterPanel
+      category={category}
+      onCategory={selectCategory}
+      categoryCounts={categoryCounts}
+      totalCount={searched.length}
+      brands={brands}
+      onToggleBrand={toggleBrand}
+      onClearBrands={() => setBrands([])}
+      brandCounts={brandCounts}
+    />
+  );
 
   return (
     <MainLayout>
-      {/* Hero */}
-      <PageHero
-        eyebrow="PRODUCT CATALOGUE"
-        breadcrumb="Products"
-        title={pageTitle}
-        description={pageDescription}
-      >
-        <dl className="flex flex-wrap gap-3">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="min-w-[120px] rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur"
-            >
-              <dd className="text-2xl font-bold tabular-nums">{stat.value}</dd>
-              <dt className="text-sm text-neutral-300">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-      </PageHero>
+      {/* Header */}
+      <section className="border-b border-neutral-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
+          >
+            <Link to="/" className="hover:text-neutral-950">
+              Home
+            </Link>
+            <ChevronRight aria-hidden="true" className="h-4 w-4" />
+            {category === "All" ? (
+              <span className="text-neutral-950">Products</span>
+            ) : (
+              <>
+                <Link to="/products" className="hover:text-neutral-950">
+                  Products
+                </Link>
+                <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                <span className="text-neutral-950">{category}</span>
+              </>
+            )}
+          </nav>
 
-      {/* Search + Filters */}
-      <section className="sticky top-20 z-30 border-b border-neutral-200 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
-          <div className="flex gap-3">
-            <div className="flex-1">
-              <ProductSearch value={search} onChange={setSearch} />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowBrands((open) => !open)}
-              aria-expanded={showBrands}
-              className={`inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${
-                showBrands || brand !== "All"
-                  ? "border-neutral-900 bg-neutral-900 text-white"
-                  : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
-              }`}
-            >
-              <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
-              <span className="hidden sm:inline">
-                {brand === "All" ? "Brands" : brand}
-              </span>
-            </button>
-          </div>
-
-          {showBrands && (
-            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
-                Browse by manufacturer
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <h1 className="text-4xl font-semibold tracking-[-0.04em] text-neutral-950 sm:text-5xl lg:text-6xl">
+                {pageTitle}
+              </h1>
+              <p className="mt-4 text-base leading-7 text-neutral-600 sm:text-lg">
+                {pageDescription}
               </p>
-              <BrandFilter
-                selected={brand}
-                onSelect={setBrand}
-                available={availableBrands}
-              />
             </div>
-          )}
 
-          <CategoryFilter
-            selected={category}
-            onSelect={selectCategory}
-            counts={categoryCounts}
-          />
+            <p className="text-sm text-neutral-500">
+              <span className="font-semibold text-neutral-950">{totalProducts}</span>{" "}
+              {totalProducts === 1 ? "product" : "products"}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Products */}
-      <section className="py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-neutral-600">
-              Showing{" "}
-              <span className="font-semibold text-neutral-900">
-                {Math.min(visible, totalProducts)}
-              </span>{" "}
-              of <span className="font-semibold text-neutral-900">{totalProducts}</span>{" "}
-              products
-            </p>
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+          {/* Sidebar (desktop) */}
+          <aside className="hidden lg:block" aria-label="Filters">
+            <div className="no-scrollbar sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto py-8 pr-1">
+              {filterPanel}
+            </div>
+          </aside>
 
-            {hasFilters && (
+          <div className="min-w-0">
+            {/* Toolbar */}
+            <div className="sticky top-20 z-30 -mx-4 border-b border-neutral-200 bg-white/90 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="min-w-0 flex-1 basis-full sm:basis-auto">
+                  <ProductSearch value={search} onChange={setSearch} />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen(true)}
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-neutral-300 px-5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950 sm:flex-none lg:hidden"
+                >
+                  <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
+                  Filters
+                  {activeCount > 0 && (
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-neutral-950 px-1.5 text-[11px] text-white">
+                      {activeCount}
+                    </span>
+                  )}
+                </button>
+
+                <label className="relative flex-1 sm:flex-none">
+                  <span className="sr-only">Sort products</span>
+                  <select
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as Sort)}
+                    className="h-12 w-full appearance-none rounded-full border border-neutral-300 bg-white pl-5 pr-10 text-sm font-semibold text-neutral-900 transition hover:border-neutral-950 focus:border-neutral-950 focus:outline-none focus:ring-4 focus:ring-neutral-200 sm:w-auto"
+                  >
+                    {sortOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        Sort: {option.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
+                  />
+                </label>
+              </div>
+
+              {/* Active filters */}
+              {hasFilters && (
+                <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto">
+                  {category !== "All" && (
+                    <FilterChip label={category} onRemove={() => selectCategory("All")} />
+                  )}
+                  {brands.map((brand) => (
+                    <FilterChip key={brand} label={brand} onRemove={() => toggleBrand(brand)} />
+                  ))}
+                  {search && (
+                    <FilterChip label={`“${search}”`} onRemove={() => setSearch("")} />
+                  )}
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="shrink-0 px-2 text-sm font-semibold text-neutral-600 underline underline-offset-4 hover:text-neutral-950"
+                  >
+                    Clear all
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Products */}
+            <div className="pt-8">
+              <ProductGrid products={shownProducts} onReset={resetFilters} />
+
+              {visible < totalProducts && (
+                <div className="mx-auto mt-14 flex max-w-xs flex-col items-center gap-4 text-center">
+                  <p className="text-sm text-neutral-600">
+                    Showing {Math.min(visible, totalProducts)} of {totalProducts} products
+                  </p>
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-200">
+                    <div
+                      className="h-full rounded-full bg-neutral-950 transition-[width]"
+                      style={{ width: `${(Math.min(visible, totalProducts) / totalProducts) * 100}%` }}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={showMore}
+                    className="h-12 rounded-full bg-neutral-950 px-8 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                  >
+                    Load more
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filter drawer (mobile and tablet) */}
+      {filtersOpen && (
+        <div className="fixed inset-0 z-[999] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
+          <div
+            onClick={() => setFiltersOpen(false)}
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
+          />
+
+          <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-white shadow-2xl [animation:slideInLeft_250ms_ease-out]">
+            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
+              <h2 className="text-lg font-semibold">Filters</h2>
+              <button
+                type="button"
+                aria-label="Close filters"
+                onClick={() => setFiltersOpen(false)}
+                className="rounded-full p-2 text-neutral-600 transition hover:bg-neutral-100"
+              >
+                <X aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-3 py-6">{filterPanel}</div>
+
+            <div className="flex gap-3 border-t border-neutral-200 p-4">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+                className="h-12 flex-1 rounded-full border border-neutral-300 text-sm font-semibold text-neutral-900"
               >
-                <X aria-hidden="true" className="h-4 w-4" />
-                Clear filters
+                Clear all
               </button>
-            )}
-          </div>
-
-          <ProductGrid products={shownProducts} onReset={resetFilters} />
-
-          {visible < totalProducts && (
-            <div className="mt-12 flex flex-col items-center gap-3">
               <button
                 type="button"
-                onClick={showMore}
-                className="rounded-full border border-neutral-300 bg-white px-7 py-3 text-sm font-semibold text-neutral-800 shadow-sm transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+                onClick={() => setFiltersOpen(false)}
+                className="h-12 flex-[2] rounded-full bg-neutral-950 text-sm font-semibold text-white"
               >
-                Load more products
+                Show {totalProducts} products
               </button>
-              <p className="text-xs text-neutral-500">
-                {totalProducts - visible} more to see
-              </p>
             </div>
-          )}
+          </div>
         </div>
-      </section>
+      )}
     </MainLayout>
+  );
+}
+
+function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neutral-100 py-1.5 pl-3 pr-1.5 text-sm font-medium text-neutral-900">
+      {label}
+      <button
+        type="button"
+        aria-label={`Remove ${label}`}
+        onClick={onRemove}
+        className="rounded-full p-0.5 text-neutral-500 transition hover:bg-neutral-200 hover:text-neutral-950"
+      >
+        <X aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
+    </span>
   );
 }

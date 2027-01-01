@@ -19,7 +19,7 @@ export default function ProductSearch({ value, onChange }: Props) {
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search by product name or brand..."
         aria-label="Search products"
-        className="h-12 w-full rounded-xl border border-neutral-200 bg-neutral-50 pl-12 pr-11 text-base text-neutral-900 transition placeholder:text-neutral-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100 [&::-webkit-search-cancel-button]:hidden"
+        className="h-12 w-full rounded-full border border-neutral-300 bg-white pl-12 pr-11 text-base text-neutral-900 transition placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none focus:ring-4 focus:ring-neutral-200 [&::-webkit-search-cancel-button]:hidden"
       />
 
       {value && (
