@@ -10,7 +10,7 @@ interface ProductGridProps {
 export default function ProductGrid({ products, onReset }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="rounded-none border border-dashed border-neutral-300 bg-white px-6 py-20 text-center">
+      <div className="rounded-none border border-dashed border-ink/15 bg-paper px-6 py-20 text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-none bg-neutral-100 text-neutral-500">
           <SearchX aria-hidden="true" className="h-7 w-7" />
         </span>

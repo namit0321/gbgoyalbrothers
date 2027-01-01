@@ -12,14 +12,14 @@ const footerCategories = [
   "Ice Boxes",
 ];
 
-const headingClass = "text-xs font-black uppercase tracking-[0.2em] text-white";
-const linkClass = "transition hover:text-white";
+const headingClass = "text-[10px] font-medium uppercase tracking-[0.3em] text-[#c9b69f]";
+const linkClass = "link-draw transition-colors duration-300 hover:text-paper";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-black text-neutral-400">
+    <footer className="grain bg-ink text-neutral-400">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
@@ -31,11 +31,11 @@ export default function Footer() {
                 width={44}
                 height={44}
                 loading="lazy"
-                className="h-11 w-11 bg-white object-contain p-1"
+                className="h-11 w-11 rounded-full bg-white object-contain p-1"
               />
               <div>
-                <h2 className="text-lg font-black uppercase leading-none tracking-[0.02em] text-white">Goyal Brothers</h2>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-neutral-500">A Unit of Distributions</p>
+                <h2 className="font-display text-[28px] leading-none text-paper">Goyal Brothers</h2>
+                <p className="mt-1.5 text-[9px] uppercase tracking-[0.34em] text-neutral-500">A Unit of Distributions</p>
               </div>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-6">

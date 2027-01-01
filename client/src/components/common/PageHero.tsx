@@ -18,7 +18,7 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-neutral-200 bg-[#f3f3f3] text-black">
+    <section className="relative isolate overflow-hidden border-b border-neutral-200 bg-tile text-black">
       {/* Background */}
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
@@ -41,7 +41,7 @@ export default function PageHero({
           </p>
         )}
 
-        <h1 className="mt-3 max-w-4xl text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] text-balance sm:text-5xl lg:text-7xl">
+        <h1 className="font-display mt-3 max-w-4xl text-5xl leading-[0.95] text-balance sm:text-6xl lg:text-8xl">
           {title}
         </h1>
 

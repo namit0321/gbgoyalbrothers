@@ -152,7 +152,7 @@ export default function Products() {
   return (
     <MainLayout>
       {/* Header */}
-      <section className="border-b border-neutral-200 bg-white">
+      <section className="border-b border-ink/10 bg-paper">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
           <nav
             aria-label="Breadcrumb"
@@ -177,7 +177,7 @@ export default function Products() {
 
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] text-black sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-5xl leading-[0.95] text-ink sm:text-6xl lg:text-7xl">
                 {pageTitle}
               </h1>
               <p className="mt-4 text-base leading-7 text-neutral-500 sm:text-lg">
@@ -193,7 +193,7 @@ export default function Products() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
           {/* Sidebar (desktop) */}
           <aside className="hidden lg:block" aria-label="Filters">
@@ -204,7 +204,7 @@ export default function Products() {
 
           <div className="min-w-0">
             {/* Toolbar */}
-            <div className="sticky top-20 z-30 -mx-4 border-b border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8">
+            <div className="sticky top-20 z-30 -mx-4 border-b border-ink/10 bg-paper/90 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                   <ProductSearch value={search} onChange={setSearch} />
@@ -304,7 +304,7 @@ export default function Products() {
             className="absolute inset-0 bg-black/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
           />
 
-          <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-white shadow-2xl [animation:slideInLeft_250ms_ease-out]">
+          <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-paper shadow-2xl [animation:slideInLeft_250ms_ease-out]">
             <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
               <h2 className="text-lg font-semibold">Filters</h2>
               <button

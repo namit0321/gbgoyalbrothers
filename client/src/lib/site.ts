@@ -46,10 +46,10 @@ export const brandNames = [
 
 // Light grey shades used for tiles
 export const tileTints = [
-  "bg-[#f3f3f3]",
-  "bg-[#efefef]",
-  "bg-[#f3f3f3]",
-  "bg-[#efefef]",
-  "bg-[#f3f3f3]",
-  "bg-[#efefef]",
+  "bg-tile",
+  "bg-tile",
+  "bg-tile",
+  "bg-tile",
+  "bg-tile",
+  "bg-tile",
 ];

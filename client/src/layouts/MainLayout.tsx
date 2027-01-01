@@ -18,7 +18,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   const isHomePage = location.pathname === "/";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white pb-20 text-neutral-900 lg:pb-0">
+    <div className="flex min-h-screen flex-col bg-paper pb-20 text-ink lg:pb-0">
       {/* Navigation */}
       <Navbar />
 

@@ -57,7 +57,7 @@ export default function ProductDetails() {
     return (
       <MainLayout>
         <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-4xl font-black uppercase tracking-[-0.01em] text-black">
+          <h1 className="font-display text-5xl text-ink">
             Product Not Found
           </h1>
 
@@ -114,7 +114,7 @@ Thank you.`
 
   return (
     <MainLayout>
-      <section className="bg-white">
+      <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12">
           {/* Breadcrumb */}
           <nav
@@ -175,7 +175,7 @@ Thank you.`
                 </Link>
               </div>
 
-              <h1 className="mt-4 text-3xl font-black uppercase leading-[1] tracking-[-0.01em] text-balance text-black sm:text-4xl lg:text-5xl">
+              <h1 className="font-display mt-4 text-4xl leading-[1.02] text-balance text-ink sm:text-5xl lg:text-6xl">
                 {product.name}
               </h1>
 
@@ -281,7 +281,7 @@ Thank you.`
         <section className="surface-cream py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">
+              <h2 className="font-display text-4xl text-ink sm:text-5xl">
                 More in {product.category}
               </h2>
               <Link

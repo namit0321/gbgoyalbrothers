@@ -7,7 +7,7 @@ import { whatsappHref } from "@/lib/contact";
 export default function MobileActionBar() {
   return (
     <div className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden">
-      <div className="flex items-center gap-1 rounded-full bg-white/95 p-1.5 shadow-2xl shadow-black/10 ring-1 ring-neutral-200 backdrop-blur-xl">
+      <div className="flex items-center gap-1 rounded-full bg-paper/90 p-1.5 shadow-[0_20px_50px_-20px_rgba(60,45,30,0.45)] ring-1 ring-ink/10 backdrop-blur-xl">
         <a
           href={site.phoneHref}
           aria-label="Call Goyal Brothers"
@@ -26,7 +26,7 @@ export default function MobileActionBar() {
         </a>
         <Link
           to="/quote"
-          className="flex h-10 items-center rounded-full bg-black px-5 text-xs font-bold uppercase tracking-[0.12em] text-white"
+          className="flex h-10 items-center rounded-full bg-ink px-5 text-[10px] font-medium uppercase tracking-[0.22em] text-paper"
         >
           Get a Quote
         </Link>

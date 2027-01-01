@@ -20,27 +20,27 @@ export default function ProductRail({ title, subtitle, href, products }: Product
   };
 
   return (
-    <section className="bg-white py-12 md:py-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <section className="bg-paper py-16 md:py-24">
+      <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">{title}</h2>
-            {subtitle && <p className="mt-1 text-sm text-neutral-500">{subtitle}</p>}
+            {subtitle && <p className="eyebrow text-clay">{subtitle}</p>}
+            <h2 className="font-display mt-3 text-[40px] leading-none text-ink sm:text-[52px]">{title}</h2>
           </div>
 
           <div className="flex items-center gap-2">
             <Link
               to={href}
-              className="mr-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-black underline-offset-4 hover:underline"
+              className="link-draw group mr-2 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-ink"
             >
               View all
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <button
               type="button"
               aria-label={`Scroll ${title} left`}
               onClick={() => scroll(-1)}
-              className="hidden h-10 w-10 items-center justify-center border border-neutral-300 text-black transition hover:border-black md:flex"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:border-ink hover:bg-ink hover:text-paper md:flex"
             >
               <ChevronLeft aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -48,7 +48,7 @@ export default function ProductRail({ title, subtitle, href, products }: Product
               type="button"
               aria-label={`Scroll ${title} right`}
               onClick={() => scroll(1)}
-              className="hidden h-10 w-10 items-center justify-center border border-neutral-300 text-black transition hover:border-black md:flex"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-ink/20 text-ink transition hover:border-ink hover:bg-ink hover:text-paper md:flex"
             >
               <ChevronRight aria-hidden="true" className="h-4 w-4" />
             </button>
@@ -57,10 +57,10 @@ export default function ProductRail({ title, subtitle, href, products }: Product
 
         <div
           ref={track}
-          className="no-scrollbar -mx-5 mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:gap-4 sm:px-8"
+          className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:gap-6 sm:px-8"
         >
           {products.map((product) => (
-            <div key={product.id} className="w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-[23.5%]">
+            <div key={product.id} className="w-[62%] shrink-0 snap-start sm:w-[34%] lg:w-[23%]">
               <ProductCard product={product} />
             </div>
           ))}
