@@ -26,7 +26,7 @@ const slides: Slide[] = [
   {
     eyebrow: "New arrivals",
     title: "Kolorr",
-    text: "Thermosteel bottles, lunch boxes, PET bottles and jars, now at GB Goyal Brothers.",
+    text: "Thermosteel bottles, lunch boxes and Active and Kids bottles, now at GB Goyal Brothers.",
     image: byId(2023)?.image ?? kolorr[0].image,
     imageAlt: "Kolorr Thunder+ thermosteel bottles",
     href: "/products?brand=Kolorr",
@@ -167,7 +167,7 @@ export default function Home() {
 
       <ProductRail
         title="New arrivals: Kolorr"
-        subtitle="Thermosteel, lunch boxes, bottles and jars"
+        subtitle="Thermosteel, lunch boxes, Active and Kids bottles"
         href="/products?brand=Kolorr"
         products={pick(kolorr, 12)}
       />
