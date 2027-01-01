@@ -13,7 +13,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group flex flex-col">
       {/* Image */}
-      <div className="relative overflow-hidden rounded-2xl bg-neutral-100">
+      <div className="relative overflow-hidden rounded-2xl bg-stone-100">
         <Link to={detailHref} aria-label={product.name} className="block">
           <img
             src={product.image}
@@ -28,7 +28,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Link>
 
         {product.featured && (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-900 shadow-sm">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-stone-900 shadow-sm">
             Featured
           </span>
         )}
@@ -37,7 +37,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-3 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:block">
           <Link
             to={quoteHref(product)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-neutral-950 text-sm font-semibold text-white shadow-lg transition hover:bg-neutral-800"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-stone-950 text-sm font-semibold text-white shadow-lg transition hover:bg-stone-800"
           >
             <MessageSquareQuote aria-hidden="true" className="h-4 w-4" />
             Get quote
@@ -47,24 +47,24 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       {/* Details */}
       <div className="mt-3 flex flex-1 flex-col px-0.5 sm:mt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-500">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500">
           {product.brand}
         </p>
 
-        <h3 className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-neutral-950 sm:text-base">
+        <h3 className="mt-1 line-clamp-2 text-sm font-medium leading-snug text-stone-950 sm:text-base">
           <Link to={detailHref} className="hover:underline hover:underline-offset-4">
             {product.name}
           </Link>
         </h3>
 
-        <p className="mt-1 truncate text-xs text-neutral-500 sm:text-sm">{product.category}</p>
+        <p className="mt-1 truncate text-xs text-stone-500 sm:text-sm">{product.category}</p>
 
         <div className="mt-2 flex items-center justify-between gap-2">
           <span className="text-sm font-semibold text-brand-700">Price on request</span>
           <Link
             to={quoteHref(product)}
             aria-label={`Get quote for ${product.name}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-950 lg:hidden"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-stone-950 lg:hidden"
           >
             Quote
             <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

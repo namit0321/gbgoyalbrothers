@@ -56,17 +56,17 @@ export default function ProductDetails() {
     return (
       <MainLayout>
         <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-neutral-900">
+          <h1 className="font-display text-4xl font-normal tracking-[-0.02em] text-stone-900">
             Product Not Found
           </h1>
 
-          <p className="mt-4 text-neutral-600">
+          <p className="mt-4 text-stone-600">
             The product you're looking for doesn't exist.
           </p>
 
           <Button
             asChild
-            className="mt-8 h-11 rounded-full bg-neutral-950 px-6 text-white hover:bg-neutral-800"
+            className="mt-8 h-11 rounded-full bg-stone-950 px-6 text-white hover:bg-stone-800"
           >
             <Link to="/products">Back to Products</Link>
           </Button>
@@ -118,7 +118,7 @@ Thank you.`
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
+            className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-stone-500"
           >
             <Link to="/" className="hover:text-brand-700">
               Home
@@ -135,7 +135,7 @@ Thank you.`
               {product.category}
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
-            <span className="font-medium text-neutral-800">{product.name}</span>
+            <span className="font-medium text-stone-800">{product.name}</span>
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -145,14 +145,14 @@ Thank you.`
                 type="button"
                 onClick={() => setShowImage(true)}
                 aria-label={`Enlarge image of ${product.name}`}
-                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#e3f6ec] via-[#f5efdf] to-[#eee9fc] p-8 cursor-zoom-in"
+                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-[#efe7db] p-8 cursor-zoom-in"
               >
                 <img
                   src={product.image}
                   alt={product.name}
                   className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-neutral-700 shadow ring-1 ring-neutral-200 backdrop-blur">
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-stone-700 shadow ring-1 ring-stone-200 backdrop-blur">
                   <Expand aria-hidden="true" className="h-3.5 w-3.5" />
                   Tap to enlarge
                 </span>
@@ -167,17 +167,17 @@ Thank you.`
                 </span>
                 <Link
                   to={`/products?category=${encodeURIComponent(product.category)}`}
-                  className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600 transition hover:bg-neutral-200"
+                  className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-600 transition hover:bg-stone-200"
                 >
                   {product.category}
                 </Link>
               </div>
 
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.035em] text-balance text-neutral-950 sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-4xl font-display font-normal tracking-[-0.02em] text-balance text-stone-950 sm:text-5xl lg:text-6xl">
                 {product.name}
               </h1>
 
-              <p className="mt-5 text-lg leading-8 text-neutral-600">
+              <p className="mt-5 text-lg leading-8 text-stone-600">
                 {product.description}
               </p>
 
@@ -185,7 +185,7 @@ Thank you.`
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-neutral-950 text-base font-semibold text-white shadow-lg shadow-neutral-950/15 hover:bg-neutral-800 sm:col-span-2"
+                  className="h-12 rounded-full bg-stone-950 text-base font-semibold text-white shadow-lg shadow-stone-950/15 hover:bg-stone-800 sm:col-span-2"
                 >
                   <Link to={quoteLink}>
                     Request Quote
@@ -210,7 +210,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800"
+                  className="h-12 rounded-full border-stone-300 text-base font-semibold text-stone-800"
                 >
                   <a href={site.phoneHref}>
                     <Phone aria-hidden="true" className="h-4 w-4" />
@@ -221,7 +221,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800 sm:col-span-2"
+                  className="h-12 rounded-full border-stone-300 text-base font-semibold text-stone-800 sm:col-span-2"
                 >
                   <a href={`mailto:${site.email}?subject=${emailSubject}&body=${emailBody}`}>
                     <Mail aria-hidden="true" className="h-4 w-4" />
@@ -231,12 +231,12 @@ Thank you.`
               </div>
 
               {/* Features */}
-              <div className="mt-10 rounded-2xl border border-neutral-200 p-6">
-                <h2 className="text-lg font-semibold text-neutral-900">Product Features</h2>
+              <div className="mt-10 rounded-2xl border border-stone-200 p-6">
+                <h2 className="text-lg font-semibold text-stone-900">Product Features</h2>
 
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-neutral-700">
+                    <li key={feature} className="flex items-center gap-3 text-stone-700">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-600 ring-1 ring-green-100">
                         <Check aria-hidden="true" className="h-3.5 w-3.5" />
                       </span>
@@ -246,14 +246,14 @@ Thank you.`
                 </ul>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-neutral-200 p-6">
-                <h2 className="text-lg font-semibold text-neutral-900">Ideal For</h2>
+              <div className="mt-5 rounded-2xl border border-stone-200 p-6">
+                <h2 className="text-lg font-semibold text-stone-900">Ideal For</h2>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {idealFor.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full bg-neutral-100 px-4 py-1.5 text-sm font-medium text-neutral-700"
+                      className="rounded-full bg-stone-100 px-4 py-1.5 text-sm font-medium text-stone-700"
                     >
                       {item}
                     </span>
@@ -261,10 +261,10 @@ Thank you.`
                 </div>
               </div>
 
-              <div className="mesh-dark mt-5 rounded-3xl p-6 text-white">
+              <div className="surface-dark mt-5 rounded-3xl p-6 text-white">
                 <h2 className="text-xl font-bold">Need Bulk Orders?</h2>
 
-                <p className="mt-2 leading-7 text-neutral-400">
+                <p className="mt-2 leading-7 text-stone-400">
                   Contact GB Goyal Brothers for wholesale pricing, dealership
                   enquiries and bulk purchase requirements.
                 </p>
@@ -276,15 +276,15 @@ Thank you.`
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="mesh-cream py-14 md:py-20">
+        <section className="surface-cream py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">
+              <h2 className="font-display text-3xl font-normal tracking-[-0.02em] text-stone-900 sm:text-3xl">
                 More in {product.category}
               </h2>
               <Link
                 to={`/products?category=${encodeURIComponent(product.category)}`}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-neutral-950"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-stone-950"
               >
                 View all
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -302,7 +302,7 @@ Thank you.`
 
       {showImage && (
         <div
-          className="fixed inset-0 z-[9999] overflow-auto bg-neutral-950/90 backdrop-blur-sm [animation:fadeIn_150ms_ease-out]"
+          className="fixed inset-0 z-[9999] overflow-auto bg-stone-950/90 backdrop-blur-sm [animation:fadeIn_150ms_ease-out]"
           onClick={closeImage}
           role="dialog"
           aria-modal="true"
@@ -312,7 +312,7 @@ Thank you.`
             type="button"
             aria-label="Close enlarged product image"
             onClick={closeImage}
-            className="fixed right-5 top-5 z-20 rounded-full bg-white p-3 text-neutral-900 shadow-xl transition hover:scale-110 hover:bg-neutral-100"
+            className="fixed right-5 top-5 z-20 rounded-full bg-white p-3 text-stone-900 shadow-xl transition hover:scale-110 hover:bg-stone-100"
           >
             <X className="h-6 w-6" aria-hidden="true" />
           </button>

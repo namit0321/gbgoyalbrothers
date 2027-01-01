@@ -6,40 +6,40 @@ const features = [
     icon: ShieldCheck,
     title: "Quality Assured",
     description: "We supply high-quality plastic products from trusted brands.",
-    tone: "bg-brand-500 text-white",
+    tone: "bg-brand-700 text-white",
   },
   {
     icon: PackageCheck,
     title: "Wide Product Range",
     description:
       "Houseware, commercial products, industrial plastic solutions and more.",
-    tone: "bg-violet-500 text-white",
+    tone: "bg-[#2b2622] text-[#f4efe7]",
   },
   {
     icon: Truck,
     title: "Bulk Supply",
     description:
       "Reliable wholesale supply for retailers, institutions and businesses.",
-    tone: "bg-lime-300 text-neutral-950",
+    tone: "bg-[#e8dfd1] text-stone-950",
   },
   {
     icon: Users,
     title: "Trusted Partner",
     description:
       "Serving dealers, schools, hospitals, hotels, malls and industries.",
-    tone: "bg-orange-400 text-white",
+    tone: "bg-[#b9a48a] text-white",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="mesh-cream py-20 md:py-28">
+    <section className="surface-cream py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="WHY CHOOSE US"
           title={
             <>
-              Why <span className="text-gradient-dark">GB Goyal Brothers?</span>
+              Why <span className="text-accent-dark">GB Goyal Brothers?</span>
             </>
           }
           description="We are committed to providing premium products, competitive pricing and dependable service for every customer."
@@ -56,7 +56,7 @@ export default function WhyChooseUs() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 -top-4 text-8xl font-semibold tracking-tighter text-neutral-100 transition group-hover:text-neutral-200/70"
+                  className="absolute -right-2 -top-4 font-display text-8xl font-normal tracking-tighter text-stone-100 transition group-hover:text-stone-200/70"
                 >
                   0{index + 1}
                 </span>
@@ -65,11 +65,11 @@ export default function WhyChooseUs() {
                   <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
-                <h3 className="relative mt-8 text-xl font-semibold tracking-[-0.02em] text-neutral-950">
+                <h3 className="relative mt-8 text-xl font-display font-normal tracking-[-0.02em] text-stone-950">
                   {item.title}
                 </h3>
 
-                <p className="relative mt-2 text-sm leading-6 text-neutral-600">
+                <p className="relative mt-2 text-sm leading-6 text-stone-600">
                   {item.description}
                 </p>
               </div>

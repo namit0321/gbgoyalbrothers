@@ -23,13 +23,13 @@ const industries = [
 
 export default function Industries() {
   return (
-    <section className="mesh-dark relative isolate overflow-hidden py-20 md:py-28">
+    <section className="surface-dark relative isolate overflow-hidden py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           tone="dark"
           eyebrow="INDUSTRIES WE SERVE"
           title="Trusted Across Every Industry"
-          description="We proudly supply premium plastic products to businesses, institutions and organizations across India."
+          description="We proudly supply premium plastic products to businesses, institutions and organizations across Delhi NCR."
         />
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -39,10 +39,10 @@ export default function Industries() {
             return (
               <div
                 key={industry.title}
-                className="glow-border flex flex-col items-center gap-4 rounded-3xl bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08] sm:flex-row sm:text-left"
+                className="line-border flex flex-col items-center gap-4 rounded-3xl bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08] sm:flex-row sm:text-left"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400/25 to-violet-500/25 ring-1 ring-white/10">
-                  <Icon aria-hidden="true" className="h-6 w-6 text-lime-200" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-brand-200" />
                 </div>
 
                 <h3 className="text-sm font-semibold text-white sm:text-base">

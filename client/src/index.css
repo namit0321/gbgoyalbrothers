@@ -6,34 +6,36 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
 
-  /* Green accent, with black and white doing most of the work */
-  --color-brand-50: #effdf6;
-  --color-brand-100: #d7f9e8;
-  --color-brand-200: #b0f1d3;
-  --color-brand-300: #78e2b6;
-  --color-brand-400: #3fcb95;
-  --color-brand-500: #17b07b;
-  --color-brand-600: #009568;
-  --color-brand-700: #008060;
-  --color-brand-800: #06654d;
-  --color-brand-900: #07523f;
-  --color-brand-950: #022e24;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  /* Terracotta accent on warm neutrals */
+  --color-brand-50: #fbf4ef;
+  --color-brand-100: #f5e4d8;
+  --color-brand-200: #ebc7b0;
+  --color-brand-300: #dea383;
+  --color-brand-400: #cd7f59;
+  --color-brand-500: #bb643e;
+  --color-brand-600: #a85433;
+  --color-brand-700: #8c432a;
+  --color-brand-800: #733827;
+  --color-brand-900: #5e3023;
+  --color-brand-950: #331710;
 }
 
 /* shadcn tokens used by the ui/ components */
 :root {
   --radius: 0.75rem;
   --background: #ffffff;
-  --foreground: #0a0a0a;
-  --primary: #0a0a0a;
+  --foreground: #1c1917;
+  --primary: #1c1917;
   --primary-foreground: #ffffff;
-  --secondary: #f5f5f5;
+  --secondary: #f4efe7;
   --secondary-foreground: #0a0a0a;
-  --muted: #f5f5f5;
+  --muted: #f4efe7;
   --muted-foreground: #737373;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #17b07b;
+  --border: #e7e0d6;
+  --input: #e7e0d6;
+  --ring: #bb643e;
   --destructive: #dc2626;
 }
 
@@ -62,15 +64,15 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--foreground);
-  background: #ffffff;
+  background: #fbf9f5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #b0f1d3;
-  color: #022e24;
+  background: #ebc7b0;
+  color: #331710;
 }
 
 /* Hide scrollbars on horizontal chip rows while keeping them scrollable */
@@ -122,54 +124,39 @@ body {
   }
 }
 
-/* ---------- Color grading ---------- */
+/* ---------- Color grading: warm, editorial neutrals ---------- */
 
-/* Dark sections: black with soft green, violet and lime light */
-.mesh-dark {
-  background-color: #07080b;
-  background-image:
-    radial-gradient(42rem 30rem at 12% -5%, rgba(23, 176, 123, 0.45), transparent 60%),
-    radial-gradient(38rem 28rem at 92% 8%, rgba(124, 92, 255, 0.38), transparent 62%),
-    radial-gradient(46rem 30rem at 55% 115%, rgba(190, 242, 100, 0.22), transparent 60%);
+/* Dark sections: warm espresso black, no glows */
+.surface-dark {
+  background-color: #1c1917;
 }
 
-/* Light sections: warm cream with a faint wash of color */
-.mesh-cream {
-  background-color: #f7f5ef;
-  background-image:
-    radial-gradient(40rem 26rem at 0% 0%, rgba(23, 176, 123, 0.10), transparent 60%),
-    radial-gradient(36rem 24rem at 100% 100%, rgba(124, 92, 255, 0.08), transparent 60%);
+/* Light sections: soft cream */
+.surface-cream {
+  background-color: #f4efe7;
 }
 
-.text-gradient {
-  background-image: linear-gradient(95deg, #3fcb95 0%, #bef264 45%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Accent words inside headings: italic serif */
+.text-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #dea383;
 }
 
-.text-gradient-dark {
-  background-image: linear-gradient(95deg, #008060 0%, #4d7c0f 45%, #6d28d9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.text-accent-dark {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #8c432a;
 }
 
-/* Thin glowing border for cards on dark backgrounds */
-.glow-border {
-  position: relative;
+/* Hairline border for cards on dark sections */
+.line-border {
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 231, 0.14);
 }
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(63, 203, 149, 0.7), rgba(167, 139, 250, 0.5), rgba(255, 255, 255, 0.08));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 @keyframes marquee {

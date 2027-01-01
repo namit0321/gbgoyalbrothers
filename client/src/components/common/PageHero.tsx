@@ -18,39 +18,35 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="mesh-dark relative isolate overflow-hidden text-white">
+    <section className="surface-dark relative isolate overflow-hidden text-white">
       {/* Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-      />
 
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-28">
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-sm text-neutral-500"
+            className="mb-6 flex items-center gap-1.5 text-sm text-stone-500"
           >
             <Link to="/" className="transition hover:text-white">
               Home
             </Link>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            <span className="text-neutral-300">{breadcrumb}</span>
+            <span className="text-stone-300">{breadcrumb}</span>
           </nav>
         )}
 
         {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-lime-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-300">
             {eyebrow}
           </p>
         )}
 
-        <h1 className="mt-4 max-w-5xl text-5xl font-semibold tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+        <h1 className="mt-4 max-w-5xl text-5xl font-display font-normal tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl lg:leading-[1.02]">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-5 max-w-3xl text-base leading-7 text-neutral-400 text-pretty sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-stone-400 text-pretty sm:text-lg sm:leading-8">
             {description}
           </p>
         )}

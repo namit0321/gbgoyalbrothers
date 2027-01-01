@@ -41,12 +41,12 @@ export const brandNames = [
   "Saaj",
 ];
 
-// Soft tints used to give each category tile its own color
+// Warm neutral tints used for category tiles
 export const tileTints = [
-  "bg-[#e3f6ec]",
-  "bg-[#eef7d7]",
-  "bg-[#e6f0fb]",
-  "bg-[#eee9fc]",
-  "bg-[#fdeee3]",
-  "bg-[#f5efdf]",
+  "bg-[#efe7db]",
+  "bg-[#e8dfd1]",
+  "bg-[#f2ebe3]",
+  "bg-[#e6ddd0]",
+  "bg-[#f4ece1]",
+  "bg-[#ebe2d6]",
 ];

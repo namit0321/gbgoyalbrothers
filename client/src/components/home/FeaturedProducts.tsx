@@ -32,7 +32,7 @@ export default function FeaturedProducts() {
           <Button
             asChild
             variant="outline"
-            className="h-12 rounded-full bg-neutral-950 px-7 text-base font-semibold text-white hover:bg-neutral-800 hover:text-white"
+            className="h-12 rounded-full bg-stone-950 px-7 text-base font-semibold text-white hover:bg-stone-800 hover:text-white"
           >
             <Link to="/products">
               View All Products

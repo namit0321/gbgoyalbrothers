@@ -173,7 +173,7 @@ export default function Categories() {
 
           <Link
             to="/products"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-950 transition hover:border-stone-950 hover:bg-stone-950 hover:text-white"
           >
             View all products
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -198,21 +198,21 @@ export default function Categories() {
                     {category.icon}
                   </span>
 
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-neutral-700 transition group-hover:bg-neutral-950 group-hover:text-white">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-stone-700 transition group-hover:bg-stone-950 group-hover:text-white">
                     <ArrowRight aria-hidden="true" className="h-4 w-4 -rotate-45 transition group-hover:rotate-0" />
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-base font-semibold leading-snug tracking-[-0.01em] text-neutral-950 sm:text-lg">
+                <h3 className="font-display mt-6 text-lg font-normal leading-snug text-stone-950 sm:text-xl">
                   {category.title}
                 </h3>
 
-                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-neutral-600">
+                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-stone-600">
                   {category.description}
                 </p>
 
                 {count > 0 && (
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500">
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
                     {count} items
                   </p>
                 )}

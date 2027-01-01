@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin, Phone, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin, Phone, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import { Button } from "@/components/ui/button";
 import Categories from "../components/home/Categories";
@@ -22,44 +22,38 @@ const stats = [
   { value: `${brandCount}+`, label: "Trusted Brands" },
 ];
 
-const cardTints = ["bg-[#e3f6ec]", "bg-[#eee9fc]", "bg-[#eef7d7]", "bg-[#e6f0fb]"];
+const cardTints = ["bg-[#e6ddd0]", "bg-[#efe7db]", "bg-[#f2ebe3]", "bg-[#e8dfd1]"];
 
 export default function Home() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="mesh-dark relative isolate overflow-hidden text-white">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]"
-        />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-16 pt-14 sm:px-6 md:pt-20 lg:min-h-[700px] lg:grid-cols-[1.05fr_1fr] lg:pb-20">
+      <section className="surface-cream relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-12 sm:px-6 md:pt-16 lg:min-h-[680px] lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pb-20">
           {/* Left Side */}
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-200 backdrop-blur">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-lime-300" />
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-700">
               A UNIT OF DISTRIBUTIONS
             </p>
 
-            <h1 className="mt-6 text-6xl font-semibold leading-[0.92] tracking-[-0.05em] sm:text-7xl lg:text-[6.5rem]">
-              GB GOYAL <span className="text-gradient">BROTHERS</span>
+            <h1 className="font-display mt-6 text-6xl font-normal leading-[0.95] tracking-[-0.03em] text-stone-950 sm:text-7xl lg:text-[6.25rem]">
+              GB GOYAL <span className="text-accent-dark">BROTHERS</span>
             </h1>
 
-            <p className="mt-7 max-w-xl text-lg leading-8 text-neutral-300 sm:text-xl">
+            <p className="mt-8 max-w-lg text-lg leading-8 text-stone-700 sm:text-xl">
               Your One-Stop Destination for Household, Storage, Kitchen &amp;
               Utility Products.
             </p>
 
-            <p className="mt-4 max-w-xl text-sm leading-7 text-neutral-400 sm:text-base">
+            <p className="mt-4 max-w-lg text-sm uppercase leading-7 tracking-[0.12em] text-stone-500">
               Houseware • Kitchenware • Storage Solutions • Dustbins • Ice Boxes
               • Containers • Cleaning Products
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               <Button
                 asChild
-                className="h-13 rounded-full bg-white px-7 text-base font-semibold text-neutral-950 shadow-[0_0_40px_-8px_rgba(190,242,100,0.6)] hover:bg-lime-200 hover:text-neutral-950"
+                className="h-13 rounded-full bg-stone-950 px-8 text-sm font-semibold uppercase tracking-[0.14em] text-[#f4efe7] hover:bg-brand-700 hover:text-white"
               >
                 <Link to="/products">
                   Explore Products
@@ -70,42 +64,37 @@ export default function Home() {
               <Button
                 asChild
                 variant="outline"
-                className="h-13 rounded-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white backdrop-blur hover:border-white hover:bg-white/10 hover:text-white"
+                className="h-13 rounded-full border-stone-950 bg-transparent px-8 text-sm font-semibold uppercase tracking-[0.14em] text-stone-950 hover:bg-stone-950 hover:text-[#f4efe7]"
               >
                 <Link to="/quote">Request Quote</Link>
               </Button>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-neutral-300">
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-stone-300/70 pt-6 text-sm text-stone-600">
               <span className="flex items-center gap-2">
-                <BadgeCheck aria-hidden="true" className="h-4 w-4 text-brand-400" />
+                <BadgeCheck aria-hidden="true" className="h-4 w-4 text-brand-700" />
                 GST Registered
               </span>
               <span className="flex items-center gap-2">
-                <Truck aria-hidden="true" className="h-4 w-4 text-lime-300" />
-                PAN India Supply
+                <Truck aria-hidden="true" className="h-4 w-4 text-brand-700" />
+                Delhi NCR Supply
               </span>
-              <a href={site.phoneHref} className="flex items-center gap-2 transition hover:text-white">
-                <Phone aria-hidden="true" className="h-4 w-4 text-violet-300" />
+              <a href={site.phoneHref} className="flex items-center gap-2 transition hover:text-stone-950">
+                <Phone aria-hidden="true" className="h-4 w-4 text-brand-700" />
                 {site.phoneDisplay}
               </a>
             </div>
           </div>
 
-          {/* Right Side */}
+          {/* Right Side: editorial product layout */}
           <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute left-1/2 top-1/2 -z-10 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-brand-500/40 via-violet-500/30 to-lime-300/30 blur-3xl"
-            />
-
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              {heroProducts.map((product, index) => (
+              {heroProducts.slice(0, 3).map((product, index) => (
                 <Link
                   key={product.id}
                   to={`/products/${product.id}`}
-                  className={`group relative overflow-hidden rounded-3xl ${cardTints[index % cardTints.length]} shadow-2xl shadow-black/40 transition duration-300 hover:-translate-y-1 hover:rotate-[-0.5deg] ${
-                    index % 2 === 1 ? "translate-y-6 sm:translate-y-10" : ""
+                  className={`group relative overflow-hidden ${cardTints[index % cardTints.length]} ${
+                    index === 0 ? "row-span-2 rounded-t-[999px] rounded-b-3xl" : "rounded-3xl"
                   }`}
                 >
                   <img
@@ -115,44 +104,46 @@ export default function Home() {
                     decoding="async"
                     width={320}
                     height={320}
-                    className="aspect-square w-full object-contain p-5 mix-blend-multiply transition duration-500 group-hover:scale-105 sm:p-7"
+                    className={`w-full object-contain p-6 mix-blend-multiply transition duration-700 group-hover:scale-105 sm:p-8 ${
+                      index === 0 ? "h-full min-h-[320px] sm:min-h-[460px]" : "aspect-square"
+                    }`}
                   />
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl bg-white/90 px-3 py-2 shadow-sm backdrop-blur">
+                  <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-neutral-950 sm:text-sm">
+                      <p className="truncate text-xs font-semibold uppercase tracking-[0.12em] text-stone-950 sm:text-sm">
                         {product.name}
                       </p>
-                      <p className="text-[11px] text-neutral-500">{product.brand}</p>
+                      <p className="text-[11px] uppercase tracking-[0.12em] text-stone-500">{product.brand}</p>
                     </div>
-                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-neutral-500 transition group-hover:text-neutral-950" />
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0 text-stone-500 transition group-hover:text-stone-950" />
                   </div>
                 </Link>
               ))}
             </div>
 
             {/* Logo badge */}
-            <div className="absolute -left-3 -top-5 hidden rounded-2xl bg-white p-3 shadow-2xl shadow-black/40 sm:block lg:-left-8">
+            <div className="absolute -right-2 -top-5 hidden rounded-full bg-[#f4efe7] p-3 shadow-lg ring-1 ring-stone-300/60 sm:block">
               <img
                 src="/images/logo.png"
                 alt="GB Goyal Brothers"
-                width={72}
-                height={72}
-                className="h-16 w-16 object-contain lg:h-[72px] lg:w-[72px]"
+                width={64}
+                height={64}
+                className="h-14 w-14 object-contain lg:h-16 lg:w-16"
               />
             </div>
           </div>
         </div>
 
         {/* Stats strip */}
-        <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-          <dl className="glow-border grid grid-cols-2 rounded-3xl bg-white/[0.04] backdrop-blur md:grid-cols-4">
+        <div className="border-t border-stone-300/70">
+          <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-stone-300/70 px-4 sm:px-6 md:grid-cols-4 md:divide-x">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-4 py-6 text-center md:py-7">
+              <div key={stat.label} className="px-4 py-7 text-center">
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="text-gradient text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+                <dd className="font-display text-4xl font-normal tracking-[-0.02em] text-stone-950 sm:text-5xl">
                   {stat.value}
                 </dd>
-                <dd className="mt-1 text-sm font-medium text-neutral-400">{stat.label}</dd>
+                <dd className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">{stat.label}</dd>
               </div>
             ))}
           </dl>
@@ -174,20 +165,20 @@ export default function Home() {
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-start gap-4 rounded-3xl bg-gradient-to-r from-[#fdeee3] via-[#f5efdf] to-[#eee9fc] p-6 transition hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="group flex flex-col items-start gap-4 rounded-3xl bg-[#e9e1d3] p-6 transition hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-8"
           >
             <div className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-red-600 shadow-sm">
                 <MapPin aria-hidden="true" className="h-6 w-6" />
               </span>
               <div>
-                <p className="text-lg font-semibold text-neutral-950">Visit us</p>
-                <p className="mt-1 text-sm leading-6 text-neutral-700">
+                <p className="text-lg font-semibold text-stone-950">Visit us</p>
+                <p className="mt-1 text-sm leading-6 text-stone-700">
                   Plot No. 45A, Khasra No. 22/7, Matiala Extension, New Delhi – 110059
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-neutral-800">
+            <span className="inline-flex items-center gap-2 rounded-full bg-stone-950 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-stone-800">
               Get Directions
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </span>
