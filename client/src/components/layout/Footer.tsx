@@ -35,7 +35,7 @@ export default function Footer() {
               />
               <div>
                 <h2 className="font-display text-[28px] leading-none text-paper">Goyal Brothers</h2>
-                <p className="mt-1.5 text-[9px] uppercase tracking-[0.34em] text-neutral-500">A Unit of Distributions</p>
+                <p className="mt-1.5 text-[9px] uppercase tracking-[0.34em] text-neutral-400">A Unit of Distributions</p>
               </div>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-6">
@@ -110,7 +110,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© {year} Goyal Brothers. All Rights Reserved. GSTIN: {site.gstin}</p>
           <p>
             Website Designed &amp; Developed by{" "}

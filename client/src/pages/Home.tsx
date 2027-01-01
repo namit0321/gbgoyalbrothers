@@ -223,7 +223,7 @@ export default function Home() {
               <div key={item.title} className="flex flex-col items-center gap-3 text-center">
                 <Icon aria-hidden="true" className="h-5 w-5 text-clay" strokeWidth={1.3} />
                 <p className="font-display text-xl text-ink">{item.title}</p>
-                <p className="text-xs text-neutral-500">{item.text}</p>
+                <p className="text-xs text-neutral-600">{item.text}</p>
               </div>
             );
           })}

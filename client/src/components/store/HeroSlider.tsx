@@ -85,7 +85,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                   <h2
                     {...rise(120)}
                     className={cn(
-                      "font-display mt-5 text-[64px] leading-[0.92] sm:text-[96px] lg:text-[124px]",
+                      "font-display mt-5 text-[56px] leading-[0.92] min-[400px]:text-[64px] sm:text-[96px] lg:text-[124px]",
                       rise(120).className
                     )}
                   >
@@ -141,6 +141,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                       src={slide.image}
                       alt={slide.imageAlt}
                       loading={i === 0 ? "eager" : "lazy"}
+                      fetchPriority={i === 0 ? "high" : "auto"}
                       decoding="async"
                       width={700}
                       height={875}

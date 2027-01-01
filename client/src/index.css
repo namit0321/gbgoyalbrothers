@@ -12,7 +12,7 @@
   --color-paper: #faf8f4;
   --color-tile: #f1ede6;
   --color-sand: #e6dfd3;
-  --color-clay: #8a6d50;
+  --color-clay: #7a5f44;
   --color-ink: #141414;
 
   /* Black and white, with red only for highlights */
@@ -80,6 +80,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Nothing wider than the screen can make phones scroll sideways */
+  overflow-x: clip;
 }
 
 ::selection {
