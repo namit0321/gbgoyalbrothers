@@ -3,6 +3,8 @@ import { ArrowRight, BadgeCheck, Boxes, Tag, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import HeroSlider, { type Slide } from "../components/store/HeroSlider";
 import ProductRail from "../components/store/ProductRail";
+import InStoreStrip from "../components/store/InStoreStrip";
+import VisitStore from "../components/store/VisitStore";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { brandNames } from "@/lib/site";
@@ -79,6 +81,7 @@ export default function Home() {
         Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
       </h1>
       <HeroSlider slides={slides} />
+      <InStoreStrip />
 
       {/* Shop by category */}
       <section className="bg-paper pt-20 md:pt-28">
@@ -119,7 +122,9 @@ export default function Home() {
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3 transition-colors duration-300 group-hover:border-ink">
                   <span className="font-display text-[22px] leading-tight text-ink sm:text-2xl">{category}</span>
-                  <span className="font-display text-sm italic text-neutral-400">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-clay">
+                    Aisle {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
               </Link>
             ))}
@@ -206,6 +211,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <VisitStore />
 
       {/* Why buy from us */}
       <section className="border-t border-ink/10 bg-tile">

@@ -59,7 +59,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
 
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="font-display text-[15px] italic text-neutral-500">Price on request</span>
+          <span className="price-tag font-display text-[14px] italic text-neutral-600">Price on request</span>
           <Link
             to={quoteHref(product)}
             aria-label={`Get quote for ${product.name}`}
