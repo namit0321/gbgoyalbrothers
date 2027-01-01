@@ -11,15 +11,17 @@ const inputClass =
 function InfoRow({
   icon,
   title,
+  tone = "bg-brand-500 text-white",
   children,
 }: {
   icon: ReactNode;
   title: string;
+  tone?: string;
   children: ReactNode;
 }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
         {icon}
       </span>
       <div>
@@ -42,10 +44,10 @@ export default function Contact() {
       />
 
       {/* Contact Section */}
-      <section className="py-14 md:py-20">
+      <section className="mesh-cream py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr]">
           {/* Contact Information */}
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10">
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
             <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Get in Touch</h2>
 
             <p className="mt-3 leading-7 text-neutral-600">
@@ -60,13 +62,13 @@ export default function Contact() {
                 </a>
               </InfoRow>
 
-              <InfoRow icon={<Mail aria-hidden="true" className="h-5 w-5" />} title="Email">
+              <InfoRow icon={<Mail aria-hidden="true" className="h-5 w-5" />} title="Email" tone="bg-violet-500 text-white">
                 <a href={`mailto:${site.email}`} className="break-all font-medium hover:text-brand-700">
                   {site.email}
                 </a>
               </InfoRow>
 
-              <InfoRow icon={<MapPin aria-hidden="true" className="h-5 w-5" />} title="Office Address">
+              <InfoRow icon={<MapPin aria-hidden="true" className="h-5 w-5" />} title="Office Address" tone="bg-orange-400 text-white">
                 <p className="leading-7">
                   {site.addressLines.map((line) => (
                     <span key={line} className="block">
@@ -76,7 +78,7 @@ export default function Contact() {
                 </p>
               </InfoRow>
 
-              <InfoRow icon={<FileText aria-hidden="true" className="h-5 w-5" />} title="GSTIN">
+              <InfoRow icon={<FileText aria-hidden="true" className="h-5 w-5" />} title="GSTIN" tone="bg-lime-300 text-neutral-950">
                 <p className="font-medium">{site.gstin}</p>
               </InfoRow>
             </div>
@@ -113,7 +115,7 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10">
+          <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-10">
             <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Send us a Message</h2>
 
             <form className="mt-8 space-y-5">
@@ -152,13 +154,13 @@ export default function Contact() {
       </section>
 
       {/* Map link */}
-      <section className="pb-16">
+      <section className="mesh-cream pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <a
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex min-h-[180px] items-center justify-center overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-900 p-8 text-center text-white"
+            className="group relative flex min-h-[180px] items-center justify-center overflow-hidden mesh-dark rounded-3xl p-8 text-center text-white"
           >
             <div
               aria-hidden="true"

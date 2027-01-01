@@ -11,7 +11,7 @@ export default function FeaturedProducts() {
     .slice(0, 8);
 
   return (
-    <section className="bg-neutral-50 py-20 md:py-24">
+    <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Heading */}
         <SectionHeading
@@ -32,7 +32,7 @@ export default function FeaturedProducts() {
           <Button
             asChild
             variant="outline"
-            className="h-12 rounded-full border-neutral-300 bg-white px-7 text-base font-semibold text-neutral-800 hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
+            className="h-12 rounded-full bg-neutral-950 px-7 text-base font-semibold text-white hover:bg-neutral-800 hover:text-white"
           >
             <Link to="/products">
               View All Products

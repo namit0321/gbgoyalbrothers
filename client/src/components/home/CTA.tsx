@@ -9,7 +9,7 @@ export default function CTA() {
   return (
     <section className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-neutral-950 p-8 text-white sm:p-12 lg:p-14">
+        <div className="relative isolate overflow-hidden rounded-[2rem] mesh-dark p-8 text-white sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
             className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brand-500/35 blur-3xl"
@@ -27,10 +27,10 @@ export default function CTA() {
               </p>
 
               <h2 className="mt-4 text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-                Need Plastic Products in Bulk?
+                Need Plastic Products <span className="text-gradient">in Bulk?</span>
               </h2>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-neutral-400 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-7 text-neutral-300 sm:text-lg">
                 We supply premium household, commercial and industrial plastic
                 products to retailers, schools, hospitals, hotels, offices,
                 malls and factories across India.
@@ -42,7 +42,7 @@ export default function CTA() {
                     key={item}
                     className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/15"
                   >
-                    <Check aria-hidden="true" className="h-4 w-4 text-brand-300" />
+                    <Check aria-hidden="true" className="h-4 w-4 text-lime-300" />
                     {item}
                   </li>
                 ))}
@@ -50,11 +50,11 @@ export default function CTA() {
             </div>
 
             {/* Right */}
-            <div className="flex flex-col gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 sm:p-5">
+            <div className="glow-border flex flex-col gap-3 rounded-3xl bg-white/[0.04] p-4 backdrop-blur sm:p-5">
               <Button
                 asChild
                 size="lg"
-                className="h-13 w-full rounded-full bg-white text-base font-semibold text-neutral-950 hover:bg-brand-200 hover:text-neutral-950"
+                className="h-13 w-full rounded-full bg-white text-base font-semibold text-neutral-950 hover:bg-lime-200 hover:text-neutral-950"
               >
                 <Link to="/quote">
                   <MessageCircle aria-hidden="true" className="h-5 w-5" />

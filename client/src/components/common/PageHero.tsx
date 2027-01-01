@@ -18,12 +18,8 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-black text-white">
+    <section className="mesh-dark relative isolate overflow-hidden text-white">
       {/* Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_28rem_at_85%_-20%,rgba(23,176,123,0.35),transparent),radial-gradient(35rem_22rem_at_0%_120%,rgba(163,230,53,0.12),transparent)]"
-      />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
@@ -44,7 +40,7 @@ export default function PageHero({
         )}
 
         {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-lime-300">
             {eyebrow}
           </p>
         )}

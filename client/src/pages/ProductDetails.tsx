@@ -145,12 +145,12 @@ Thank you.`
                 type="button"
                 onClick={() => setShowImage(true)}
                 aria-label={`Enlarge image of ${product.name}`}
-                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200 bg-gradient-to-b from-neutral-50 to-white p-8 cursor-zoom-in"
+                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#e3f6ec] via-[#f5efdf] to-[#eee9fc] p-8 cursor-zoom-in"
               >
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="max-h-full w-auto max-w-full object-contain transition duration-500 group-hover:scale-105"
+                  className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
                 />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-neutral-700 shadow ring-1 ring-neutral-200 backdrop-blur">
                   <Expand aria-hidden="true" className="h-3.5 w-3.5" />
@@ -261,7 +261,7 @@ Thank you.`
                 </div>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-neutral-950 p-6 text-white">
+              <div className="mesh-dark mt-5 rounded-3xl p-6 text-white">
                 <h2 className="text-xl font-bold">Need Bulk Orders?</h2>
 
                 <p className="mt-2 leading-7 text-neutral-400">
@@ -276,7 +276,7 @@ Thank you.`
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="border-t border-neutral-200 bg-neutral-50 py-14 md:py-20">
+        <section className="mesh-cream py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">

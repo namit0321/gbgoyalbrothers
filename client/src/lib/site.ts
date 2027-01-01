@@ -25,3 +25,28 @@ export const navLinks = [
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
+
+// Brands listed on the About page, in the same order and spelling
+export const brandNames = [
+  "Aristo",
+  "Nakoda",
+  "Mastercook",
+  "Jai Pet",
+  "Plasto craft",
+  "Lineo",
+  "Excel",
+  "Ruchi",
+  "Ruby",
+  "Cielo",
+  "Saaj",
+];
+
+// Soft tints used to give each category tile its own color
+export const tileTints = [
+  "bg-[#e3f6ec]",
+  "bg-[#eef7d7]",
+  "bg-[#e6f0fb]",
+  "bg-[#eee9fc]",
+  "bg-[#fdeee3]",
+  "bg-[#f5efdf]",
+];

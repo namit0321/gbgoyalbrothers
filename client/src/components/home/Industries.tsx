@@ -23,12 +23,7 @@ const industries = [
 
 export default function Industries() {
   return (
-    <section className="relative isolate overflow-hidden bg-black py-20 md:py-24">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(45rem_25rem_at_50%_0%,rgba(23,176,123,0.28),transparent)]"
-      />
-
+    <section className="mesh-dark relative isolate overflow-hidden py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           tone="dark"
@@ -44,10 +39,10 @@ export default function Industries() {
             return (
               <div
                 key={industry.title}
-                className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:border-brand-400/40 hover:bg-white/10 sm:flex-row sm:text-left"
+                className="glow-border flex flex-col items-center gap-4 rounded-3xl bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08] sm:flex-row sm:text-left"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 ring-1 ring-brand-400/30">
-                  <Icon aria-hidden="true" className="h-6 w-6 text-brand-300" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-400/25 to-violet-500/25 ring-1 ring-white/10">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-lime-200" />
                 </div>
 
                 <h3 className="text-sm font-semibold text-white sm:text-base">

@@ -80,9 +80,9 @@ ${form.message}`
       />
 
       {/* Quote Form */}
-      <section className="py-14 md:py-20">
+      <section className="mesh-cream py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10">
+          <div className="rounded-3xl bg-white p-6 shadow-xl shadow-black/5 ring-1 ring-black/5 sm:p-10">
             <form
               className="space-y-6"
               onSubmit={(e) => {
@@ -186,7 +186,7 @@ ${form.message}`
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 transition hover:border-brand-300 hover:bg-brand-50/50">
+              <label className="flex cursor-pointer items-start gap-4 rounded-2xl bg-[#eef7d7] p-5 ring-1 ring-black/5 transition hover:ring-brand-400">
                 <input
                   type="checkbox"
                   name="requestPhotos"

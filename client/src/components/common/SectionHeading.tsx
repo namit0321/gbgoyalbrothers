@@ -31,14 +31,14 @@ export default function SectionHeading({
         className={cn(
           "inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]",
           dark
-            ? "text-brand-300"
+            ? "text-lime-300"
             : "text-brand-700"
         )}
       >
         <span
           className={cn(
             "h-1.5 w-1.5 rounded-full",
-            dark ? "bg-brand-200" : "bg-brand-600"
+            dark ? "bg-lime-300" : "bg-gradient-to-r from-brand-500 to-violet-500"
           )}
         />
         {eyebrow}
