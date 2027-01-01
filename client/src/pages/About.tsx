@@ -10,7 +10,7 @@ import { brandNames as brands, tileTints } from "@/lib/site";
 const highlights = [
   { value: "2011", label: "Established" },
   { value: "GST", label: "Registered Business" },
-  { value: "11+", label: "Trusted Brands" },
+  { value: "12+", label: "Trusted Brands" },
   { value: "Delhi NCR", label: "Supply Network" },
 ];
 

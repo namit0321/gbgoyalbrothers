@@ -10103,4 +10103,906 @@ export const products: Product[] = [
   featured: true,
 },
 
+// Kolorr, added from the 2026-2027 catalogue
+{
+  id: 2001,
+  name: "Smart Bite Twin Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-smart-bite-twin-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 350 ml x 2. Standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2002,
+  name: "Smart Bite Twin+ Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-smart-bite-twin-plus-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 350 ml x 1, 500 ml x 1. Standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2003,
+  name: "Smart Bite Daily+ Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-smart-bite-daily-plus-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 250 ml, 350 ml and 500 ml. Standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2004,
+  name: "Feast Daily+ Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-feast-daily-plus-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 350 ml x 2, 500 ml x 1. Standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2005,
+  name: "Feast Double Decker Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-feast-double-decker-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 350 ml x 2, 600 ml x 1. Standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2006,
+  name: "Mealtime Twin Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-mealtime-twin-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 350 ml x 2. Standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2007,
+  name: "Mealtime Daily+ Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-mealtime-daily-plus-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 250 ml, 350 ml and 500 ml. Standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2008,
+  name: "Mealtime Max Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-mealtime-max-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a carry bag. Containers: 250 ml x 1, 350 ml x 2, 500 ml x 1. Standard pack: 24 pieces.",
+  featured: true,
+},
+
+{
+  id: 2009,
+  name: "Mealtime Daily+ Pro Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-mealtime-daily-plus-pro-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a glass container with a carry bag. Containers: 250 ml, 350 ml, 500 ml and a 475 ml glass container. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2010,
+  name: "Mealtime Max Pro Lunch Box",
+  brand: "Kolorr",
+  category: "Lunch Boxes",
+  image: "/images/products/kolorr-mealtime-max-pro-lunch-box.jpg",
+  description:
+    "Stainless steel lunch box set with a glass container with a carry bag. Containers: 250 ml x 1, 350 ml x 2, 500 ml x 1 and a 575 ml glass container. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2011,
+  name: "Quench 1000 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-quench-1000-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 900 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: true,
+},
+
+{
+  id: 2012,
+  name: "Quench 500 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-quench-500-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 500 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2013,
+  name: "Drench 1000 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-drench-1000-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 900 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2014,
+  name: "Drench 750 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-drench-750-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 720 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2015,
+  name: "Sipp 1000 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-sipp-1000-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 900 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2016,
+  name: "Sipp 500 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-sipp-500-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 500 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2017,
+  name: "Splash 1000 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-splash-1000-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 900 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2018,
+  name: "Splash 750 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-splash-750-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 720 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2019,
+  name: "Pebble 1000 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-pebble-1000-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 900 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2020,
+  name: "Pebble 750 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-pebble-750-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 720 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2021,
+  name: "Pebble 500 Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-pebble-500-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle, 500 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2022,
+  name: "Bolt Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-bolt-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel flask with a free pouch, in 1000 ml, 750 ml and 500 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 to 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2023,
+  name: "Thunder+ Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-thunder-plus-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle in 1000 ml, 700 ml and 500 ml, in several colours. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 to 36 pieces.",
+  featured: true,
+},
+
+{
+  id: 2024,
+  name: "Thunder Thermosteel Bottle",
+  brand: "Kolorr",
+  category: "Steel Bottles & Flasks",
+  image: "/images/products/kolorr-thunder-thermosteel-bottle.jpg",
+  description:
+    "SS 304 vacuum insulated steel bottle in 1000 ml, 700 ml and 500 ml. Keeps drinks hot or cold for up to 24 hours. Standard pack: 24 to 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2025,
+  name: "Edge+ 700 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-edge-plus-700-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 700 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2026,
+  name: "Edge 560 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-edge-560-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 560 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2027,
+  name: "Boost+ 750 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-boost-plus-750-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 750 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2028,
+  name: "Boost 630 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-boost-630-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 630 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2029,
+  name: "Serra 900 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-serra-900-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 900 ml. Inner pack: 12, standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2030,
+  name: "Blaze 900 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-blaze-900-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 900 ml. Inner pack: 12, standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2031,
+  name: "Bolt+ 800 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-bolt-plus-800-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 800 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2032,
+  name: "Bolt 600 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-bolt-600-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 650 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2033,
+  name: "Storm 1500 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-storm-1500-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 1500 ml. Inner pack: 12, standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2034,
+  name: "Fusion 950 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-fusion-950-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 950 ml. Inner pack: 12, standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2035,
+  name: "Sprint+ 2000 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-sprint-plus-2000-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 2000 ml. Inner pack: 12, standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2036,
+  name: "Sprint 1400 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-sprint-1400-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 1400 ml. Inner pack: 12, standard pack: 24 pieces.",
+  featured: false,
+},
+
+{
+  id: 2037,
+  name: "Glide+ 750 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-glide-plus-750-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 750 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2038,
+  name: "Glide 630 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-glide-630-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 630 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2039,
+  name: "Zest+ 750 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zest-plus-750-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 750 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2040,
+  name: "Zest 620 Water Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zest-620-water-bottle.jpg",
+  description:
+    "Sports water bottle for daily use, 620 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2041,
+  name: "Bubbles 850 Kids Water Bottle",
+  brand: "Kolorr",
+  category: "School Bottles",
+  image: "/images/products/kolorr-bubbles-850-kids-water-bottle.jpg",
+  description:
+    "Colourful kids water bottle for school, 850 ml. Inner pack: 12, standard pack: 48 pieces.",
+  featured: true,
+},
+
+{
+  id: 2042,
+  name: "Coco 610 Kids Water Bottle",
+  brand: "Kolorr",
+  category: "School Bottles",
+  image: "/images/products/kolorr-coco-610-kids-water-bottle.jpg",
+  description:
+    "Colourful kids water bottle for school, 610 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2043,
+  name: "Sippy 480 Kids Water Bottle",
+  brand: "Kolorr",
+  category: "School Bottles",
+  image: "/images/products/kolorr-sippy-480-kids-water-bottle.jpg",
+  description:
+    "Colourful kids water bottle for school, 480 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2044,
+  name: "Toons 450 Kids Water Bottle",
+  brand: "Kolorr",
+  category: "School Bottles",
+  image: "/images/products/kolorr-toons-450-kids-water-bottle.jpg",
+  description:
+    "Colourful kids water bottle for school, 450 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2045,
+  name: "Bunny 600 Kids Water Bottle",
+  brand: "Kolorr",
+  category: "School Bottles",
+  image: "/images/products/kolorr-bunny-600-kids-water-bottle.jpg",
+  description:
+    "Colourful kids water bottle for school, 600 ml. Inner pack: 12, standard pack: 72 pieces.",
+  featured: false,
+},
+
+{
+  id: 2046,
+  name: "Classic Luna PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-classic-luna-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2047,
+  name: "Classic Vinto PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-classic-vinto-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2048,
+  name: "Classic Linea PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-classic-linea-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2049,
+  name: "Classic Novo PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-classic-novo-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2050,
+  name: "Rolux PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-rolux-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2051,
+  name: "Luna PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-luna-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2052,
+  name: "Vinto PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-vinto-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2053,
+  name: "Novo PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-novo-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2054,
+  name: "Linea PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-linea-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2055,
+  name: "Lexa PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-lexa-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2056,
+  name: "Hexa 2.0 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-hexa-2-0-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: true,
+},
+
+{
+  id: 2057,
+  name: "Apollo 2.0 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-apollo-2-0-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2058,
+  name: "Leon PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-leon-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2059,
+  name: "Jaxx 700 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-jaxx-700-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 700 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2060,
+  name: "Jaxx 500 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-jaxx-500-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 500 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2061,
+  name: "Vivid 700 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-vivid-700-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 700 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2062,
+  name: "Vivid 500 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-vivid-500-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 500 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2063,
+  name: "Verno PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-verno-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2064,
+  name: "Venice PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-venice-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2065,
+  name: "Ringo PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-ringo-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2066,
+  name: "Vibe PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-vibe-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2067,
+  name: "Viva 1000 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-viva-1000-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 144 pieces.",
+  featured: false,
+},
+
+{
+  id: 2068,
+  name: "Viva 500 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-viva-500-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 500 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2069,
+  name: "Chess 1000 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-chess-1000-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2070,
+  name: "Chess 700 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-chess-700-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 700 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2071,
+  name: "Chess 500 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-chess-500-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 500 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2072,
+  name: "Chess 350 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-chess-350-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 350 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2073,
+  name: "Zenix 1000 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zenix-1000-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 1000 ml. Inner pack: 12, standard pack: 192 pieces.",
+  featured: false,
+},
+
+{
+  id: 2074,
+  name: "Zenix 700 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zenix-700-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 700 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2075,
+  name: "Zenix 500 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zenix-500-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 500 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2076,
+  name: "Zenix 350 PET Bottle",
+  brand: "Kolorr",
+  category: "Fridge Bottles",
+  image: "/images/products/kolorr-zenix-350-pet-bottle.jpg",
+  description:
+    "BPA free, odour free and leak proof PET water bottle, 350 ml. Inner pack: 18, standard pack: 216 pieces.",
+  featured: false,
+},
+
+{
+  id: 2077,
+  name: "Linea Water Jug",
+  brand: "Kolorr",
+  category: "Kitchenware",
+  image: "/images/products/kolorr-linea-water-jug.jpg",
+  description:
+    "2000 ml water jug with easy refill, available in an attractive gift box. Standard pack: 48 pieces.",
+  featured: false,
+},
+
+{
+  id: 2078,
+  name: "Alpine Ice Cube Tray",
+  brand: "Kolorr",
+  category: "Kitchenware",
+  image: "/images/products/kolorr-alpine-ice-cube-tray.jpg",
+  description:
+    "Press and pop ice cube tray that makes 28 cubes, in several colours. Inner pack: 12, standard pack: 36 pieces.",
+  featured: false,
+},
+
+{
+  id: 2079,
+  name: "Classic Round PET Jar",
+  brand: "Kolorr",
+  category: "Storage Containers",
+  image: "/images/products/kolorr-classic-round-pet-jar.jpg",
+  description:
+    "Food-grade, stackable clear PET jar with lid. Sizes: 50 ml, 100 ml, 200 ml, 300 ml, 500 ml, 1000 ml, 1400 ml, 1700 ml and 2700 ml, in sets of 2, 3 or 6.",
+  featured: true,
+},
+
+{
+  id: 2080,
+  name: "Claro PET Jar",
+  brand: "Kolorr",
+  category: "Storage Containers",
+  image: "/images/products/kolorr-claro-pet-jar.jpg",
+  description:
+    "Food-grade, stackable clear PET jar with lid. Sizes: 50 ml, 100 ml, 200 ml, 300 ml, 500 ml, 1000 ml, 1400 ml, 1700 ml and 2700 ml, in sets of 2, 3 or 6.",
+  featured: false,
+},
+
+{
+  id: 2081,
+  name: "Cuba PET Jar",
+  brand: "Kolorr",
+  category: "Storage Containers",
+  image: "/images/products/kolorr-cuba-pet-jar.jpg",
+  description:
+    "Food-grade, stackable clear PET jar with lid. Sizes: 300 ml, 600 ml, 800 ml, 1200 ml, 1500 ml and 2500 ml.",
+  featured: false,
+},
+
+{
+  id: 2082,
+  name: "Linea PET Jar",
+  brand: "Kolorr",
+  category: "Storage Containers",
+  image: "/images/products/kolorr-linea-pet-jar.jpg",
+  description:
+    "Food-grade, stackable clear PET jar with lid. Sizes: 300 ml, 500 ml, 1000 ml, 1400 ml, 1700 ml and 2700 ml, in an attractive gift box.",
+  featured: false,
+},
 ];

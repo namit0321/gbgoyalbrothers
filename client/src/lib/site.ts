@@ -41,6 +41,7 @@ export const brandNames = [
   "Ruby",
   "Cielo",
   "Saaj",
+  "Kolorr",
 ];
 
 // Charcoal shades used for category tiles
