@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 
 export default function PromoBanner() {
   return (
-    <section className="bg-white py-10 md:py-14">
+    <section className="bg-[#141414] py-10 md:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Link
           to="/products"
           aria-label="Explore GB Goyal Brothers products"
-          className="group block overflow-hidden rounded-3xl shadow-[0_20px_60px_-20px_rgba(10,10,10,0.35)] ring-1 ring-stone-200"
+          className="group block overflow-hidden rounded-3xl shadow-[0_20px_60px_-20px_rgba(10,10,10,0.35)] ring-1 ring-white/10"
         >
           <picture>
             {/* Mobile */}

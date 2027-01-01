@@ -15,7 +15,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="surface-dark text-stone-300">
+    <footer className="surface-dark text-neutral-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
@@ -35,13 +35,13 @@ export default function Footer() {
                 <h2 className="text-lg font-extrabold leading-none text-white">
                   GB GOYAL BROTHERS
                 </h2>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-stone-400">
+                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-neutral-400">
                   A Unit of Distributions
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 max-w-xs text-sm leading-6 text-stone-400">
+            <p className="mt-5 max-w-xs text-sm leading-6 text-neutral-400">
               Distributor and wholesale supplier of household, kitchenware,
               storage and commercial plastic products since {site.established}.
             </p>
@@ -94,6 +94,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href={site.phone2Href} className="flex items-center gap-3 transition hover:text-white">
+                  <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-400" />
+                  {site.phone2Display}
+                </a>
+              </li>
+              <li>
                 <a
                   href={`https://wa.me/${site.whatsappNumber}`}
                   target="_blank"
@@ -125,7 +131,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-stone-800 pt-6 text-sm text-stone-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© {year} GB Goyal Brothers. All Rights Reserved. GSTIN: {site.gstin}</p>
 
           <p>
@@ -134,7 +140,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/namit-goyal-4a05773b9/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-stone-200 transition-colors duration-300 hover:text-brand-400"
+              className="font-semibold text-neutral-200 transition-colors duration-300 hover:text-brand-400"
             >
               Namit Goyal
             </a>

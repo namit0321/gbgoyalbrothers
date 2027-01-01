@@ -4,6 +4,8 @@ export const site = {
   tagline: "A Unit of Distributions",
   phoneDisplay: "+91 9311226400",
   phoneHref: "tel:+919311226400",
+  phone2Display: "+91 9310226400",
+  phone2Href: "tel:+919310226400",
   whatsappNumber: "919311226400",
   email: "goyalbrothers43@yahoo.com",
   gstin: "07AAJFG9258K1ZS",
@@ -41,12 +43,12 @@ export const brandNames = [
   "Saaj",
 ];
 
-// Warm neutral tints used for category tiles
+// Charcoal shades used for category tiles
 export const tileTints = [
-  "bg-[#efe7db]",
-  "bg-[#e8dfd1]",
-  "bg-[#f2ebe3]",
-  "bg-[#e6ddd0]",
-  "bg-[#f4ece1]",
-  "bg-[#ebe2d6]",
+  "bg-[#141414]",
+  "bg-[#171717]",
+  "bg-[#131313]",
+  "bg-[#181818]",
+  "bg-[#151515]",
+  "bg-[#161616]",
 ];

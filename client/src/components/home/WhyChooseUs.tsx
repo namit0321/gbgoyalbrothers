@@ -6,28 +6,28 @@ const features = [
     icon: ShieldCheck,
     title: "Quality Assured",
     description: "We supply high-quality plastic products from trusted brands.",
-    tone: "bg-brand-700 text-white",
+    tone: "bg-brand-400 text-black",
   },
   {
     icon: PackageCheck,
     title: "Wide Product Range",
     description:
       "Houseware, commercial products, industrial plastic solutions and more.",
-    tone: "bg-[#2b2622] text-[#f4efe7]",
+    tone: "bg-white text-black",
   },
   {
     icon: Truck,
     title: "Bulk Supply",
     description:
       "Reliable wholesale supply for retailers, institutions and businesses.",
-    tone: "bg-[#e8dfd1] text-stone-950",
+    tone: "bg-[#1f1f1f] text-white",
   },
   {
     icon: Users,
     title: "Trusted Partner",
     description:
       "Serving dealers, schools, hospitals, hotels, malls and industries.",
-    tone: "bg-[#b9a48a] text-white",
+    tone: "bg-brand-300 text-black",
   },
 ];
 
@@ -52,11 +52,11 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={item.title}
-                className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-[0_1px_0_rgba(10,10,10,0.04)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group relative overflow-hidden rounded-3xl bg-[#141414] p-7 shadow-[0_1px_0_rgba(10,10,10,0.04)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 -top-4 font-display text-8xl font-normal tracking-tighter text-stone-100 transition group-hover:text-stone-200/70"
+                  className="absolute -right-2 -top-4 text-8xl font-normal tracking-tighter text-white/[0.04] transition group-hover:text-brand-400/10"
                 >
                   0{index + 1}
                 </span>
@@ -65,11 +65,11 @@ export default function WhyChooseUs() {
                   <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
-                <h3 className="relative mt-8 text-xl font-display font-normal tracking-[-0.02em] text-stone-950">
+                <h3 className="relative mt-8 text-xl font-semibold tracking-[-0.02em] text-white">
                   {item.title}
                 </h3>
 
-                <p className="relative mt-2 text-sm leading-6 text-stone-600">
+                <p className="relative mt-2 text-sm leading-6 text-neutral-400">
                   {item.description}
                 </p>
               </div>

@@ -7,7 +7,7 @@ const highlights = ["Bulk Orders", "Wholesale Supply", "Delhi NCR Delivery"];
 
 export default function CTA() {
   return (
-    <section className="bg-white py-20 md:py-24">
+    <section className="bg-[#141414] py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="relative isolate overflow-hidden rounded-[2rem] surface-dark p-8 text-white sm:p-12 lg:p-14">
 
@@ -18,11 +18,11 @@ export default function CTA() {
                 REQUEST A QUOTE
               </p>
 
-              <h2 className="font-display mt-4 text-4xl font-normal leading-[1.02] tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 text-4xl font-normal leading-[1.02] tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl">
                 Need Plastic Products <span className="text-accent">in Bulk?</span>
               </h2>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-stone-300 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-7 text-neutral-300 sm:text-lg">
                 We supply premium household, commercial and industrial plastic
                 products to retailers, schools, hospitals, hotels, offices,
                 malls and factories across Delhi NCR.
@@ -46,7 +46,7 @@ export default function CTA() {
               <Button
                 asChild
                 size="lg"
-                className="h-13 w-full rounded-full bg-white text-base font-semibold text-stone-950 hover:bg-[#e8dfd1] hover:text-stone-950"
+                className="h-13 w-full rounded-full bg-[#141414] text-base font-semibold text-white hover:bg-brand-300 hover:text-white"
               >
                 <Link to="/quote">
                   <MessageCircle aria-hidden="true" className="h-5 w-5" />

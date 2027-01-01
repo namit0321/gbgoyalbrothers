@@ -6,6 +6,7 @@ import Footer from "../components/layout/Footer";
 import FloatingWhatsApp from "../components/layout/FloatingWhatsApp";
 import FloatingIndiaMart from "../components/layout/FloatingIndiaMart";
 import FloatingMaps from "../components/layout/FloatingMaps";
+import MobileActionBar from "../components/layout/MobileActionBar";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -16,7 +17,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   const isHomePage = location.pathname === "/";
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 text-stone-900">
+    <div className="flex min-h-screen flex-col bg-[#0a0a0a] pb-[76px] text-neutral-100 lg:pb-0">
       {/* Navigation */}
       <Navbar />
 
@@ -25,12 +26,15 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
       {/* Floating Buttons - Home Page Only */}
       {isHomePage && (
-        <div className="fixed bottom-5 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+        <div className="fixed bottom-6 right-6 z-40 hidden flex-col items-end gap-3 lg:flex">
           <FloatingMaps />
           <FloatingIndiaMart />
           <FloatingWhatsApp />
         </div>
       )}
+
+      {/* Call, WhatsApp and quote bar on phones */}
+      <MobileActionBar />
 
       {/* Footer */}
       <Footer />

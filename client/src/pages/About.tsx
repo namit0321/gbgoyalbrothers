@@ -39,7 +39,7 @@ export default function About() {
       />
 
       {/* About */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-[#141414] py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
             <div>
@@ -49,7 +49,7 @@ export default function About() {
                 title="About GB Goyal Brothers"
               />
 
-              <p className="mt-6 text-lg leading-8 text-stone-600">
+              <p className="mt-6 text-lg leading-8 text-neutral-400">
                 GB Goyal Brothers is a Delhi-based distributor and wholesale
                 supplier of premium household, kitchenware, storage and
                 commercial plastic products. Since 2011, we have been supplying
@@ -63,17 +63,17 @@ export default function About() {
                     key={item.label}
                     className={`rounded-3xl ${tileTints[index % tileTints.length]} p-6`}
                   >
-                    <dd className="text-3xl font-display font-normal tracking-[-0.02em] text-stone-950 sm:text-4xl">
+                    <dd className="text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">
                       {item.value}
                     </dd>
-                    <dt className="mt-1 text-sm font-medium text-stone-600">{item.label}</dt>
+                    <dt className="mt-1 text-sm font-medium text-neutral-400">{item.label}</dt>
                   </div>
                 ))}
               </dl>
 
               <Button
                 asChild
-                className="mt-10 h-12 rounded-full bg-stone-950 px-7 text-base font-semibold text-white hover:bg-stone-800"
+                className="mt-10 h-12 rounded-full bg-brand-400 px-7 text-base font-semibold text-black hover:bg-brand-300"
               >
                 <Link to="/products">
                   Explore Products
@@ -82,22 +82,22 @@ export default function About() {
               </Button>
             </div>
 
-            <div className="surface-cream rounded-3xl p-6 ring-1 ring-black/5 sm:p-8 lg:self-start">
-              <h2 className="text-xl font-semibold text-stone-900">Company Information</h2>
+            <div className="surface-cream rounded-3xl p-6 ring-1 ring-white/10 sm:p-8 lg:self-start">
+              <h2 className="text-xl font-semibold text-neutral-100">Company Information</h2>
 
-              <dl className="mt-6 divide-y divide-stone-200">
+              <dl className="mt-6 divide-y divide-white/10">
                 {companyInfo.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div key={item.label} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-700 shadow-sm">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141414] text-brand-300 shadow-sm">
                         <Icon aria-hidden="true" className="h-5 w-5" />
                       </span>
                       <div>
-                        <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-stone-500">
+                        <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 font-medium leading-7 text-stone-900">
+                        <dd className="mt-1 font-medium leading-7 text-neutral-100">
                           {item.value.map((line) => (
                             <span key={line} className="block">
                               {line}

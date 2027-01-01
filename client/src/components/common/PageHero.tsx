@@ -25,13 +25,13 @@ export default function PageHero({
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-sm text-stone-500"
+            className="mb-6 flex items-center gap-1.5 text-sm text-neutral-400"
           >
             <Link to="/" className="transition hover:text-white">
               Home
             </Link>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            <span className="text-stone-300">{breadcrumb}</span>
+            <span className="text-neutral-300">{breadcrumb}</span>
           </nav>
         )}
 
@@ -41,12 +41,12 @@ export default function PageHero({
           </p>
         )}
 
-        <h1 className="mt-4 max-w-5xl text-5xl font-display font-normal tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+        <h1 className="mt-4 max-w-5xl text-5xl font-semibold tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl lg:leading-[1.02]">
           {title}
         </h1>
 
         {description && (
-          <p className="mt-5 max-w-3xl text-base leading-7 text-stone-400 text-pretty sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-3xl text-base leading-7 text-neutral-400 text-pretty sm:text-lg sm:leading-8">
             {description}
           </p>
         )}
