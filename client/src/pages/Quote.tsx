@@ -41,7 +41,7 @@ export default function Quote() {
 
   const handleSubmit = () => {
     const whatsappMessage = encodeURIComponent(
-`Hello GB Goyal Brothers,
+`Hello Goyal Brothers,
 
 *New Quote Request*
 

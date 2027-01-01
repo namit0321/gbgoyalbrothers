@@ -6,7 +6,7 @@ export default function PromoBanner() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Link
           to="/products"
-          aria-label="Explore GB Goyal Brothers products"
+          aria-label="Explore Goyal Brothers products"
           className="group block overflow-hidden rounded-none shadow-[0_20px_60px_-20px_rgba(10,10,10,0.35)] ring-1 ring-neutral-200"
         >
           <picture>
@@ -19,7 +19,7 @@ export default function PromoBanner() {
             {/* Desktop / Tablet */}
             <img
               src="/images/homepage-banner.webp"
-              alt="GB Goyal Brothers household, kitchen, storage and utility products"
+              alt="Goyal Brothers household, kitchen, storage and utility products"
               loading="lazy"
               decoding="async"
               className="h-auto w-full transition duration-700 group-hover:scale-[1.015]"

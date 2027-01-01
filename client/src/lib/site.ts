@@ -1,6 +1,6 @@
 // Business details used across the site, kept in one place.
 export const site = {
-  name: "GB Goyal Brothers",
+  name: "Goyal Brothers",
   tagline: "A Unit of Distributions",
   phoneDisplay: "+91 9311226400",
   phoneHref: "tel:+919311226400",
@@ -44,12 +44,12 @@ export const brandNames = [
   "Kolorr",
 ];
 
-// Charcoal shades used for category tiles
+// Light grey shades used for tiles
 export const tileTints = [
-  "bg-white",
-  "bg-[#171717]",
-  "bg-[#131313]",
-  "bg-[#181818]",
-  "bg-[#151515]",
-  "bg-[#161616]",
+  "bg-[#f3f3f3]",
+  "bg-[#efefef]",
+  "bg-[#f3f3f3]",
+  "bg-[#efefef]",
+  "bg-[#f3f3f3]",
+  "bg-[#efefef]",
 ];

@@ -7,7 +7,7 @@ export default function FloatingMaps() {
       href={site.mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Get directions to GB Goyal Brothers"
+      aria-label="Get directions to Goyal Brothers"
       title="Directions"
       className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-white shadow-lg shadow-black/10 ring-1 ring-neutral-200 transition hover:-translate-y-0.5 hover:ring-black"
     >

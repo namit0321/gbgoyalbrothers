@@ -7,7 +7,7 @@ export default function FloatingIndiaMart() {
       href={site.indiaMartUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="View GB Goyal Brothers on IndiaMART"
+      aria-label="View Goyal Brothers on IndiaMART"
       title="IndiaMART"
       className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-white shadow-lg shadow-black/10 ring-1 ring-neutral-200 transition hover:-translate-y-0.5 hover:ring-black"
     >

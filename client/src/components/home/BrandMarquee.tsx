@@ -1,6 +1,6 @@
 import { brandNames } from "@/lib/site";
 
-// A slowly scrolling row of the brands GB Goyal Brothers supplies
+// A slowly scrolling row of the brands Goyal Brothers supplies
 export default function BrandMarquee() {
   const row = [...brandNames, ...brandNames];
 

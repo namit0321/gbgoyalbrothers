@@ -39,7 +39,7 @@ export default function WhyChooseUs() {
           eyebrow="WHY CHOOSE US"
           title={
             <>
-              Why <span className="text-accent-dark">GB Goyal Brothers?</span>
+              Why <span className="text-accent-dark">Goyal Brothers?</span>
             </>
           }
           description="We are committed to providing premium products, competitive pricing and dependable service for every customer."

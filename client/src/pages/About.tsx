@@ -34,7 +34,7 @@ export default function About() {
       <PageHero
         eyebrow="ABOUT US"
         breadcrumb="About"
-        title="About GB Goyal Brothers"
+        title="About Goyal Brothers"
         description="Trusted Distributor of Household & Commercial Products Since 2011."
       />
 
@@ -46,11 +46,11 @@ export default function About() {
               <SectionHeading
                 align="left"
                 eyebrow="WHO WE ARE"
-                title="About GB Goyal Brothers"
+                title="About Goyal Brothers"
               />
 
               <p className="mt-6 text-lg leading-8 text-neutral-500">
-                GB Goyal Brothers is a Delhi-based distributor and wholesale
+                Goyal Brothers is a Delhi-based distributor and wholesale
                 supplier of premium household, kitchenware, storage and
                 commercial plastic products. Since 2011, we have been supplying
                 quality products to retailers, wholesalers, institutions,
@@ -115,7 +115,7 @@ export default function About() {
       </section>
 
       {/* Brands */}
-      <section className="surface-dark py-16 md:py-24">
+      <section className="surface-cream py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading tone="dark" eyebrow="OUR BRANDS" title="Brands We Deal In" />
 
@@ -123,9 +123,9 @@ export default function About() {
             {brands.map((brand) => (
               <div
                 key={brand}
-                className="line-border flex h-20 items-center justify-center rounded-none bg-neutral-50 px-4 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-neutral-100"
+                className="line-border flex h-20 items-center justify-center bg-white px-4 text-center transition hover:-translate-y-1 hover:bg-black hover:text-white"
               >
-                <h3 className="text-base font-semibold text-black">{brand}</h3>
+                <h3 className="text-sm font-black uppercase tracking-[0.12em]">{brand}</h3>
               </div>
             ))}
           </div>

@@ -26,7 +26,7 @@ const slides: Slide[] = [
   {
     eyebrow: "New arrivals",
     title: "Kolorr",
-    text: "Thermosteel bottles, lunch boxes and Active and Kids bottles, now at GB Goyal Brothers.",
+    text: "Thermosteel bottles, lunch boxes and Active and Kids bottles, now at Goyal Brothers.",
     image: byId(2023)?.image ?? kolorr[0].image,
     imageAlt: "Kolorr Thunder+ thermosteel bottles",
     href: "/products?brand=Kolorr",
@@ -74,7 +74,7 @@ export default function Home() {
   return (
     <MainLayout>
       <h1 className="sr-only">
-        GB Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
+        Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
       </h1>
       <HeroSlider slides={slides} />
 

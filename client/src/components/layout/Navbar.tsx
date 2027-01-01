@@ -50,7 +50,7 @@ export default function Navbar() {
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <img
             src="/images/logo.png"
-            alt="GB Goyal Brothers"
+            alt="Goyal Brothers"
             width={56}
             height={56}
             className="h-12 w-12 shrink-0 rounded-xl bg-white object-contain p-1 md:h-14 md:w-14"
@@ -58,7 +58,7 @@ export default function Navbar() {
 
           <div className="min-w-0">
             <p className="truncate text-base font-black uppercase leading-none tracking-[0.02em] text-black sm:text-lg md:text-xl">
-              GB GOYAL BROTHERS
+              GOYAL BROTHERS
             </p>
 
             <p className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.3em] text-neutral-500 sm:block">
@@ -146,7 +146,7 @@ export default function Navbar() {
                 />
                 <div>
                   <p className="text-base font-extrabold leading-none text-black">
-                    GB GOYAL BROTHERS
+                    GOYAL BROTHERS
                   </p>
                   <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-neutral-500">
                     A UNIT OF DISTRIBUTIONS

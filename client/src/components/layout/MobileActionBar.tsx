@@ -10,7 +10,7 @@ export default function MobileActionBar() {
       <div className="flex items-center gap-1 rounded-full bg-white/95 p-1.5 shadow-2xl shadow-black/10 ring-1 ring-neutral-200 backdrop-blur-xl">
         <a
           href={site.phoneHref}
-          aria-label="Call GB Goyal Brothers"
+          aria-label="Call Goyal Brothers"
           className="flex h-10 w-10 items-center justify-center rounded-full text-black transition hover:bg-neutral-100"
         >
           <Phone aria-hidden="true" className="h-4 w-4" />

@@ -80,7 +80,7 @@ export default function ProductDetails() {
     .slice(0, 4);
 
   const whatsappMessage = encodeURIComponent(
-    `Hello GB Goyal Brothers,
+    `Hello Goyal Brothers,
 
 I am interested in:
 
@@ -94,7 +94,7 @@ Thank you.`
   const emailSubject = encodeURIComponent(`Enquiry for ${product.name}`);
 
   const emailBody = encodeURIComponent(
-    `Hello GB Goyal Brothers,
+    `Hello Goyal Brothers,
 
 I am interested in:
 
@@ -265,7 +265,7 @@ Thank you.`
                 <h2 className="text-xl font-bold">Need Bulk Orders?</h2>
 
                 <p className="mt-2 leading-7 text-neutral-500">
-                  Contact GB Goyal Brothers for wholesale pricing, dealership
+                  Contact Goyal Brothers for wholesale pricing, dealership
                   enquiries and bulk purchase requirements.
                 </p>
               </div>

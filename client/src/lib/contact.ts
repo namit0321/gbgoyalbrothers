@@ -4,7 +4,7 @@ import { site } from "./site";
 export function whatsappHref(text?: string) {
   const message =
     text ??
-    `Hello GB Goyal Brothers,
+    `Hello Goyal Brothers,
 
 I am interested in your products.
 
