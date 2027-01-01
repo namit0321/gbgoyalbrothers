@@ -41,7 +41,7 @@ export default function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b bg-white/80 backdrop-blur-xl transition-shadow duration-300",
         scrolled
-          ? "border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.06)]"
+          ? "border-neutral-200/80 shadow-[0_8px_30px_rgba(10,10,10,0.06)]"
           : "border-transparent"
       )}
     >
@@ -57,11 +57,11 @@ export default function Navbar() {
           />
 
           <div className="min-w-0">
-            <p className="truncate text-base font-extrabold leading-none tracking-tight text-blue-800 sm:text-lg md:text-xl">
+            <p className="truncate text-base font-extrabold leading-none tracking-tight text-neutral-950 sm:text-lg md:text-xl">
               GB GOYAL BROTHERS
             </p>
 
-            <p className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-500 sm:block">
+            <p className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.3em] text-neutral-500 sm:block">
               A UNIT OF DISTRIBUTIONS
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main"
-          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-white/70 p-1 shadow-sm lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white/70 p-1 shadow-sm lg:flex"
         >
           {navLinks.map((link) => (
             <NavLink
@@ -81,8 +81,8 @@ export default function Navbar() {
                 cn(
                   "rounded-full px-5 py-2 text-sm font-semibold transition-colors",
                   isActive
-                    ? "bg-blue-700 text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-neutral-950 text-white shadow-sm"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                 )
               }
             >
@@ -96,17 +96,17 @@ export default function Navbar() {
           <Button
             asChild
             variant="ghost"
-            className="h-10 rounded-full px-4 font-semibold text-slate-700"
+            className="h-10 rounded-full px-4 font-semibold text-neutral-700"
           >
             <a href={site.phoneHref}>
-              <Phone aria-hidden="true" className="h-4 w-4 text-blue-700" />
+              <Phone aria-hidden="true" className="h-4 w-4 text-brand-700" />
               {site.phoneDisplay}
             </a>
           </Button>
 
           <Button
             asChild
-            className="h-10 rounded-full bg-blue-700 px-5 font-semibold text-white shadow-md shadow-blue-700/20 hover:bg-blue-800"
+            className="h-10 rounded-full bg-neutral-950 px-5 font-semibold text-white shadow-md shadow-neutral-950/15 hover:bg-neutral-800"
           >
             <Link to="/quote">
               Request Quote
@@ -121,7 +121,7 @@ export default function Navbar() {
           aria-label="Open navigation menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}
-          className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:bg-slate-50 lg:hidden"
+          className="rounded-xl border border-neutral-200 bg-white p-2.5 text-neutral-700 shadow-sm transition hover:bg-neutral-50 lg:hidden"
         >
           <Menu aria-hidden="true" className="h-6 w-6" />
         </button>
@@ -132,12 +132,12 @@ export default function Navbar() {
         <div className="fixed inset-0 z-[999] lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div
             onClick={() => setMenuOpen(false)}
-            className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
+            className="absolute inset-0 bg-neutral-950/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
           />
 
           <div className="absolute inset-y-0 right-0 z-10 flex h-dvh w-[85%] max-w-[360px] flex-col bg-white shadow-2xl [animation:slideIn_250ms_ease-out]">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
               <div className="flex items-center gap-3">
                 <img
                   src="/images/logo.png"
@@ -145,10 +145,10 @@ export default function Navbar() {
                   className="h-10 w-10 object-contain"
                 />
                 <div>
-                  <p className="text-base font-extrabold leading-none text-blue-800">
+                  <p className="text-base font-extrabold leading-none text-neutral-950">
                     GB GOYAL BROTHERS
                   </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-slate-500">
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-neutral-500">
                     A UNIT OF DISTRIBUTIONS
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export default function Navbar() {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-full p-2 text-slate-600 transition hover:bg-slate-100"
+                className="rounded-full p-2 text-neutral-600 transition hover:bg-neutral-100"
               >
                 <X aria-hidden="true" className="h-6 w-6" />
               </button>
@@ -176,8 +176,8 @@ export default function Navbar() {
                     cn(
                       "flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition",
                       isActive
-                        ? "bg-blue-50 text-blue-700"
-                        : "text-slate-700 hover:bg-slate-50"
+                        ? "bg-brand-50 text-brand-700"
+                        : "text-neutral-700 hover:bg-neutral-50"
                     )
                   }
                 >
@@ -188,11 +188,11 @@ export default function Navbar() {
             </nav>
 
             {/* Bottom Buttons */}
-            <div className="mt-auto space-y-3 border-t border-slate-100 p-5">
+            <div className="mt-auto space-y-3 border-t border-neutral-100 p-5">
               <Button
                 asChild
                 variant="outline"
-                className="h-12 w-full rounded-xl border-blue-200 text-base font-semibold text-blue-700"
+                className="h-12 w-full rounded-full border-brand-200 text-base font-semibold text-brand-700"
               >
                 <a href={site.phoneHref}>
                   <Phone aria-hidden="true" className="h-4 w-4" />
@@ -202,7 +202,7 @@ export default function Navbar() {
 
               <Button
                 asChild
-                className="h-12 w-full rounded-xl bg-blue-700 text-base font-semibold text-white hover:bg-blue-800"
+                className="h-12 w-full rounded-full bg-neutral-950 text-base font-semibold text-white hover:bg-neutral-800"
               >
                 <Link to="/quote" onClick={() => setMenuOpen(false)}>
                   Request Quote

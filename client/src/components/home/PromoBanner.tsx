@@ -7,7 +7,7 @@ export default function PromoBanner() {
         <Link
           to="/products"
           aria-label="Explore GB Goyal Brothers products"
-          className="group block overflow-hidden rounded-3xl shadow-[0_20px_60px_-20px_rgba(15,23,42,0.35)] ring-1 ring-slate-200"
+          className="group block overflow-hidden rounded-3xl shadow-[0_20px_60px_-20px_rgba(10,10,10,0.35)] ring-1 ring-neutral-200"
         >
           <picture>
             {/* Mobile */}

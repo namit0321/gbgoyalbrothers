@@ -172,7 +172,7 @@ export default function Categories() {
 
           <Link
             to="/products"
-            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-800"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-700 hover:text-neutral-950"
           >
             View all products
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -187,32 +187,32 @@ export default function Categories() {
               <Link
                 key={category.title}
                 to={`/products?category=${encodeURIComponent(category.title)}`}
-                className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_16px_40px_-12px_rgba(29,78,216,0.25)]"
+                className="group relative flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-[0_16px_40px_-12px_rgba(0,128,96,0.25)]"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span
                     aria-hidden="true"
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 text-3xl ring-1 ring-slate-200/70 transition group-hover:scale-105"
+                    className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-neutral-50 to-brand-50 text-3xl ring-1 ring-neutral-200/70 transition group-hover:scale-105"
                   >
                     {category.icon}
                   </span>
 
                   {count > 0 && (
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                    <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600">
                       {count} items
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-5 text-lg font-semibold leading-snug text-slate-900">
+                <h3 className="mt-5 text-lg font-semibold leading-snug text-neutral-900">
                   {category.title}
                 </h3>
 
-                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600">
+                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-neutral-600">
                   {category.description}
                 </p>
 
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
                   View Products
                   <ArrowRight
                     aria-hidden="true"

@@ -44,24 +44,24 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={item.title}
-                className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 transition hover:-translate-y-1 hover:shadow-lg"
+                className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-gradient-to-b from-white to-neutral-50 p-7 transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute right-5 top-4 text-5xl font-extrabold text-slate-100"
+                  className="absolute right-5 top-4 text-5xl font-extrabold text-neutral-100"
                 >
                   0{index + 1}
                 </span>
 
-                <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 text-white shadow-md shadow-blue-700/25">
+                <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-950 text-brand-300">
                   <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
-                <h3 className="relative mt-6 text-lg font-semibold text-slate-900">
+                <h3 className="relative mt-6 text-lg font-semibold text-neutral-900">
                   {item.title}
                 </h3>
 
-                <p className="relative mt-2 text-sm leading-6 text-slate-600">
+                <p className="relative mt-2 text-sm leading-6 text-neutral-600">
                   {item.description}
                 </p>
               </div>

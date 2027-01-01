@@ -15,7 +15,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-950 text-slate-300">
+    <footer className="bg-black text-neutral-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
@@ -35,13 +35,13 @@ export default function Footer() {
                 <h2 className="text-lg font-extrabold leading-none text-white">
                   GB GOYAL BROTHERS
                 </h2>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-slate-400">
+                <p className="mt-1 text-[10px] uppercase tracking-[0.3em] text-neutral-400">
                   A Unit of Distributions
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 max-w-xs text-sm leading-6 text-slate-400">
+            <p className="mt-5 max-w-xs text-sm leading-6 text-neutral-400">
               Distributor and wholesale supplier of household, kitchenware,
               storage and commercial plastic products since {site.established}.
             </p>
@@ -89,7 +89,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a href={site.phoneHref} className="flex items-center gap-3 transition hover:text-white">
-                  <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-400" />
+                  <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-400" />
                   {site.phoneDisplay}
                 </a>
               </li>
@@ -106,7 +106,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all transition hover:text-white">
-                  <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-400" />
+                  <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-400" />
                   {site.email}
                 </a>
               </li>
@@ -125,7 +125,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-neutral-800 pt-6 text-sm text-neutral-500 md:flex-row md:items-center md:justify-between">
           <p>© {year} GB Goyal Brothers. All Rights Reserved. GSTIN: {site.gstin}</p>
 
           <p>
@@ -134,7 +134,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/namit-goyal-4a05773b9/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-slate-200 transition-colors duration-300 hover:text-blue-400"
+              className="font-semibold text-neutral-200 transition-colors duration-300 hover:text-brand-400"
             >
               Namit Goyal
             </a>

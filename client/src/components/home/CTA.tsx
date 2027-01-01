@@ -9,28 +9,28 @@ export default function CTA() {
   return (
     <section className="bg-white py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-700 via-blue-800 to-blue-950 p-8 text-white shadow-2xl shadow-blue-900/20 sm:p-12 lg:p-14">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-neutral-950 p-8 text-white sm:p-12 lg:p-14">
           <div
             aria-hidden="true"
-            className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-sky-400/30 blur-3xl"
+            className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-brand-500/35 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="absolute -bottom-32 -left-16 -z-10 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl"
+            className="absolute -bottom-32 -left-16 -z-10 h-80 w-80 rounded-full bg-lime-400/15 blur-3xl"
           />
 
           <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
             {/* Left */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-blue-200">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand-300">
                 REQUEST A QUOTE
               </p>
 
-              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
                 Need Plastic Products in Bulk?
               </h2>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-blue-100 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-7 text-neutral-400 sm:text-lg">
                 We supply premium household, commercial and industrial plastic
                 products to retailers, schools, hospitals, hotels, offices,
                 malls and factories across India.
@@ -42,7 +42,7 @@ export default function CTA() {
                     key={item}
                     className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium ring-1 ring-white/15"
                   >
-                    <Check aria-hidden="true" className="h-4 w-4 text-sky-300" />
+                    <Check aria-hidden="true" className="h-4 w-4 text-brand-300" />
                     {item}
                   </li>
                 ))}
@@ -54,7 +54,7 @@ export default function CTA() {
               <Button
                 asChild
                 size="lg"
-                className="h-13 w-full rounded-xl bg-white text-base font-semibold text-blue-800 hover:bg-blue-50 hover:text-blue-900"
+                className="h-13 w-full rounded-full bg-white text-base font-semibold text-neutral-950 hover:bg-brand-200 hover:text-neutral-950"
               >
                 <Link to="/quote">
                   <MessageCircle aria-hidden="true" className="h-5 w-5" />
@@ -65,7 +65,7 @@ export default function CTA() {
               <Button
                 asChild
                 size="lg"
-                className="h-13 w-full rounded-xl bg-white/10 text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
+                className="h-13 w-full rounded-full bg-white/10 text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/20"
               >
                 <a href={site.phoneHref}>
                   <Phone aria-hidden="true" className="h-5 w-5" />
@@ -76,7 +76,7 @@ export default function CTA() {
               <Button
                 asChild
                 size="lg"
-                className="h-13 w-full rounded-xl bg-transparent text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/10"
+                className="h-13 w-full rounded-full bg-transparent text-base font-semibold text-white ring-1 ring-white/20 hover:bg-white/10"
               >
                 <a href={`mailto:${site.email}`}>
                   <Mail aria-hidden="true" className="h-5 w-5" />

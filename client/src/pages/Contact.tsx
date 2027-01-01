@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-base text-slate-900 transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100";
+  "h-12 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-base text-neutral-900 transition placeholder:text-neutral-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100";
 
 function InfoRow({
   icon,
@@ -19,12 +19,12 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 ring-1 ring-blue-100">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
         {icon}
       </span>
       <div>
-        <h3 className="text-sm font-semibold text-slate-500">{title}</h3>
-        <div className="mt-1 text-slate-900">{children}</div>
+        <h3 className="text-sm font-semibold text-neutral-500">{title}</h3>
+        <div className="mt-1 text-neutral-900">{children}</div>
       </div>
     </div>
   );
@@ -45,23 +45,23 @@ export default function Contact() {
       <section className="py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr]">
           {/* Contact Information */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Get in Touch</h2>
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10">
+            <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Get in Touch</h2>
 
-            <p className="mt-3 leading-7 text-slate-600">
+            <p className="mt-3 leading-7 text-neutral-600">
               Contact us for wholesale orders, product enquiries, dealership
               opportunities and bulk quotations.
             </p>
 
             <div className="mt-8 space-y-6">
               <InfoRow icon={<Phone aria-hidden="true" className="h-5 w-5" />} title="Phone">
-                <a href={site.phoneHref} className="font-medium hover:text-blue-700">
+                <a href={site.phoneHref} className="font-medium hover:text-brand-700">
                   {site.phoneDisplay}
                 </a>
               </InfoRow>
 
               <InfoRow icon={<Mail aria-hidden="true" className="h-5 w-5" />} title="Email">
-                <a href={`mailto:${site.email}`} className="break-all font-medium hover:text-blue-700">
+                <a href={`mailto:${site.email}`} className="break-all font-medium hover:text-brand-700">
                   {site.email}
                 </a>
               </InfoRow>
@@ -84,7 +84,7 @@ export default function Contact() {
             <div className="mt-10 grid gap-3 sm:grid-cols-3">
               <Button
                 asChild
-                className="h-11 rounded-xl bg-[#25D366] font-semibold text-white hover:bg-[#1ebe5b]"
+                className="h-11 rounded-full bg-[#25D366] font-semibold text-white hover:bg-[#1ebe5b]"
               >
                 <a
                   href={`https://wa.me/${site.whatsappNumber}`}
@@ -96,14 +96,14 @@ export default function Contact() {
                 </a>
               </Button>
 
-              <Button asChild variant="outline" className="h-11 rounded-xl border-slate-300 font-semibold">
+              <Button asChild variant="outline" className="h-11 rounded-full border-neutral-300 font-semibold">
                 <a href={site.phoneHref}>
                   <Phone aria-hidden="true" className="h-4 w-4" />
                   Call Now
                 </a>
               </Button>
 
-              <Button asChild variant="outline" className="h-11 rounded-xl border-slate-300 font-semibold">
+              <Button asChild variant="outline" className="h-11 rounded-full border-neutral-300 font-semibold">
                 <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer">
                   <MapPin aria-hidden="true" className="h-4 w-4" />
                   Get Directions
@@ -113,29 +113,29 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Send us a Message</h2>
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 sm:p-10">
+            <h2 className="text-2xl font-bold tracking-tight text-neutral-900">Send us a Message</h2>
 
             <form className="mt-8 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-2 block text-sm font-semibold text-slate-700">Your Name</span>
+                  <span className="mb-2 block text-sm font-semibold text-neutral-700">Your Name</span>
                   <input type="text" placeholder="Your Name" className={inputClass} />
                 </label>
 
                 <label className="block">
-                  <span className="mb-2 block text-sm font-semibold text-slate-700">Mobile Number</span>
+                  <span className="mb-2 block text-sm font-semibold text-neutral-700">Mobile Number</span>
                   <input type="tel" placeholder="Mobile Number" className={inputClass} />
                 </label>
               </div>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-700">Email Address</span>
+                <span className="mb-2 block text-sm font-semibold text-neutral-700">Email Address</span>
                 <input type="email" placeholder="Email Address" className={inputClass} />
               </label>
 
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-700">Message</span>
+                <span className="mb-2 block text-sm font-semibold text-neutral-700">Message</span>
                 <textarea
                   rows={6}
                   placeholder="Write your message..."
@@ -143,7 +143,7 @@ export default function Contact() {
                 />
               </label>
 
-              <Button className="h-12 w-full rounded-xl bg-blue-700 text-base font-semibold text-white hover:bg-blue-800">
+              <Button className="h-12 w-full rounded-full bg-neutral-950 text-base font-semibold text-white hover:bg-neutral-800">
                 Send Message
               </Button>
             </form>
@@ -158,7 +158,7 @@ export default function Contact() {
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex min-h-[180px] items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-slate-900 p-8 text-center text-white"
+            className="group relative flex min-h-[180px] items-center justify-center overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-900 p-8 text-center text-white"
           >
             <div
               aria-hidden="true"
@@ -167,7 +167,7 @@ export default function Contact() {
             <div className="relative">
               <MapPin aria-hidden="true" className="mx-auto h-8 w-8 text-red-400 transition group-hover:-translate-y-1" />
               <p className="mt-3 text-lg font-semibold">Open in Google Maps</p>
-              <p className="mt-1 text-sm text-slate-300">Matiala Extension, New Delhi – 110059</p>
+              <p className="mt-1 text-sm text-neutral-300">Matiala Extension, New Delhi – 110059</p>
             </div>
           </a>
         </div>

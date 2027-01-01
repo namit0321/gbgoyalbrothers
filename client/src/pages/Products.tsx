@@ -126,14 +126,14 @@ export default function Products() {
               className="min-w-[120px] rounded-2xl border border-white/10 bg-white/5 px-5 py-3 backdrop-blur"
             >
               <dd className="text-2xl font-bold tabular-nums">{stat.value}</dd>
-              <dt className="text-sm text-slate-300">{stat.label}</dt>
+              <dt className="text-sm text-neutral-300">{stat.label}</dt>
             </div>
           ))}
         </dl>
       </PageHero>
 
       {/* Search + Filters */}
-      <section className="sticky top-20 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
+      <section className="sticky top-20 z-30 border-b border-neutral-200 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl space-y-3 px-4 py-4 sm:px-6">
           <div className="flex gap-3">
             <div className="flex-1">
@@ -146,8 +146,8 @@ export default function Products() {
               aria-expanded={showBrands}
               className={`inline-flex h-12 shrink-0 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${
                 showBrands || brand !== "All"
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "border-neutral-900 bg-neutral-900 text-white"
+                  : "border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50"
               }`}
             >
               <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
@@ -158,8 +158,8 @@ export default function Products() {
           </div>
 
           {showBrands && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-slate-500">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
                 Browse by manufacturer
               </p>
               <BrandFilter
@@ -182,12 +182,12 @@ export default function Products() {
       <section className="py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-neutral-600">
               Showing{" "}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-neutral-900">
                 {Math.min(visible, totalProducts)}
               </span>{" "}
-              of <span className="font-semibold text-slate-900">{totalProducts}</span>{" "}
+              of <span className="font-semibold text-neutral-900">{totalProducts}</span>{" "}
               products
             </p>
 
@@ -195,7 +195,7 @@ export default function Products() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
                 Clear filters
@@ -210,11 +210,11 @@ export default function Products() {
               <button
                 type="button"
                 onClick={showMore}
-                className="rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-blue-700 hover:bg-blue-700 hover:text-white"
+                className="rounded-full border border-neutral-300 bg-white px-7 py-3 text-sm font-semibold text-neutral-800 shadow-sm transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white"
               >
                 Load more products
               </button>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-neutral-500">
                 {totalProducts - visible} more to see
               </p>
             </div>
