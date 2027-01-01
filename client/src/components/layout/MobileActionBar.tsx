@@ -11,7 +11,7 @@ export default function MobileActionBar() {
         <a
           href={site.phoneHref}
           aria-label="Call Goyal Brothers"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-black transition hover:bg-neutral-100"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-tile"
         >
           <Phone aria-hidden="true" className="h-4 w-4" />
         </a>
@@ -20,7 +20,7 @@ export default function MobileActionBar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-[#25D366] transition hover:bg-neutral-100"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-[#1fa855] transition hover:bg-tile"
         >
           <MessageCircle aria-hidden="true" className="h-5 w-5" />
         </a>
