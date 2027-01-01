@@ -15,6 +15,7 @@ import { products } from "../data/products";
 import { Button } from "@/components/ui/button";
 import ProductCard from "../components/products/ProductCard";
 import { site } from "@/lib/site";
+import { categoryPath } from "@/lib/seo";
 
 const features = [
   "Premium Quality",
@@ -129,7 +130,7 @@ Thank you.`
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
             <Link
-              to={`/products?category=${encodeURIComponent(product.category)}`}
+              to={categoryPath(product.category)}
               className="hover:text-black"
             >
               {product.category}
@@ -150,6 +151,7 @@ Thank you.`
                 <img
                   src={product.image}
                   alt={product.name}
+                  fetchPriority="high"
                   className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
                 />
                 <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-black shadow ring-1 ring-neutral-200 backdrop-blur">
@@ -166,7 +168,7 @@ Thank you.`
                   {product.brand}
                 </span>
                 <Link
-                  to={`/products?category=${encodeURIComponent(product.category)}`}
+                  to={categoryPath(product.category)}
                   className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-500 transition hover:bg-neutral-100"
                 >
                   {product.category}
@@ -283,7 +285,7 @@ Thank you.`
                 More in {product.category}
               </h2>
               <Link
-                to={`/products?category=${encodeURIComponent(product.category)}`}
+                to={categoryPath(product.category)}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:text-black"
               >
                 View all

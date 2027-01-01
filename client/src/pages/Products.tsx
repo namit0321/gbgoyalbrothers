@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ChevronDown, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import ProductGrid from "../components/products/ProductGrid";
@@ -7,6 +7,7 @@ import ProductSearch from "../components/products/ProductSearch";
 import FilterPanel from "../components/products/FilterPanel";
 import { products } from "../data/products";
 import { brandList, countBy } from "@/lib/catalog";
+import { categoryFromSlug, categoryPath } from "@/lib/seo";
 import type { Product } from "@/types/product";
 
 const PAGE_SIZE = 24;
@@ -38,10 +39,14 @@ function matchesSearch(product: Product, query: string) {
 }
 
 export default function Products() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { slug } = useParams();
 
-  // The category lives in the page address, so links and the back button work
-  const category = searchParams.get("category") || "All";
+  // The category lives in the page address (/category/dustbins), so links,
+  // Google and the back button work. Older ?category= links still work too.
+  const category =
+    (slug ? categoryFromSlug(slug) : searchParams.get("category")) || "All";
 
   const [search, setSearch] = useState("");
   // A brand can come from the page address, like /products?brand=Kolorr
@@ -76,10 +81,7 @@ export default function Products() {
 
   const selectCategory = (value: string) => {
     setBrands([]);
-    const next = new URLSearchParams(searchParams);
-    if (value === "All") next.delete("category");
-    else next.set("category", value);
-    setSearchParams(next, { replace: true });
+    navigate(value === "All" ? "/products" : categoryPath(value), { replace: true });
   };
 
   const toggleBrand = (value: string) =>
@@ -132,7 +134,7 @@ export default function Products() {
   const pageDescription =
     category === "All"
       ? "Browse our complete collection of premium household products, kitchenware, borosilicate glassware, storage solutions, commercial dustbins and utility products from India's leading brands."
-      : `Browse our premium collection of ${category.toLowerCase()} from India's leading brands.`;
+      : `Browse our premium collection of ${category.toLowerCase()} from India's leading brands, with wholesale and bulk supply across Delhi NCR.`;
 
   const filterPanel = (
     <FilterPanel

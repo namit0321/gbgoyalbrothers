@@ -6,6 +6,8 @@ import ProductRail from "../components/store/ProductRail";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
 import { brandNames } from "@/lib/site";
+import { thumbOf } from "@/lib/catalog";
+import { categoryPath } from "@/lib/seo";
 
 const byId = (id: number) => products.find((product) => product.id === id);
 const pick = (list: Product[], count: number) => [
@@ -38,7 +40,7 @@ const slides: Slide[] = [
     text: "Commercial and household dustbins, pedal bins, swing bins and waste management solutions.",
     image: pick(dustbins, 1)[0].image,
     imageAlt: "Dustbin",
-    href: "/products?category=Dustbins",
+    href: categoryPath("Dustbins"),
     tone: "light",
   },
   {
@@ -47,7 +49,7 @@ const slides: Slide[] = [
     text: "Insulated lunch boxes with steel inner and premium food storage solutions.",
     image: byId(2008)?.image ?? firstImage("Lunch Boxes"),
     imageAlt: "Lunch box set",
-    href: "/products?category=Lunch%20Boxes",
+    href: categoryPath("Lunch Boxes"),
     tone: "light",
   },
 ];
@@ -96,11 +98,11 @@ export default function Home() {
             {tiles.map((category) => (
               <Link
                 key={category}
-                to={`/products?category=${encodeURIComponent(category)}`}
+                to={categoryPath(category)}
                 className="group relative block w-[42%] shrink-0 snap-start overflow-hidden bg-[#f3f3f3] sm:w-auto"
               >
                 <img
-                  src={firstImage(category)}
+                  src={thumbOf(firstImage(category))}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -123,7 +125,7 @@ export default function Home() {
       <ProductRail
         title="Best sellers"
         subtitle="Our most asked-for dustbins"
-        href="/products?category=Dustbins"
+        href={categoryPath("Dustbins")}
         products={pick(dustbins, 10)}
       />
 
@@ -142,13 +144,14 @@ export default function Home() {
           </Link>
 
           <Link
-            to="/products?category=School%20Bottles"
+            to={categoryPath("School Bottles")}
             className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-[#efefef] p-8 text-black"
           >
             <img
-              src={firstImage("School Bottles")}
+              src={thumbOf(firstImage("School Bottles"))}
               alt=""
               loading="lazy"
+              decoding="async"
               className="absolute right-0 top-0 h-full w-1/2 object-contain p-4 mix-blend-multiply transition duration-500 group-hover:scale-105"
             />
             <p className="relative text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">Back to school</p>
@@ -174,7 +177,7 @@ export default function Home() {
 
       <ProductRail
         title="Storage & kitchen"
-        href="/products?category=Storage%20Containers"
+        href={categoryPath("Storage Containers")}
         products={pick(storage, 10)}
       />
 

@@ -54,3 +54,16 @@ export function quoteHref(product: Product) {
     product.brand
   )}&category=${encodeURIComponent(product.category)}`;
 }
+
+// Product photos come in two sizes: name.webp (up to 1200px) for the product
+// page, and name-sm.webp (up to 480px) for product cards and tiles.
+export function thumbOf(image: string) {
+  return image.replace(/\.webp$/, "-sm.webp");
+}
+
+export function cardImageProps(image: string) {
+  return {
+    src: thumbOf(image),
+    srcSet: `${thumbOf(image)} 480w, ${image} 1200w`,
+  };
+}

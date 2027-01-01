@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 import { products } from "@/data/products";
 import { tileTints } from "@/lib/site";
+import { categoryPath } from "@/lib/seo";
 
 const categories = [
   {
@@ -187,7 +188,7 @@ export default function Categories() {
             return (
               <Link
                 key={category.title}
-                to={`/products?category=${encodeURIComponent(category.title)}`}
+                to={categoryPath(category.title)}
                 className={`group relative flex h-full flex-col overflow-hidden rounded-none ${tileTints[index % tileTints.length]} p-5 ring-1 ring-neutral-200 transition-all duration-300 hover:-translate-y-1 hover:ring-black hover:shadow-[0_24px_50px_-20px_rgba(10,10,10,0.35)] sm:p-6`}
               >
                 <div className="flex items-start justify-between gap-3">

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { navLinks, site } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
+import { categoryPath } from "@/lib/seo";
 
 const footerCategories = [
   "Dustbins",
@@ -68,7 +69,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerCategories.map((category) => (
                 <li key={category}>
-                  <Link to={`/products?category=${encodeURIComponent(category)}`} className={linkClass}>
+                  <Link to={categoryPath(category)} className={linkClass}>
                     {category}
                   </Link>
                 </li>

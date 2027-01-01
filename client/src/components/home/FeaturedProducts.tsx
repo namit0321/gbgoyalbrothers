@@ -4,6 +4,7 @@ import { products } from "@/data/products";
 import { whatsappHref } from "@/lib/contact";
 import SectionHeading from "../common/SectionHeading";
 import ProductCard from "../products/ProductCard";
+import { categoryPath } from "@/lib/seo";
 
 // Best sellers: four featured dustbins from different brands, then other
 // featured products
@@ -43,7 +44,7 @@ export default function FeaturedProducts() {
           />
 
           <Link
-            to="/products?category=Dustbins"
+            to={categoryPath("Dustbins")}
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-black transition hover:border-black hover:text-black"
           >
             Shop all dustbins

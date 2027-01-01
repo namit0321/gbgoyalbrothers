@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { MessageSquareQuote } from "lucide-react";
 import type { Product } from "../../types/product";
-import { quoteHref } from "@/lib/catalog";
+import { cardImageProps, quoteHref } from "@/lib/catalog";
 
 interface ProductCardProps {
   product: Product;
@@ -16,7 +16,8 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="relative overflow-hidden bg-[#f3f3f3]">
         <Link to={detailHref} aria-label={product.name} className="block">
           <img
-            src={product.image}
+            {...cardImageProps(product.image)}
+            sizes="(min-width: 1024px) 300px, 50vw"
             alt={product.name}
             loading="lazy"
             decoding="async"
