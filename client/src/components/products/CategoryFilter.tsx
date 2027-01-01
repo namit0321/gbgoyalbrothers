@@ -24,15 +24,15 @@ export default function CategoryFilter({ selected, onSelect, counts }: Props) {
               onClick={() => onSelect(category)}
               className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${
                 active
-                  ? "border-brand-400 bg-brand-400 text-black"
-                  : "border-white/15 bg-white/[0.03] text-neutral-300 hover:border-brand-400 hover:text-brand-300"
+                  ? "border-black bg-black text-white"
+                  : "border-neutral-300 bg-neutral-50 text-neutral-700 hover:border-black hover:text-black"
               }`}
             >
               {category}
               {count !== undefined && (
                 <span
                   className={`rounded-full px-1.5 text-[11px] font-semibold tabular-nums ${
-                    active ? "bg-black/15 text-black" : "bg-white/10 text-neutral-400"
+                    active ? "bg-white/20 text-white" : "bg-neutral-100 text-neutral-500"
                   }`}
                 >
                   {count}

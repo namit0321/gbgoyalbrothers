@@ -29,7 +29,7 @@ export default function FilterPanel({
     <div className="space-y-8">
       {/* Categories */}
       <div>
-        <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
           Category
         </h2>
 
@@ -47,15 +47,15 @@ export default function FilterPanel({
                   className={cn(
                     "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition",
                     active
-                      ? "bg-brand-400 font-semibold text-black"
-                      : "text-neutral-300 hover:bg-white/5 hover:text-white"
+                      ? "bg-black font-semibold text-white"
+                      : "text-neutral-700 hover:bg-neutral-100 hover:text-black"
                   )}
                 >
                   <span className="truncate">{item === "All" ? "All products" : item}</span>
                   <span
                     className={cn(
                       "shrink-0 text-xs tabular-nums",
-                      active ? "text-neutral-300" : "text-neutral-400"
+                      active ? "text-neutral-700" : "text-neutral-500"
                     )}
                   >
                     {count}
@@ -70,14 +70,14 @@ export default function FilterPanel({
       {/* Brands */}
       <div>
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
             Brand
           </h2>
           {brands.length > 0 && (
             <button
               type="button"
               onClick={onClearBrands}
-              className="text-xs font-semibold text-brand-300 hover:underline"
+              className="text-xs font-semibold text-black hover:underline"
             >
               Clear
             </button>
@@ -98,22 +98,22 @@ export default function FilterPanel({
                   aria-checked={checked}
                   disabled={disabled}
                   onClick={() => onToggleBrand(brand)}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-neutral-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-neutral-700 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                   <span
                     className={cn(
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition",
                       checked
-                        ? "border-white/40 bg-brand-400 text-black"
-                        : "border-white/15 bg-[#141414]"
+                        ? "border-neutral-400 bg-black text-white"
+                        : "border-neutral-300 bg-white"
                     )}
                   >
                     {checked && <Check aria-hidden="true" className="h-3 w-3" strokeWidth={3} />}
                   </span>
-                  <span className={cn("flex-1 truncate", checked && "font-semibold text-white")}>
+                  <span className={cn("flex-1 truncate", checked && "font-semibold text-black")}>
                     {brand}
                   </span>
-                  <span className="text-xs tabular-nums text-neutral-400">{count}</span>
+                  <span className="text-xs tabular-nums text-neutral-500">{count}</span>
                 </button>
               </li>
             );

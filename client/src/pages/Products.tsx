@@ -6,7 +6,7 @@ import ProductGrid from "../components/products/ProductGrid";
 import ProductSearch from "../components/products/ProductSearch";
 import FilterPanel from "../components/products/FilterPanel";
 import { products } from "../data/products";
-import { countBy } from "@/lib/catalog";
+import { brandList, countBy } from "@/lib/catalog";
 import type { Product } from "@/types/product";
 
 const PAGE_SIZE = 24;
@@ -44,7 +44,13 @@ export default function Products() {
   const category = searchParams.get("category") || "All";
 
   const [search, setSearch] = useState("");
-  const [brands, setBrands] = useState<string[]>([]);
+  // A brand can come from the page address, like /products?brand=Kolorr
+  const [brands, setBrands] = useState<string[]>(() => {
+    const wanted = (searchParams.get("brand") || "").toLowerCase();
+    const alias: Record<string, string> = { cielo: "ceilo" };
+    const match = brandList.find((brand) => brand.toLowerCase() === (alias[wanted] ?? wanted));
+    return match ? [match] : [];
+  });
   const [sort, setSort] = useState<Sort>("featured");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -144,48 +150,48 @@ export default function Products() {
   return (
     <MainLayout>
       {/* Header */}
-      <section className="border-b border-white/[0.06] bg-[#0a0a0a]">
+      <section className="border-b border-neutral-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-400"
+            className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
           >
-            <Link to="/" className="hover:text-white">
+            <Link to="/" className="hover:text-black">
               Home
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
             {category === "All" ? (
-              <span className="text-white">Products</span>
+              <span className="text-black">Products</span>
             ) : (
               <>
-                <Link to="/products" className="hover:text-white">
+                <Link to="/products" className="hover:text-black">
                   Products
                 </Link>
                 <ChevronRight aria-hidden="true" className="h-4 w-4" />
-                <span className="text-white">{category}</span>
+                <span className="text-black">{category}</span>
               </>
             )}
           </nav>
 
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <h1 className="text-4xl font-semibold tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] text-black sm:text-5xl lg:text-6xl">
                 {pageTitle}
               </h1>
-              <p className="mt-4 text-base leading-7 text-neutral-400 sm:text-lg">
+              <p className="mt-4 text-base leading-7 text-neutral-500 sm:text-lg">
                 {pageDescription}
               </p>
             </div>
 
-            <p className="text-sm text-neutral-400">
-              <span className="font-semibold text-white">{totalProducts}</span>{" "}
+            <p className="text-sm text-neutral-500">
+              <span className="font-semibold text-black">{totalProducts}</span>{" "}
               {totalProducts === 1 ? "product" : "products"}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#141414]">
+      <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
           {/* Sidebar (desktop) */}
           <aside className="hidden lg:block" aria-label="Filters">
@@ -196,7 +202,7 @@ export default function Products() {
 
           <div className="min-w-0">
             {/* Toolbar */}
-            <div className="sticky top-20 z-30 -mx-4 border-b border-white/10 bg-black/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8">
+            <div className="sticky top-20 z-30 -mx-4 border-b border-neutral-200 bg-white/95 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-8">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                   <ProductSearch value={search} onChange={setSearch} />
@@ -205,12 +211,12 @@ export default function Products() {
                 <button
                   type="button"
                   onClick={() => setFiltersOpen(true)}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-neutral-100 transition hover:border-brand-400 sm:flex-none lg:hidden"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-none border border-neutral-300 px-5 text-sm font-semibold text-neutral-900 transition hover:border-black sm:flex-none lg:hidden"
                 >
                   <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
                   Filters
                   {activeCount > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-400 px-1.5 text-[11px] text-black">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1.5 text-[11px] text-white">
                       {activeCount}
                     </span>
                   )}
@@ -221,7 +227,7 @@ export default function Products() {
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as Sort)}
-                    className="h-12 w-full appearance-none rounded-full border border-white/15 bg-[#141414] pl-5 pr-10 text-sm font-semibold text-neutral-100 transition hover:border-brand-400 focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-400/20 sm:w-auto"
+                    className="h-12 w-full appearance-none rounded-full border border-neutral-300 bg-white pl-5 pr-10 text-sm font-semibold text-neutral-900 transition hover:border-black focus:border-black focus:outline-none focus:ring-4 focus:ring-neutral-200 sm:w-auto"
                   >
                     {sortOptions.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -231,7 +237,7 @@ export default function Products() {
                   </select>
                   <ChevronDown
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
                   />
                 </label>
               </div>
@@ -251,7 +257,7 @@ export default function Products() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="shrink-0 px-2 text-sm font-semibold text-neutral-400 underline underline-offset-4 hover:text-white"
+                    className="shrink-0 px-2 text-sm font-semibold text-neutral-500 underline underline-offset-4 hover:text-black"
                   >
                     Clear all
                   </button>
@@ -265,19 +271,19 @@ export default function Products() {
 
               {visible < totalProducts && (
                 <div className="mx-auto mt-14 flex max-w-xs flex-col items-center gap-4 text-center">
-                  <p className="text-sm text-neutral-400">
+                  <p className="text-sm text-neutral-500">
                     Showing {Math.min(visible, totalProducts)} of {totalProducts} products
                   </p>
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-100">
                     <div
-                      className="h-full rounded-full bg-brand-400 transition-[width]"
+                      className="h-full rounded-full bg-black transition-[width]"
                       style={{ width: `${(Math.min(visible, totalProducts) / totalProducts) * 100}%` }}
                     />
                   </div>
                   <button
                     type="button"
                     onClick={showMore}
-                    className="h-12 rounded-full bg-brand-400 px-8 text-sm font-semibold text-black transition hover:bg-brand-300"
+                    className="h-12 rounded-none bg-black px-8 text-sm font-semibold text-white transition hover:bg-neutral-800"
                   >
                     Load more
                   </button>
@@ -296,14 +302,14 @@ export default function Products() {
             className="absolute inset-0 bg-black/50 backdrop-blur-sm [animation:fadeIn_200ms_ease-out]"
           />
 
-          <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-[#141414] shadow-2xl [animation:slideInLeft_250ms_ease-out]">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+          <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-white shadow-2xl [animation:slideInLeft_250ms_ease-out]">
+            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
               <h2 className="text-lg font-semibold">Filters</h2>
               <button
                 type="button"
                 aria-label="Close filters"
                 onClick={() => setFiltersOpen(false)}
-                className="rounded-full p-2 text-neutral-400 transition hover:bg-white/5"
+                className="rounded-full p-2 text-neutral-500 transition hover:bg-neutral-100"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>
@@ -311,18 +317,18 @@ export default function Products() {
 
             <div className="flex-1 overflow-y-auto px-3 py-6">{filterPanel}</div>
 
-            <div className="flex gap-3 border-t border-white/10 p-4">
+            <div className="flex gap-3 border-t border-neutral-200 p-4">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="h-12 flex-1 rounded-full border border-white/15 text-sm font-semibold text-neutral-100"
+                className="h-12 flex-1 rounded-full border border-neutral-300 text-sm font-semibold text-neutral-900"
               >
                 Clear all
               </button>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="h-12 flex-[2] rounded-full bg-brand-400 text-sm font-semibold text-black"
+                className="h-12 flex-[2] rounded-full bg-black text-sm font-semibold text-white"
               >
                 Show {totalProducts} products
               </button>
@@ -336,13 +342,13 @@ export default function Products() {
 
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/5 py-1.5 pl-3 pr-1.5 text-sm font-medium text-neutral-100">
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neutral-100 py-1.5 pl-3 pr-1.5 text-sm font-medium text-neutral-900">
       {label}
       <button
         type="button"
         aria-label={`Remove ${label}`}
         onClick={onRemove}
-        className="rounded-full p-0.5 text-neutral-400 transition hover:bg-white/10 hover:text-white"
+        className="rounded-full p-0.5 text-neutral-500 transition hover:bg-neutral-100 hover:text-black"
       >
         <X aria-hidden="true" className="h-3.5 w-3.5" />
       </button>

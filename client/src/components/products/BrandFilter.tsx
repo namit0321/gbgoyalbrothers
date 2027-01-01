@@ -27,8 +27,8 @@ export default function BrandFilter({ selected, onSelect, available }: Props) {
             onClick={() => onSelect(brand)}
             className={`shrink-0 rounded-full border px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               active
-                ? "border-brand-400 bg-brand-400 text-black"
-                : "border-white/15 bg-white/[0.03] text-neutral-300 hover:border-white/30 hover:bg-white/5"
+                ? "border-black bg-black text-white"
+                : "border-neutral-300 bg-neutral-50 text-neutral-700 hover:border-black hover:bg-neutral-100"
             }`}
           >
             {brand}

@@ -46,7 +46,7 @@ export const brandNames = [
 
 // Charcoal shades used for category tiles
 export const tileTints = [
-  "bg-[#141414]",
+  "bg-white",
   "bg-[#171717]",
   "bg-[#131313]",
   "bg-[#181818]",

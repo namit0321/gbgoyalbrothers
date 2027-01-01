@@ -44,7 +44,7 @@ export default function FeaturedProducts() {
 
           <Link
             to="/products?category=Dustbins"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-brand-400 hover:text-brand-300"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-black transition hover:border-black hover:text-black"
           >
             Shop all dustbins
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -62,7 +62,7 @@ export default function FeaturedProducts() {
         <div className="mt-14 flex flex-wrap justify-center gap-3">
           <Link
             to="/products"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-400 px-7 text-base font-semibold text-black transition hover:bg-brand-300"
+            className="inline-flex h-12 items-center gap-2 rounded-none bg-black px-7 text-base font-semibold text-white transition hover:bg-neutral-800"
           >
             View All Products
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -71,7 +71,7 @@ export default function FeaturedProducts() {
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-7 text-base font-semibold text-white transition hover:border-[#25D366] hover:text-[#25D366]"
+            className="inline-flex h-12 items-center gap-2 rounded-none border border-neutral-300 px-7 text-base font-semibold text-black transition hover:border-[#25D366] hover:text-[#25D366]"
           >
             <MessageCircle aria-hidden="true" className="h-4 w-4" />
             Ask for price list

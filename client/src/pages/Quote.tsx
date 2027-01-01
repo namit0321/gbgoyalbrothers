@@ -6,8 +6,8 @@ import PageHero from "../components/common/PageHero";
 import { MessageCircle } from "lucide-react";
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 text-base text-neutral-100 transition placeholder:text-neutral-500 focus:border-brand-500 focus:bg-white/[0.07] focus:outline-none focus:ring-4 focus:ring-brand-100";
-const labelClass = "mb-2 block text-sm font-semibold text-neutral-300";
+  "h-12 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-base text-neutral-900 transition placeholder:text-neutral-500 focus:border-black focus:bg-white focus:outline-none focus:ring-4 focus:ring-neutral-200";
+const labelClass = "mb-2 block text-sm font-semibold text-neutral-700";
 
 export default function Quote() {
   const [searchParams] = useSearchParams();
@@ -82,7 +82,7 @@ ${form.message}`
       {/* Quote Form */}
       <section className="surface-cream py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="rounded-3xl bg-[#141414] p-6 shadow-xl shadow-black/40 ring-1 ring-white/10 sm:p-10">
+          <div className="rounded-none bg-white p-6 shadow-xl shadow-black/10 ring-1 ring-neutral-200 sm:p-10">
             <form
               className="space-y-6"
               onSubmit={(e) => {
@@ -186,7 +186,7 @@ ${form.message}`
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-4 rounded-2xl bg-[#1f1f1f] p-5 ring-1 ring-white/10 transition hover:ring-brand-400">
+              <label className="flex cursor-pointer items-start gap-4 rounded-none bg-neutral-100 p-5 ring-1 ring-neutral-200 transition hover:ring-black">
                 <input
                   type="checkbox"
                   name="requestPhotos"
@@ -196,9 +196,9 @@ ${form.message}`
                 />
 
                 <div>
-                  <p className="font-semibold text-neutral-100">Request More Product Photos</p>
+                  <p className="font-semibold text-neutral-900">Request More Product Photos</p>
 
-                  <p className="mt-1 text-sm leading-6 text-neutral-400">
+                  <p className="mt-1 text-sm leading-6 text-neutral-500">
                     Select this option if you would like additional images of the
                     product before placing your order.
                   </p>
@@ -222,13 +222,13 @@ ${form.message}`
 
               <Button
                 type="submit"
-                className="h-13 w-full rounded-full bg-brand-400 text-lg font-semibold text-black shadow-lg shadow-brand-400/20 hover:bg-brand-300"
+                className="h-13 w-full rounded-full bg-black text-lg font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800"
               >
                 <MessageCircle aria-hidden="true" className="h-5 w-5" />
                 Submit Quote Request
               </Button>
 
-              <p className="text-center text-sm text-neutral-400">
+              <p className="text-center text-sm text-neutral-500">
                 Your request opens in WhatsApp, ready to send to our team.
               </p>
             </form>

@@ -6,7 +6,7 @@ const features = [
     icon: ShieldCheck,
     title: "Quality Assured",
     description: "We supply high-quality plastic products from trusted brands.",
-    tone: "bg-brand-400 text-black",
+    tone: "bg-black text-white",
   },
   {
     icon: PackageCheck,
@@ -20,14 +20,14 @@ const features = [
     title: "Bulk Supply",
     description:
       "Reliable wholesale supply for retailers, institutions and businesses.",
-    tone: "bg-[#1f1f1f] text-white",
+    tone: "bg-neutral-100 text-black",
   },
   {
     icon: Users,
     title: "Trusted Partner",
     description:
       "Serving dealers, schools, hospitals, hotels, malls and industries.",
-    tone: "bg-brand-300 text-black",
+    tone: "bg-neutral-200 text-black",
   },
 ];
 
@@ -52,24 +52,24 @@ export default function WhyChooseUs() {
             return (
               <div
                 key={item.title}
-                className="group relative overflow-hidden rounded-3xl bg-[#141414] p-7 shadow-[0_1px_0_rgba(10,10,10,0.04)] ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group relative overflow-hidden rounded-none bg-white p-7 shadow-[0_1px_0_rgba(10,10,10,0.04)] ring-1 ring-neutral-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 -top-4 text-8xl font-normal tracking-tighter text-white/[0.04] transition group-hover:text-brand-400/10"
+                  className="absolute -right-2 -top-4 text-8xl font-normal tracking-tighter text-black/[0.04] transition group-hover:text-black/10"
                 >
                   0{index + 1}
                 </span>
 
-                <div className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${item.tone}`}>
+                <div className={`relative flex h-12 w-12 items-center justify-center rounded-none ${item.tone}`}>
                   <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
 
-                <h3 className="relative mt-8 text-xl font-semibold tracking-[-0.02em] text-white">
+                <h3 className="relative mt-8 text-xl font-semibold tracking-[-0.02em] text-black">
                   {item.title}
                 </h3>
 
-                <p className="relative mt-2 text-sm leading-6 text-neutral-400">
+                <p className="relative mt-2 text-sm leading-6 text-neutral-500">
                   {item.description}
                 </p>
               </div>

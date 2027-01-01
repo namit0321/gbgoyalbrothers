@@ -161,7 +161,7 @@ const productCounts = products.reduce<Record<string, number>>((counts, product) 
 
 export default function Categories() {
   return (
-    <section className="bg-[#141414] py-20 md:py-28">
+    <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
@@ -173,7 +173,7 @@ export default function Categories() {
 
           <Link
             to="/products"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-brand-400 hover:bg-brand-400 hover:text-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold text-black transition hover:border-black group-hover:bg-black hover:text-black"
           >
             View all products
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -188,31 +188,31 @@ export default function Categories() {
               <Link
                 key={category.title}
                 to={`/products?category=${encodeURIComponent(category.title)}`}
-                className={`group relative flex h-full flex-col overflow-hidden rounded-3xl ${tileTints[index % tileTints.length]} p-5 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-1 hover:ring-brand-400/60 hover:shadow-[0_24px_50px_-20px_rgba(10,10,10,0.35)] sm:p-6`}
+                className={`group relative flex h-full flex-col overflow-hidden rounded-none ${tileTints[index % tileTints.length]} p-5 ring-1 ring-neutral-200 transition-all duration-300 hover:-translate-y-1 hover:ring-black hover:shadow-[0_24px_50px_-20px_rgba(10,10,10,0.35)] sm:p-6`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.06] text-3xl ring-1 ring-white/10 shadow-sm transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-110"
+                    className="flex h-14 w-14 items-center justify-center rounded-none bg-neutral-100 text-3xl ring-1 ring-neutral-200 shadow-sm transition duration-300 group-hover:rotate-[-6deg] group-hover:scale-110"
                   >
                     {category.icon}
                   </span>
 
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-neutral-300 transition group-hover:bg-brand-400 group-hover:text-black">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-700 transition group-hover:bg-black group-hover:text-white">
                     <ArrowRight aria-hidden="true" className="h-4 w-4 -rotate-45 transition group-hover:rotate-0" />
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-lg font-normal leading-snug text-white sm:text-xl">
+                <h3 className="mt-6 text-lg font-normal leading-snug text-black sm:text-xl">
                   {category.title}
                 </h3>
 
-                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-neutral-400">
+                <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-neutral-500">
                   {category.description}
                 </p>
 
                 {count > 0 && (
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-400">
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-neutral-500">
                     {count} items
                   </p>
                 )}

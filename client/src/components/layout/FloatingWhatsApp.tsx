@@ -19,7 +19,7 @@ Thank you.`
       rel="noopener noreferrer"
       aria-label="Chat with GB Goyal Brothers on WhatsApp"
       title="WhatsApp"
-      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/50 transition hover:-translate-y-0.5"
+      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/10 transition hover:-translate-y-0.5"
     >
       <MessageCircle aria-hidden="true" className="h-5 w-5" />
     </a>

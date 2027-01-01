@@ -39,13 +39,13 @@ export default function Industries() {
             return (
               <div
                 key={industry.title}
-                className="line-border flex flex-col items-center gap-4 rounded-3xl bg-white/[0.04] p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-white/[0.08] sm:flex-row sm:text-left"
+                className="line-border flex flex-col items-center gap-4 rounded-none bg-neutral-50 p-6 text-center backdrop-blur transition hover:-translate-y-1 hover:bg-neutral-100 sm:flex-row sm:text-left"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
-                  <Icon aria-hidden="true" className="h-6 w-6 text-brand-200" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-neutral-100 ring-1 ring-neutral-200">
+                  <Icon aria-hidden="true" className="h-6 w-6 text-black" />
                 </div>
 
-                <h3 className="text-sm font-semibold text-white sm:text-base">
+                <h3 className="text-sm font-semibold text-black sm:text-base">
                   {industry.title}
                 </h3>
               </div>

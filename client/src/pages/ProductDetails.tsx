@@ -56,17 +56,17 @@ export default function ProductDetails() {
     return (
       <MainLayout>
         <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-4xl font-normal tracking-[-0.02em] text-neutral-100">
+          <h1 className="text-4xl font-black uppercase tracking-[-0.01em] text-black">
             Product Not Found
           </h1>
 
-          <p className="mt-4 text-neutral-400">
+          <p className="mt-4 text-neutral-500">
             The product you're looking for doesn't exist.
           </p>
 
           <Button
             asChild
-            className="mt-8 h-11 rounded-full bg-brand-400 px-6 text-black hover:bg-brand-300"
+            className="mt-8 h-11 rounded-none bg-black px-6 text-white hover:bg-neutral-800"
           >
             <Link to="/products">Back to Products</Link>
           </Button>
@@ -113,29 +113,29 @@ Thank you.`
 
   return (
     <MainLayout>
-      <section className="bg-[#141414]">
+      <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-neutral-400"
+            className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
           >
-            <Link to="/" className="hover:text-brand-700">
+            <Link to="/" className="hover:text-black">
               Home
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
-            <Link to="/products" className="hover:text-brand-700">
+            <Link to="/products" className="hover:text-black">
               Products
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
             <Link
               to={`/products?category=${encodeURIComponent(product.category)}`}
-              className="hover:text-brand-700"
+              className="hover:text-black"
             >
               {product.category}
             </Link>
             <ChevronRight aria-hidden="true" className="h-4 w-4" />
-            <span className="font-medium text-neutral-200">{product.name}</span>
+            <span className="font-medium text-neutral-800">{product.name}</span>
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -145,14 +145,14 @@ Thank you.`
                 type="button"
                 onClick={() => setShowImage(true)}
                 aria-label={`Enlarge image of ${product.name}`}
-                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl bg-[#f1f0ec] p-8 cursor-zoom-in"
+                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-none bg-[#f1f0ec] p-8 cursor-zoom-in"
               >
                 <img
                   src={product.image}
                   alt={product.name}
                   className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
                 />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/80 px-3 py-1.5 text-xs font-semibold text-white shadow ring-1 ring-white/10 backdrop-blur">
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-black shadow ring-1 ring-neutral-200 backdrop-blur">
                   <Expand aria-hidden="true" className="h-3.5 w-3.5" />
                   Tap to enlarge
                 </span>
@@ -162,22 +162,22 @@ Thank you.`
             {/* Product Details */}
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-brand-400/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-brand-300 ring-1 ring-brand-400/25">
+                <span className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-black ring-1 ring-neutral-200">
                   {product.brand}
                 </span>
                 <Link
                   to={`/products?category=${encodeURIComponent(product.category)}`}
-                  className="rounded-md bg-white/5 px-2.5 py-1 text-xs font-semibold text-neutral-400 transition hover:bg-white/10"
+                  className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-500 transition hover:bg-neutral-100"
                 >
                   {product.category}
                 </Link>
               </div>
 
-              <h1 className="mt-4 text-4xl font-semibold tracking-[-0.02em] text-balance text-white sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-3xl font-black uppercase leading-[1] tracking-[-0.01em] text-balance text-black sm:text-4xl lg:text-5xl">
                 {product.name}
               </h1>
 
-              <p className="mt-5 text-lg leading-8 text-neutral-400">
+              <p className="mt-5 text-lg leading-8 text-neutral-500">
                 {product.description}
               </p>
 
@@ -185,7 +185,7 @@ Thank you.`
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-brand-400 text-base font-semibold text-black shadow-lg shadow-brand-400/20 hover:bg-brand-300 sm:col-span-2"
+                  className="h-12 rounded-full bg-black text-base font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800 sm:col-span-2"
                 >
                   <Link to={quoteLink}>
                     Request Quote
@@ -210,7 +210,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-white/15 text-base font-semibold text-neutral-200"
+                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800"
                 >
                   <a href={site.phoneHref}>
                     <Phone aria-hidden="true" className="h-4 w-4" />
@@ -221,7 +221,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-white/15 text-base font-semibold text-neutral-200 sm:col-span-2"
+                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800 sm:col-span-2"
                 >
                   <a href={`mailto:${site.email}?subject=${emailSubject}&body=${emailBody}`}>
                     <Mail aria-hidden="true" className="h-4 w-4" />
@@ -231,13 +231,13 @@ Thank you.`
               </div>
 
               {/* Features */}
-              <div className="mt-10 rounded-2xl border border-white/10 p-6">
-                <h2 className="text-lg font-semibold text-neutral-100">Product Features</h2>
+              <div className="mt-10 rounded-none border border-neutral-200 p-6">
+                <h2 className="text-lg font-semibold text-neutral-900">Product Features</h2>
 
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-neutral-300">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-400/10 text-brand-300 ring-1 ring-brand-400/25">
+                    <li key={feature} className="flex items-center gap-3 text-neutral-700">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-black ring-1 ring-neutral-200">
                         <Check aria-hidden="true" className="h-3.5 w-3.5" />
                       </span>
                       {feature}
@@ -246,14 +246,14 @@ Thank you.`
                 </ul>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-white/10 p-6">
-                <h2 className="text-lg font-semibold text-neutral-100">Ideal For</h2>
+              <div className="mt-5 rounded-none border border-neutral-200 p-6">
+                <h2 className="text-lg font-semibold text-neutral-900">Ideal For</h2>
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {idealFor.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full bg-white/5 px-4 py-1.5 text-sm font-medium text-neutral-300"
+                      className="rounded-full bg-neutral-100 px-4 py-1.5 text-sm font-medium text-neutral-700"
                     >
                       {item}
                     </span>
@@ -261,10 +261,10 @@ Thank you.`
                 </div>
               </div>
 
-              <div className="surface-dark mt-5 rounded-3xl p-6 text-white">
+              <div className="surface-dark mt-5 rounded-none p-6 text-black">
                 <h2 className="text-xl font-bold">Need Bulk Orders?</h2>
 
-                <p className="mt-2 leading-7 text-neutral-400">
+                <p className="mt-2 leading-7 text-neutral-500">
                   Contact GB Goyal Brothers for wholesale pricing, dealership
                   enquiries and bulk purchase requirements.
                 </p>
@@ -279,12 +279,12 @@ Thank you.`
         <section className="surface-cream py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-3xl font-normal tracking-[-0.02em] text-neutral-100 sm:text-3xl">
+              <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">
                 More in {product.category}
               </h2>
               <Link
                 to={`/products?category=${encodeURIComponent(product.category)}`}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-white"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:text-black"
               >
                 View all
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -325,7 +325,7 @@ Thank you.`
                 e.stopPropagation();
                 setIsZoomed(!isZoomed);
               }}
-              className={`rounded-2xl bg-white object-contain shadow-2xl transition-transform duration-300 ${
+              className={`rounded-none bg-white object-contain shadow-2xl transition-transform duration-300 ${
                 isZoomed
                   ? "max-w-none cursor-zoom-out scale-[2]"
                   : "max-h-[90vh] max-w-[90vw] cursor-zoom-in"

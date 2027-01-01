@@ -1,164 +1,214 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, BadgeCheck, Boxes, Tag, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
-import ProductCard from "../components/products/ProductCard";
+import HeroSlider, { type Slide } from "../components/store/HeroSlider";
+import ProductRail from "../components/store/ProductRail";
 import { products } from "@/data/products";
-import { categoryList } from "@/lib/catalog";
-import { whatsappHref } from "@/lib/contact";
+import type { Product } from "@/types/product";
+import { brandNames } from "@/lib/site";
 
-// Four featured dustbins, from different brands where possible
-const featuredDustbins = products.filter(
-  (product) => product.featured && product.category === "Dustbins"
+const byId = (id: number) => products.find((product) => product.id === id);
+const pick = (list: Product[], count: number) => [
+  ...list.filter((product) => product.featured),
+  ...list.filter((product) => !product.featured),
+].slice(0, count);
+
+const dustbins = products.filter((product) => product.category === "Dustbins");
+const kolorr = products.filter((product) => product.brand === "Kolorr");
+const storage = products.filter(
+  (product) => product.category === "Storage Containers" || product.category === "Kitchenware"
 );
-const bestSellers: typeof products = [];
-for (const product of featuredDustbins) {
-  if (bestSellers.length < 4 && !bestSellers.some((item) => item.brand === product.brand)) {
-    bestSellers.push(product);
-  }
-}
-for (const product of featuredDustbins) {
-  if (bestSellers.length < 4 && !bestSellers.includes(product)) bestSellers.push(product);
-}
 
-const heroImages = products.filter((product) => product.featured).slice(0, 3);
+const firstImage = (category: string) =>
+  (pick(products.filter((product) => product.category === category), 1)[0] ?? products[0]).image;
 
-const categoryIcons: Record<string, string> = {
-  "Dustbins": "🗑️",
-  "Storage Containers": "📦",
-  "Lunch Boxes": "🍱",
-  "Fridge Bottles": "🥤",
-  "Kitchenware": "🍽️",
-  "Buckets & Mugs": "🪣",
-  "Borosilicate Glassware": "🥣",
-  "Ice Boxes": "🧊",
-  "Drawers & Racks": "🗄️",
-  "Planters": "🪴",
-};
-const topCategories = categoryList.filter((category) => category in categoryIcons);
+const slides: Slide[] = [
+  {
+    eyebrow: "New arrivals",
+    title: "Kolorr",
+    text: "Thermosteel bottles, lunch boxes, PET bottles and jars, now at GB Goyal Brothers.",
+    image: byId(2023)?.image ?? kolorr[0].image,
+    imageAlt: "Kolorr Thunder+ thermosteel bottles",
+    href: "/products?brand=Kolorr",
+    tone: "dark",
+  },
+  {
+    eyebrow: "Best sellers",
+    title: "Dustbins",
+    text: "Commercial and household dustbins, pedal bins, swing bins and waste management solutions.",
+    image: pick(dustbins, 1)[0].image,
+    imageAlt: "Dustbin",
+    href: "/products?category=Dustbins",
+    tone: "light",
+  },
+  {
+    eyebrow: "Everyday essentials",
+    title: "Lunch boxes",
+    text: "Insulated lunch boxes with steel inner and premium food storage solutions.",
+    image: byId(2008)?.image ?? firstImage("Lunch Boxes"),
+    imageAlt: "Lunch box set",
+    href: "/products?category=Lunch%20Boxes",
+    tone: "light",
+  },
+];
+
+const tiles = [
+  "Dustbins",
+  "Lunch Boxes",
+  "Steel Bottles & Flasks",
+  "Fridge Bottles",
+  "Storage Containers",
+  "Kitchenware",
+  "Ice Boxes",
+  "Drawers & Racks",
+];
+
+const features = [
+  { icon: Truck, title: "Delhi NCR delivery", text: "Supply across Delhi NCR" },
+  { icon: Boxes, title: "Bulk & wholesale", text: "For shops, offices and institutions" },
+  { icon: Tag, title: "12+ brands", text: "Aristo, Nakoda, Kolorr and more" },
+  { icon: BadgeCheck, title: "GST registered", text: "Trusted since 2011" },
+];
 
 export default function Home() {
   return (
     <MainLayout>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#0a0a0a]">
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-[-12rem] -z-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]"
-        />
+      <h1 className="sr-only">
+        GB Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
+      </h1>
+      <HeroSlider slides={slides} />
 
-        <div className="mx-auto flex max-w-5xl flex-col items-center px-5 pb-20 pt-20 text-center sm:pt-28">
-          <p className="fade-up rounded-full border border-white/10 px-4 py-1.5 text-xs font-medium text-neutral-400">
-            Wholesale supply across Delhi NCR · since 2011
-          </p>
-
-          <h1 className="fade-up mt-7 text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-white [animation-delay:80ms] sm:text-7xl md:text-8xl">
-            GB Goyal <span className="text-accent">Brothers</span>
-          </h1>
-
-          <p className="fade-up mt-6 max-w-md text-base leading-7 text-neutral-400 [animation-delay:160ms] sm:text-lg">
-            Your One-Stop Destination for Household, Storage, Kitchen &amp; Utility Products.
-          </p>
-
-          <div className="fade-up mt-9 flex w-full flex-col justify-center gap-3 [animation-delay:240ms] sm:w-auto sm:flex-row">
-            <Link
-              to="/quote"
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-brand-400 px-8 text-base font-semibold text-black transition hover:scale-[1.03] hover:bg-brand-300"
-            >
-              Get a Quote
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-            <a
-              href={whatsappHref()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-white/15 px-8 text-base font-semibold text-white transition hover:border-white/40"
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4 text-[#25D366]" />
-              WhatsApp
-            </a>
-          </div>
-
-          {/* Floating product cards */}
-          <div className="mt-16 grid w-full max-w-3xl grid-cols-3 gap-3 sm:gap-5">
-            {heroImages.map((product, index) => (
-              <Link
-                key={product.id}
-                to={`/products/${product.id}`}
-                aria-label={product.name}
-                style={{ animationDelay: `${index * 0.8}s` }}
-                className={`floaty block overflow-hidden rounded-[2rem] bg-[#f1f0ec] ${
-                  index === 1 ? "sm:-translate-y-6" : ""
-                }`}
-              >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="eager"
-                  decoding="async"
-                  width={280}
-                  height={280}
-                  className="aspect-square w-full object-contain p-4 mix-blend-multiply transition duration-500 hover:scale-105 sm:p-7"
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Best sellers */}
-      <section className="bg-[#0a0a0a] py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-5">
+      {/* Shop by category */}
+      <section className="bg-white pt-14 md:pt-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-              Best sellers
-            </h2>
-            <Link
-              to="/products?category=Dustbins"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 transition hover:text-white"
-            >
-              All dustbins
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
-            {bestSellers.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section className="bg-[#0a0a0a] pb-20 md:pb-28">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-              Shop by category
-            </h2>
+            <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">Shop by category</h2>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 transition hover:text-white"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-black underline-offset-4 hover:underline"
             >
-              View all
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              All products
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="no-scrollbar -mx-5 mt-8 flex gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0">
-            {topCategories.map((category) => (
+          <div className="no-scrollbar -mx-5 mt-7 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
+            {tiles.map((category) => (
               <Link
                 key={category}
                 to={`/products?category=${encodeURIComponent(category)}`}
-                className="group flex w-32 shrink-0 flex-col items-center gap-3 rounded-[1.75rem] bg-white/[0.04] px-3 py-6 text-center ring-1 ring-white/[0.06] transition duration-300 hover:-translate-y-1 hover:bg-white/[0.07] hover:ring-brand-400/40 sm:w-auto"
+                className="group relative block w-[42%] shrink-0 snap-start overflow-hidden bg-[#f3f3f3] sm:w-auto"
               >
-                <span aria-hidden="true" className="text-3xl transition duration-300 group-hover:scale-110">
-                  {categoryIcons[category]}
-                </span>
-                <span className="text-sm font-medium leading-snug text-neutral-200">{category}</span>
+                <img
+                  src={firstImage(category)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={360}
+                  height={450}
+                  className="aspect-[4/5] w-full object-contain p-6 mix-blend-multiply transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12">
+                  <span className="text-sm font-black uppercase leading-tight tracking-[0.04em] text-white sm:text-base">
+                    {category}
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-white transition group-hover:translate-x-1" />
+                </div>
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <ProductRail
+        title="Best sellers"
+        subtitle="Our most asked-for dustbins"
+        href="/products?category=Dustbins"
+        products={pick(dustbins, 10)}
+      />
+
+      {/* Two banners */}
+      <section className="bg-white pb-4">
+        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2">
+          <Link to="/quote" className="group flex min-h-[260px] flex-col justify-end bg-black p-8 text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">Buying in bulk?</p>
+            <p className="mt-2 text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] sm:text-5xl">
+              Get a quote
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em]">
+              Send your list
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
+            </span>
+          </Link>
+
+          <Link
+            to="/products?category=School%20Bottles"
+            className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-[#efefef] p-8 text-black"
+          >
+            <img
+              src={firstImage("School Bottles")}
+              alt=""
+              loading="lazy"
+              className="absolute right-0 top-0 h-full w-1/2 object-contain p-4 mix-blend-multiply transition duration-500 group-hover:scale-105"
+            />
+            <p className="relative text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">Back to school</p>
+            <p className="relative mt-2 text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] sm:text-5xl">
+              Kids
+              <br />
+              bottles
+            </p>
+            <span className="relative mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em]">
+              Shop now
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <ProductRail
+        title="New arrivals: Kolorr"
+        subtitle="Thermosteel, lunch boxes, bottles and jars"
+        href="/products?brand=Kolorr"
+        products={pick(kolorr, 12)}
+      />
+
+      <ProductRail
+        title="Storage & kitchen"
+        href="/products?category=Storage%20Containers"
+        products={pick(storage, 10)}
+      />
+
+      {/* Shop by brand */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">Shop by brand</h2>
+          <div className="mt-7 grid grid-cols-2 border-l border-t border-neutral-200 sm:grid-cols-3 lg:grid-cols-6">
+            {brandNames.map((brand) => (
+              <Link
+                key={brand}
+                to={`/products?brand=${encodeURIComponent(brand)}`}
+                className="flex h-20 items-center justify-center border-b border-r border-neutral-200 px-3 text-center text-sm font-black uppercase tracking-[0.12em] text-black transition hover:bg-black hover:text-white"
+              >
+                {brand}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why buy from us */}
+      <section className="border-t border-neutral-200 bg-white">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4">
+          {features.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="flex flex-col items-center gap-2 text-center">
+                <Icon aria-hidden="true" className="h-6 w-6 text-black" strokeWidth={1.6} />
+                <p className="text-xs font-black uppercase tracking-[0.15em] text-black">{item.title}</p>
+                <p className="text-xs text-neutral-500">{item.text}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
     </MainLayout>

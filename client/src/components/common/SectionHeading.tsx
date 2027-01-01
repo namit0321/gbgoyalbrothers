@@ -31,14 +31,14 @@ export default function SectionHeading({
         className={cn(
           "inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]",
           dark
-            ? "text-brand-300"
-            : "text-brand-300"
+            ? "text-black"
+            : "text-black"
         )}
       >
         <span
           className={cn(
             "h-1.5 w-1.5 rounded-full",
-            dark ? "bg-brand-300" : "bg-brand-400"
+            dark ? "bg-neutral-200" : "bg-black"
           )}
         />
         {eyebrow}
@@ -46,8 +46,8 @@ export default function SectionHeading({
 
       <h2
         className={cn(
-          "mt-3 text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl",
-          dark ? "text-white" : "text-neutral-100"
+          "mt-3 text-3xl font-black uppercase leading-[1] tracking-[-0.01em] text-balance sm:text-4xl lg:text-5xl",
+          dark ? "text-black" : "text-neutral-900"
         )}
       >
         {title}
@@ -57,7 +57,7 @@ export default function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base leading-7 text-pretty sm:text-lg",
-            dark ? "text-neutral-400" : "text-neutral-400"
+            dark ? "text-neutral-500" : "text-neutral-500"
           )}
         >
           {description}

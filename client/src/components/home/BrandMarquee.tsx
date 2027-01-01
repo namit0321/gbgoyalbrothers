@@ -5,8 +5,8 @@ export default function BrandMarquee() {
   const row = [...brandNames, ...brandNames];
 
   return (
-    <section aria-label="Brands we deal in" className="surface-cream border-b border-white/10 py-8">
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400">
+    <section aria-label="Brands we deal in" className="surface-cream border-b border-neutral-200 py-8">
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
         Brands We Deal In
       </p>
 
@@ -16,10 +16,10 @@ export default function BrandMarquee() {
             <li
               key={`${brand}-${index}`}
               aria-hidden={index >= brandNames.length}
-              className="whitespace-nowrap text-2xl font-semibold tracking-[-0.02em] text-neutral-200 sm:text-3xl"
+              className="whitespace-nowrap text-2xl font-semibold tracking-[-0.02em] text-neutral-800 sm:text-3xl"
             >
               {brand}
-              <span aria-hidden="true" className="ml-12 text-brand-500">
+              <span aria-hidden="true" className="ml-12 text-black">
                 ✦
               </span>
             </li>
