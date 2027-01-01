@@ -46,7 +46,7 @@ export default function SectionHeading({
 
       <h2
         className={cn(
-          "mt-4 text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl lg:leading-[1.02]",
+          "mt-3 text-3xl font-semibold tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl",
           dark ? "text-white" : "text-neutral-100"
         )}
       >

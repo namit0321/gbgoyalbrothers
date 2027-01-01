@@ -6,18 +6,18 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
 
-  /* Gold accent on black */
-  --color-brand-50: #fdf8ec;
-  --color-brand-100: #faefd0;
-  --color-brand-200: #f5dea0;
-  --color-brand-300: #f0c96b;
-  --color-brand-400: #e9b244;
-  --color-brand-500: #d9962a;
-  --color-brand-600: #bb7720;
-  --color-brand-700: #95591c;
-  --color-brand-800: #7a471d;
-  --color-brand-900: #663b1c;
-  --color-brand-950: #3a1e0b;
+  /* Soft lilac accent on black */
+  --color-brand-50: #f6f3ff;
+  --color-brand-100: #ede8ff;
+  --color-brand-200: #ddd4ff;
+  --color-brand-300: #c9b8ff;
+  --color-brand-400: #b59cff;
+  --color-brand-500: #9b7bf7;
+  --color-brand-600: #8360e8;
+  --color-brand-700: #6d4bc9;
+  --color-brand-800: #5a3ea3;
+  --color-brand-900: #4a3583;
+  --color-brand-950: #2c1f54;
 }
 
 /* shadcn tokens used by the ui/ components */
@@ -25,7 +25,7 @@
   --radius: 0.75rem;
   --background: #0a0a0a;
   --foreground: #f5f5f5;
-  --primary: #e9b244;
+  --primary: #b59cff;
   --primary-foreground: #0a0a0a;
   --secondary: #171717;
   --secondary-foreground: #f5f5f5;
@@ -33,7 +33,7 @@
   --muted-foreground: #a3a3a3;
   --border: #262626;
   --input: #262626;
-  --ring: #e9b244;
+  --ring: #b59cff;
   --destructive: #dc2626;
 }
 
@@ -73,7 +73,7 @@ body {
 }
 
 ::selection {
-  background: #e9b244;
+  background: #b59cff;
   color: #0a0a0a;
 }
 
@@ -126,31 +126,53 @@ body {
   }
 }
 
-/* ---------- Color grading: black and gold ---------- */
+/* ---------- Color grading: black with a soft lilac accent ---------- */
 
-/* Main dark sections: true black with a soft warm light at the top */
 .surface-dark {
   background-color: #0a0a0a;
-  background-image: radial-gradient(60rem 26rem at 50% -8rem, rgba(233, 178, 68, 0.10), transparent 70%);
 }
 
-/* Alternate sections: charcoal */
 .surface-cream {
   background-color: #111111;
 }
 
-/* Accent words in headings: brushed gold */
 .text-accent,
 .text-accent-dark {
-  background-image: linear-gradient(100deg, #f5dea0 0%, #e9b244 45%, #bb7720 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #c9b8ff;
 }
 
-/* Hairline border for cards */
 .line-border {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Gentle motion */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
 }
 
 @keyframes marquee {

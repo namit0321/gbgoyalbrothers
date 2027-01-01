@@ -144,7 +144,7 @@ export default function Products() {
   return (
     <MainLayout>
       {/* Header */}
-      <section className="surface-cream border-b border-white/10">
+      <section className="border-b border-white/[0.06] bg-[#0a0a0a]">
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
           <nav
             aria-label="Breadcrumb"

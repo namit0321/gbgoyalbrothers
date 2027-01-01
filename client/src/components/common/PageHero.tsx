@@ -21,7 +21,7 @@ export default function PageHero({
     <section className="surface-dark relative isolate overflow-hidden text-white">
       {/* Background */}
 
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
@@ -41,7 +41,7 @@ export default function PageHero({
           </p>
         )}
 
-        <h1 className="mt-4 max-w-5xl text-5xl font-semibold tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+        <h1 className="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
           {title}
         </h1>
 
