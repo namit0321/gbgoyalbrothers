@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { MessageSquareQuote } from "lucide-react";
 import type { Product } from "../../types/product";
-import { cardImageProps, quoteHref } from "@/lib/catalog";
+import { cardImageProps } from "@/lib/catalog";
+import AddToQuoteButton from "../quote/AddToQuoteButton";
 
 interface ProductCardProps {
   product: Product;
@@ -34,15 +34,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         )}
 
-        {/* Quote button that rises in on hover (desktop) */}
+        {/* Add to quote list, rises in on hover (desktop) */}
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-2 opacity-0 transition duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 lg:block">
-          <Link
-            to={quoteHref(product)}
-            className="flex h-10 w-full items-center justify-center gap-2 bg-paper/90 text-[10px] font-medium uppercase tracking-[0.24em] text-ink backdrop-blur transition-colors hover:bg-ink hover:text-paper"
-          >
-            <MessageSquareQuote aria-hidden="true" className="h-3.5 w-3.5" />
-            Get quote
-          </Link>
+          <AddToQuoteButton productId={product.id} productName={product.name} variant="overlay" />
         </div>
       </div>
 
@@ -60,13 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="mt-2 flex items-center justify-between gap-2">
           <span className="price-tag font-display text-[14px] italic text-neutral-600">Price on request</span>
-          <Link
-            to={quoteHref(product)}
-            aria-label={`Get quote for ${product.name}`}
-            className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink underline decoration-clay/50 underline-offset-4 lg:hidden"
-          >
-            Quote
-          </Link>
+          <AddToQuoteButton productId={product.id} productName={product.name} variant="inline" className="shrink-0 lg:hidden" />
         </div>
       </div>
     </article>

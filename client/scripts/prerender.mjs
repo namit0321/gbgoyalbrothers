@@ -38,6 +38,7 @@ const priority = (path) =>
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths
+  .filter((path) => !seoFor(path).noindex)
   .map((path) => `  <url><loc>${absoluteUrl(path)}</loc><lastmod>${today}</lastmod><priority>${priority(path)}</priority></url>`)
   .join("\n")}
 </urlset>

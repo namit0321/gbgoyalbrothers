@@ -227,6 +227,15 @@ const staticPages: Record<string, Omit<PageSeo, "path">> = {
     type: "website",
     jsonLd: [],
   },
+  "/quote-list": {
+    title: "Your Quote List | Goyal Brothers",
+    description:
+      "Collect the products you need with quantities and send the whole list to Goyal Brothers on WhatsApp for wholesale prices.",
+    image: DEFAULT_IMAGE,
+    type: "website",
+    jsonLd: [],
+    noindex: true,
+  },
 };
 
 export function seoFor(pathname: string): PageSeo {

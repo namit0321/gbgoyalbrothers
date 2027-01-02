@@ -6,6 +6,7 @@ import ProductDetails from "../pages/ProductDetails";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
 import Quote from "../pages/Quote";
+import QuoteList from "../pages/QuoteList";
 import ScrollToTop from "../components/layout/ScrollToTop";
 import SeoSync from "../components/seo/SeoSync";
 
@@ -24,6 +25,7 @@ export default function AppRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/quote" element={<Quote />} />
+        <Route path="/quote-list" element={<QuoteList />} />
       </Routes>
     </>
   );

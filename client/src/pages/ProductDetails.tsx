@@ -14,6 +14,7 @@ import MainLayout from "../layouts/MainLayout";
 import { products } from "../data/products";
 import { Button } from "@/components/ui/button";
 import ProductCard from "../components/products/ProductCard";
+import AddToQuoteButton from "../components/quote/AddToQuoteButton";
 import { site } from "@/lib/site";
 import { categoryPath } from "@/lib/seo";
 
@@ -194,6 +195,13 @@ Thank you.`
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 </Button>
+
+                <AddToQuoteButton
+                  productId={product.id}
+                  productName={product.name}
+                  variant="page"
+                  className="sm:col-span-2"
+                />
 
                 <Button
                   asChild

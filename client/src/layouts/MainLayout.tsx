@@ -8,6 +8,7 @@ import FloatingIndiaMart from "../components/layout/FloatingIndiaMart";
 import FloatingMaps from "../components/layout/FloatingMaps";
 import MobileActionBar from "../components/layout/MobileActionBar";
 import AnnouncementBar from "../components/store/AnnouncementBar";
+import QuoteAddedNote from "../components/quote/QuoteAddedNote";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -36,6 +37,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
           <FloatingWhatsApp />
         </div>
       )}
+
+      {/* Short note after a product goes on the quote list */}
+      <QuoteAddedNote />
 
       {/* Call, WhatsApp and quote bar on phones */}
       <MobileActionBar />

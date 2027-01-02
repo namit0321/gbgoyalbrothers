@@ -4,6 +4,7 @@ import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { navLinks, site } from "@/lib/site";
+import QuoteListLink from "../quote/QuoteListLink";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -91,6 +92,7 @@ export default function Navbar() {
 
         {/* Desktop Buttons */}
         <div className="hidden items-center gap-2 lg:flex">
+          <QuoteListLink className="mr-1" />
           <Button
             asChild
             variant="ghost"
@@ -113,7 +115,9 @@ export default function Navbar() {
           </Button>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Quote list and menu buttons on phones */}
+        <div className="flex items-center gap-2 lg:hidden">
+        <QuoteListLink className="h-11 w-11" />
         <button
           type="button"
           aria-label="Open navigation menu"
@@ -123,6 +127,7 @@ export default function Navbar() {
         >
           <Menu aria-hidden="true" className="h-6 w-6" />
         </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
