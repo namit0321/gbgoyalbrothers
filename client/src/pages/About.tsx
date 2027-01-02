@@ -39,9 +39,9 @@ export default function About() {
       />
 
       {/* About */}
-      <section className="bg-white py-16 md:py-24">
+      <section className="bg-paper py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
             <div>
               <SectionHeading
                 align="left"
@@ -57,13 +57,13 @@ export default function About() {
                 schools, hotels, hospitals, offices and businesses across Delhi NCR.
               </p>
 
-              <dl className="mt-10 grid grid-cols-2 gap-4">
+              <dl className="mt-8 grid grid-cols-2 gap-4">
                 {highlights.map((item, index) => (
                   <div
                     key={item.label}
                     className={`rounded-none ${tileTints[index % tileTints.length]} p-6`}
                   >
-                    <dd className="text-3xl font-black uppercase tracking-[-0.01em] text-black sm:text-4xl">
+                    <dd className="font-display text-4xl text-ink sm:text-5xl">
                       {item.value}
                     </dd>
                     <dt className="mt-1 text-sm font-medium text-neutral-500">{item.label}</dt>
@@ -73,7 +73,7 @@ export default function About() {
 
               <Button
                 asChild
-                className="mt-10 h-12 rounded-none bg-black px-7 text-base font-semibold text-white hover:bg-neutral-800"
+                className="mt-8 h-12 rounded-none bg-black px-7 text-base font-semibold text-white hover:bg-neutral-800"
               >
                 <Link to="/products">
                   Explore Products
@@ -115,17 +115,17 @@ export default function About() {
       </section>
 
       {/* Brands */}
-      <section className="surface-cream py-16 md:py-24">
+      <section className="surface-cream py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading tone="dark" eyebrow="OUR BRANDS" title="Brands We Deal In" />
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {brands.map((brand) => (
               <div
                 key={brand}
-                className="line-border flex h-20 items-center justify-center bg-white px-4 text-center transition hover:-translate-y-1 hover:bg-black hover:text-white"
+                className="line-border flex h-20 items-center justify-center bg-white px-4 text-center transition duration-500 hover:-translate-y-1 hover:bg-ink hover:text-paper"
               >
-                <h3 className="text-sm font-black uppercase tracking-[0.12em]">{brand}</h3>
+                <h3 className="font-display text-2xl">{brand}</h3>
               </div>
             ))}
           </div>

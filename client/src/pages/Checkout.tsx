@@ -20,8 +20,8 @@ import { loadRazorpay, openRazorpay } from "@/lib/razorpay";
 import { site } from "@/lib/site";
 
 const inputClass =
-  "h-12 w-full border border-neutral-300 bg-white px-4 text-base text-neutral-900 transition placeholder:text-neutral-400 focus:border-black focus:outline-none focus:ring-2 focus:ring-neutral-200 aria-invalid:border-red-600";
-const labelClass = "mb-1.5 block text-sm font-semibold text-neutral-800";
+  "h-12 w-full border border-ink/15 bg-paper px-4 text-base text-neutral-900 transition placeholder:text-neutral-400 focus:border-ink/30 bg-transparent focus:outline-none focus:ring-2 focus:ring-neutral-200 aria-invalid:border-red-600";
+const labelClass = "mb-1.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-neutral-500";
 
 type Field = keyof CheckoutCustomer;
 
@@ -182,9 +182,9 @@ export default function Checkout() {
     return (
       <MainLayout>
         <section className="mx-auto flex min-h-[50vh] max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
-          <h1 className="text-3xl font-black uppercase text-black">Your cart is empty</h1>
+          <h1 className="font-display text-5xl leading-[0.95] text-ink">Your cart is empty</h1>
           <p className="mt-3 text-neutral-500">Add products to your cart before checking out.</p>
-          <Button asChild className="mt-8 h-11 rounded-none bg-black px-6 text-xs font-bold uppercase tracking-[0.15em] text-white hover:bg-neutral-800">
+          <Button asChild className="mt-8 h-11 rounded-none bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.22em] text-paper hover:bg-black">
             <Link to="/products">Shop products</Link>
           </Button>
         </section>
@@ -217,16 +217,16 @@ export default function Checkout() {
 
   return (
     <MainLayout>
-      <section className="bg-white">
+      <section className="bg-paper">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
-          <h1 className="text-3xl font-black uppercase tracking-[-0.01em] text-black sm:text-4xl">
+          <h1 className="font-display text-5xl leading-[0.95] text-ink text-balance sm:text-6xl">
             Checkout
           </h1>
 
           <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-10 lg:grid-cols-[1fr_380px]">
             <div className="space-y-8">
               <fieldset className="space-y-5">
-                <legend className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-black">
+                <legend className="mb-4 eyebrow text-clay">
                   Contact
                 </legend>
                 {field("name", "Full name", { autoComplete: "name", placeholder: "Your name" })}
@@ -246,7 +246,7 @@ export default function Checkout() {
               </fieldset>
 
               <fieldset className="space-y-5">
-                <legend className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-black">
+                <legend className="mb-4 eyebrow text-clay">
                   Delivery address
                 </legend>
                 {field("address", "House number, street and area", {
@@ -272,14 +272,14 @@ export default function Checkout() {
               </fieldset>
             </div>
 
-            <aside className="h-fit border border-neutral-200 p-6 lg:sticky lg:top-28">
-              <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-black">
+            <aside className="h-fit border border-ink/10 bg-tile/50 p-6 lg:sticky lg:top-28">
+              <h2 className="eyebrow text-clay">
                 Your order ({count})
               </h2>
               <ul className="mt-5 max-h-80 space-y-4 overflow-y-auto pr-1">
                 {lines.map(({ product, qty, total: lineTotal }) => (
                   <li key={product.id} className="flex items-center gap-3">
-                    <div className="relative shrink-0 bg-[#f3f3f3]">
+                    <div className="relative shrink-0 bg-tile">
                       <img
                         src={thumbOf(product.image)}
                         alt=""
@@ -287,30 +287,30 @@ export default function Checkout() {
                         height={56}
                         className="h-14 w-14 object-contain p-1 mix-blend-multiply"
                       />
-                      <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white">
+                      <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-clay px-1 text-[10px] font-medium text-paper">
                         {qty}
                       </span>
                     </div>
-                    <p className="min-w-0 flex-1 truncate text-sm font-semibold text-black">{product.name}</p>
-                    <p className="text-sm font-semibold text-black">{formatRupees(lineTotal)}</p>
+                    <p className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{product.name}</p>
+                    <p className="text-sm font-medium text-ink">{formatRupees(lineTotal)}</p>
                   </li>
                 ))}
               </ul>
 
-              <dl className="mt-6 space-y-3 border-t border-neutral-200 pt-4 text-sm">
+              <dl className="mt-6 space-y-3 border-t border-ink/10 pt-4 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-neutral-500">Items</dt>
-                  <dd className="font-semibold text-black">{formatRupees(subtotal)}</dd>
+                  <dd className="font-medium text-ink">{formatRupees(subtotal)}</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-neutral-500">Delivery</dt>
-                  <dd className="font-semibold text-black">
+                  <dd className="font-medium text-ink">
                     {deliveryFee > 0 ? formatRupees(deliveryFee) : "Free"}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-neutral-200 pt-3 text-base">
-                  <dt className="font-bold text-black">Total</dt>
-                  <dd className="font-black text-black">{formatRupees(total)}</dd>
+                <div className="flex justify-between border-t border-ink/10 pt-3 text-base">
+                  <dt className="font-medium text-ink">Total</dt>
+                  <dd className="font-display text-2xl text-ink">{formatRupees(total)}</dd>
                 </div>
               </dl>
 
@@ -323,7 +323,7 @@ export default function Checkout() {
               <Button
                 type="submit"
                 disabled={busy !== ""}
-                className="mt-6 h-12 w-full rounded-none bg-black text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-neutral-800"
+                className="mt-6 h-12 w-full rounded-none bg-ink text-[11px] font-medium uppercase tracking-[0.22em] text-paper hover:bg-black"
               >
                 {busy === "" || busy === "paying" ? (
                   <>
@@ -340,9 +340,16 @@ export default function Checkout() {
               <p className="mt-3 text-center text-xs text-neutral-500">
                 Secure payment by Razorpay: UPI, cards, net banking and wallets.
               </p>
+              <p className="mt-2 text-center text-xs leading-5 text-neutral-500">
+                Before you pay, see our{" "}
+                <Link to="/terms" className="text-ink underline decoration-clay/50 underline-offset-4">Terms</Link>,{" "}
+                <Link to="/refund-policy" className="text-ink underline decoration-clay/50 underline-offset-4">Refund</Link> and{" "}
+                <Link to="/shipping-policy" className="text-ink underline decoration-clay/50 underline-offset-4">Shipping</Link>{" "}
+                policies.
+              </p>
               <Link
                 to="/cart"
-                className="mt-4 block text-center text-xs font-bold uppercase tracking-[0.15em] text-black underline underline-offset-4"
+                className="mt-4 block text-center text-[10px] font-medium uppercase tracking-[0.22em] text-ink underline decoration-clay/50 underline-offset-4"
               >
                 Back to cart
               </Link>

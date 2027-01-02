@@ -7,11 +7,11 @@ import { whatsappHref } from "@/lib/contact";
 export default function MobileActionBar() {
   return (
     <div className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden">
-      <div className="flex items-center gap-1 rounded-full bg-white/95 p-1.5 shadow-2xl shadow-black/10 ring-1 ring-neutral-200 backdrop-blur-xl">
+      <div className="flex items-center gap-1 rounded-full bg-paper/90 p-1.5 shadow-[0_20px_50px_-20px_rgba(60,45,30,0.45)] ring-1 ring-ink/10 backdrop-blur-xl">
         <a
           href={site.phoneHref}
           aria-label="Call Goyal Brothers"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-black transition hover:bg-neutral-100"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-tile"
         >
           <Phone aria-hidden="true" className="h-4 w-4" />
         </a>
@@ -20,13 +20,13 @@ export default function MobileActionBar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-[#25D366] transition hover:bg-neutral-100"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-[#1fa855] transition hover:bg-tile"
         >
           <MessageCircle aria-hidden="true" className="h-5 w-5" />
         </a>
         <Link
           to="/quote"
-          className="flex h-10 items-center rounded-full bg-black px-5 text-xs font-bold uppercase tracking-[0.12em] text-white"
+          className="flex h-10 items-center rounded-full bg-ink px-5 text-[10px] font-medium uppercase tracking-[0.22em] text-paper"
         >
           Get a Quote
         </Link>

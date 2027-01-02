@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { categoryList } from "@/lib/catalog";
 import { formatRupees, priceOf } from "@/lib/pricing";
 import { SAMPLE_PRICES } from "@/lib/env";
+import { policies } from "@/lib/policies";
 
 export const SITE_URL = "https://www.gbgoyalbrothers.com";
 export const DEFAULT_IMAGE = "/images/og-banner.jpg";
@@ -242,6 +243,18 @@ const staticPages: Record<string, Omit<PageSeo, "path">> = {
     type: "website",
     jsonLd: [],
   },
+  ...Object.fromEntries(
+    policies.map((policy) => [
+      policy.path,
+      {
+        title: policy.seoTitle,
+        description: policy.seoDescription,
+        image: DEFAULT_IMAGE,
+        type: "website" as const,
+        jsonLd: [],
+      },
+    ])
+  ),
 };
 
 // Pages for shoppers that Google should not list (no sitemap entry, noindex)

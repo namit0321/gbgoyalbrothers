@@ -3,10 +3,12 @@ import { ArrowRight, BadgeCheck, Boxes, Tag, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import HeroSlider, { type Slide } from "../components/store/HeroSlider";
 import ProductRail from "../components/store/ProductRail";
+import BrandTicker from "../components/store/BrandTicker";
+import NumbersBand from "../components/store/NumbersBand";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
-import { brandNames } from "@/lib/site";
-import { thumbOf } from "@/lib/catalog";
+import { brandNames, site } from "@/lib/site";
+import { categoryList, thumbOf } from "@/lib/catalog";
 import { categoryPath } from "@/lib/seo";
 
 const byId = (id: number) => products.find((product) => product.id === id);
@@ -17,9 +19,6 @@ const pick = (list: Product[], count: number) => [
 
 const dustbins = products.filter((product) => product.category === "Dustbins");
 const kolorr = products.filter((product) => product.brand === "Kolorr");
-const storage = products.filter(
-  (product) => product.category === "Storage Containers" || product.category === "Kitchenware"
-);
 
 const firstImage = (category: string) =>
   (pick(products.filter((product) => product.category === category), 1)[0] ?? products[0]).image;
@@ -54,6 +53,14 @@ const slides: Slide[] = [
   },
 ];
 
+// Figures worked out from the catalogue, so they stay true as it changes
+const figures = [
+  { value: `${Math.floor(products.length / 100) * 100}+`, label: "Products" },
+  { value: `${categoryList.length}`, label: "Categories" },
+  { value: `${brandNames.length}+`, label: "Brands" },
+  { value: `${site.established}`, label: "Since" },
+];
+
 const tiles = [
   "Dustbins",
   "Lunch Boxes",
@@ -79,42 +86,50 @@ export default function Home() {
         Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
       </h1>
       <HeroSlider slides={slides} />
+      <BrandTicker />
 
       {/* Shop by category */}
-      <section className="bg-white pt-14 md:pt-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="bg-paper pt-12 md:pt-16">
+        <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">Shop by category</h2>
+            <div>
+              <p className="eyebrow text-clay">The collection</p>
+              <h2 className="font-display mt-3 text-[40px] leading-none text-ink sm:text-[52px]">
+                Shop by <em>category</em>
+              </h2>
+            </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-black underline-offset-4 hover:underline"
+              className="link-draw group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-ink"
             >
               All products
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="no-scrollbar -mx-5 mt-7 flex snap-x gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
-            {tiles.map((category) => (
+          <div className="no-scrollbar -mx-5 mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0">
+            {tiles.map((category, i) => (
               <Link
                 key={category}
                 to={categoryPath(category)}
-                className="group relative block w-[42%] shrink-0 snap-start overflow-hidden bg-[#f3f3f3] sm:w-auto"
+                className="group block w-[58%] shrink-0 snap-start sm:w-auto"
               >
-                <img
-                  src={thumbOf(firstImage(category))}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width={360}
-                  height={450}
-                  className="aspect-[4/5] w-full object-contain p-6 mix-blend-multiply transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-12">
-                  <span className="text-sm font-black uppercase leading-tight tracking-[0.04em] text-white sm:text-base">
-                    {category}
+                <div className="overflow-hidden bg-tile">
+                  <img
+                    src={thumbOf(firstImage(category))}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width={360}
+                    height={450}
+                    className="aspect-[4/5] w-full object-contain p-8 mix-blend-multiply transition duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-ink/10 pb-3 transition-colors duration-300 group-hover:border-ink">
+                  <span className="font-display text-[22px] leading-tight text-ink sm:text-2xl">{category}</span>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-clay">
+                    Aisle {String(i + 1).padStart(2, "0")}
                   </span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-white transition group-hover:translate-x-1" />
                 </div>
               </Link>
             ))}
@@ -130,67 +145,64 @@ export default function Home() {
       />
 
       {/* Two banners */}
-      <section className="bg-white pb-4">
-        <div className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2">
-          <Link to="/quote" className="group flex min-h-[260px] flex-col justify-end bg-black p-8 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">Buying in bulk?</p>
-            <p className="mt-2 text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] sm:text-5xl">
-              Get a quote
+      <section className="bg-paper pb-12 md:pb-16">
+        <div data-reveal className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:gap-6">
+          <Link to="/quote" className="group flex min-h-[300px] flex-col">
+            {/* Striped shop awning over the banner */}
+            <div aria-hidden="true" className="awning" />
+            <div aria-hidden="true" className="awning-edge relative z-10" />
+            <div className="grain -mt-[14px] flex flex-1 flex-col justify-end bg-ink p-8 pt-14 text-paper sm:p-12 sm:pt-16">
+            <p className="eyebrow text-[#c9b69f]">Buying in bulk?</p>
+            <p className="font-display mt-4 text-[56px] leading-[0.92] sm:text-[72px]">
+              Get a <em>quote</em>
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em]">
-              Send your list
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
+            <span className="mt-8 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em]">
+              <span className="link-draw">Send your list</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
+            </div>
           </Link>
 
           <Link
             to={categoryPath("School Bottles")}
-            className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden bg-[#efefef] p-8 text-black"
+            className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-sand p-8 text-ink sm:p-12"
           >
             <img
               src={thumbOf(firstImage("School Bottles"))}
               alt=""
               loading="lazy"
               decoding="async"
-              className="absolute right-0 top-0 h-full w-1/2 object-contain p-4 mix-blend-multiply transition duration-500 group-hover:scale-105"
+              className="absolute right-0 top-0 h-full w-1/2 object-contain p-6 mix-blend-multiply transition duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105"
             />
-            <p className="relative text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500">Back to school</p>
-            <p className="relative mt-2 text-4xl font-black uppercase leading-[0.95] tracking-[-0.02em] sm:text-5xl">
+            <p className="eyebrow relative text-clay">Back to school</p>
+            <p className="font-display relative mt-4 text-[56px] leading-[0.92] sm:text-[72px]">
               Kids
               <br />
-              bottles
+              <em>bottles</em>
             </p>
-            <span className="relative mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em]">
-              Shop now
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition group-hover:translate-x-1" />
+            <span className="relative mt-8 inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em]">
+              <span className="link-draw">Shop now</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
           </Link>
         </div>
       </section>
 
-      <ProductRail
-        title="New arrivals: Kolorr"
-        subtitle="Thermosteel, lunch boxes, Active and Kids bottles"
-        href="/products?brand=Kolorr"
-        products={pick(kolorr, 12)}
-      />
-
-      <ProductRail
-        title="Storage & kitchen"
-        href={categoryPath("Storage Containers")}
-        products={pick(storage, 10)}
-      />
+      <NumbersBand figures={figures} />
 
       {/* Shop by brand */}
-      <section className="bg-white py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">Shop by brand</h2>
-          <div className="mt-7 grid grid-cols-2 border-l border-t border-neutral-200 sm:grid-cols-3 lg:grid-cols-6">
+      <section className="bg-paper py-12 md:py-16">
+        <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
+          <p className="eyebrow text-clay">The brands we carry</p>
+          <h2 className="font-display mt-3 text-[40px] leading-none text-ink sm:text-[52px]">
+            Shop by <em>brand</em>
+          </h2>
+          <div className="mt-8 grid grid-cols-2 border-l border-t border-ink/10 sm:grid-cols-3 lg:grid-cols-6">
             {brandNames.map((brand) => (
               <Link
                 key={brand}
                 to={`/products?brand=${encodeURIComponent(brand)}`}
-                className="flex h-20 items-center justify-center border-b border-r border-neutral-200 px-3 text-center text-sm font-black uppercase tracking-[0.12em] text-black transition hover:bg-black hover:text-white"
+                className="font-display flex h-24 items-center justify-center border-b border-r border-ink/10 px-3 text-center text-[22px] text-ink transition-colors duration-500 hover:bg-ink hover:text-paper"
               >
                 {brand}
               </Link>
@@ -200,15 +212,15 @@ export default function Home() {
       </section>
 
       {/* Why buy from us */}
-      <section className="border-t border-neutral-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4">
+      <section className="border-t border-ink/10 bg-tile">
+        <div data-reveal className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4">
           {features.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.title} className="flex flex-col items-center gap-2 text-center">
-                <Icon aria-hidden="true" className="h-6 w-6 text-black" strokeWidth={1.6} />
-                <p className="text-xs font-black uppercase tracking-[0.15em] text-black">{item.title}</p>
-                <p className="text-xs text-neutral-500">{item.text}</p>
+              <div key={item.title} className="flex flex-col items-center gap-3 text-center">
+                <Icon aria-hidden="true" className="h-5 w-5 text-clay" strokeWidth={1.3} />
+                <p className="font-display text-xl text-ink">{item.title}</p>
+                <p className="text-xs text-neutral-600">{item.text}</p>
               </div>
             );
           })}

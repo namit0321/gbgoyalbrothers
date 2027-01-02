@@ -9,6 +9,8 @@ import Quote from "../pages/Quote";
 import Cart from "../pages/Cart";
 import Checkout from "../pages/Checkout";
 import OrderConfirmation from "../pages/OrderConfirmation";
+import Policy from "../pages/Policy";
+import { policies } from "@/lib/policies";
 import ScrollToTop from "../components/layout/ScrollToTop";
 import SeoSync from "../components/seo/SeoSync";
 
@@ -30,6 +32,9 @@ export default function AppRoutes() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order/success" element={<OrderConfirmation />} />
+        {policies.map((policy) => (
+          <Route key={policy.path} path={policy.path} element={<Policy />} />
+        ))}
       </Routes>
     </>
   );

@@ -20,7 +20,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   const isHomePage = location.pathname === "/";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white pb-20 text-neutral-900 lg:pb-0">
+    <div className="flex min-h-screen flex-col bg-paper pb-20 text-ink lg:pb-0">
       {/* Navigation */}
       <Navbar />
 
@@ -28,7 +28,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
       <main className="flex-1 pt-20">
         <AnnouncementBar />
         {SAMPLE_PRICES && (
-          <p className="bg-amber-100 px-4 py-2 text-center text-xs font-semibold text-amber-900">
+          <p className="border-b border-clay/20 bg-sand px-4 py-2 text-center text-xs text-ink">
             Test preview: some products have sample prices so you can try the checkout with Razorpay test mode. The live site never shows these.
           </p>
         )}

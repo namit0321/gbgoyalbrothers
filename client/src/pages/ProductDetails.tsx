@@ -68,7 +68,7 @@ export default function ProductDetails() {
     return (
       <MainLayout>
         <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 text-center">
-          <h1 className="text-4xl font-black uppercase tracking-[-0.01em] text-black">
+          <h1 className="font-display text-5xl text-ink">
             Product Not Found
           </h1>
 
@@ -127,8 +127,8 @@ Thank you.`
 
   return (
     <MainLayout>
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12">
+      <section className="bg-paper">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -152,7 +152,7 @@ Thank you.`
             <span className="font-medium text-neutral-800">{product.name}</span>
           </nav>
 
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Product Image */}
             <div className="lg:sticky lg:top-28 lg:self-start">
               <button
@@ -188,7 +188,7 @@ Thank you.`
                 </Link>
               </div>
 
-              <h1 className="mt-4 text-3xl font-black uppercase leading-[1] tracking-[-0.01em] text-balance text-black sm:text-4xl lg:text-5xl">
+              <h1 className="font-display mt-4 text-4xl leading-[1.02] text-balance text-ink sm:text-5xl lg:text-6xl">
                 {product.name}
               </h1>
 
@@ -198,9 +198,9 @@ Thank you.`
 
               {/* Price and cart, for products that have a price */}
               {price !== null && (
-                <div className="mt-8 border border-neutral-200 p-5">
-                  <p className="text-3xl font-black text-black">{formatRupees(price)}</p>
-                  <p className="mt-1 flex items-center gap-2 text-sm text-neutral-500">
+                <div className="mt-8 border border-ink/10 bg-tile/60 p-5">
+                  <p className="price-tag font-display text-3xl text-ink">{formatRupees(price)}</p>
+                  <p className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
                     <Truck aria-hidden="true" className="h-4 w-4" />
                     Pay online and get it delivered in Delhi NCR
                   </p>
@@ -210,7 +210,7 @@ Thank you.`
                     <Button
                       type="button"
                       onClick={() => cart.add(product.id, qty)}
-                      className="h-11 flex-1 rounded-none bg-black px-6 text-sm font-bold uppercase tracking-[0.15em] text-white hover:bg-neutral-800"
+                      className="h-11 flex-1 rounded-none bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.22em] text-paper hover:bg-black"
                     >
                       <ShoppingBag aria-hidden="true" className="h-4 w-4" />
                       Add to cart
@@ -224,7 +224,7 @@ Thank you.`
                       cart.add(product.id, qty);
                       navigate("/checkout");
                     }}
-                    className="mt-3 h-11 w-full rounded-none border-black text-sm font-bold uppercase tracking-[0.15em] text-black"
+                    className="mt-3 h-11 w-full rounded-none border-ink/30 bg-transparent text-[11px] font-medium uppercase tracking-[0.22em] text-ink hover:border-ink hover:bg-paper"
                   >
                     Buy now
                   </Button>
@@ -285,7 +285,7 @@ Thank you.`
               </div>
 
               {/* Features */}
-              <div className="mt-10 rounded-none border border-neutral-200 p-6">
+              <div className="mt-8 rounded-none border border-neutral-200 p-6">
                 <h2 className="text-lg font-semibold text-neutral-900">Product Features</h2>
 
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -330,10 +330,10 @@ Thank you.`
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="surface-cream py-14 md:py-20">
+        <section className="surface-cream py-10 md:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="text-2xl font-black uppercase tracking-[-0.01em] text-black sm:text-3xl">
+              <h2 className="font-display text-4xl text-ink sm:text-5xl">
                 More in {product.category}
               </h2>
               <Link

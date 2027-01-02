@@ -8,10 +8,12 @@ export default function FloatingMaps() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Get directions to Goyal Brothers"
-      title="Directions"
-      className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-900 text-white shadow-lg shadow-black/10 ring-1 ring-neutral-200 transition hover:-translate-y-0.5 hover:ring-black"
+      className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-paper/90 text-ink shadow-[0_16px_40px_-18px_rgba(60,45,30,0.5)] ring-1 ring-ink/10 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:ring-ink/40"
     >
-      <MapPin aria-hidden="true" className="h-5 w-5 text-red-400" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-paper opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        Directions
+      </span>
+      <MapPin aria-hidden="true" className="h-5 w-5 text-clay" strokeWidth={1.6} />
     </a>
   );
 }
