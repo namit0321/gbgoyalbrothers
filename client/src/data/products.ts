@@ -1,93 +1,6 @@
 import type { Product } from "../types/product";
 
 export const products: Product[] = [
-{
-  id: 27,
-  name: "Pixel Opaque Bucket",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/pixel-opaque-bucket.webp",
-  description:
-    "Premium quality plastic bucket designed for everyday household and commercial use.",
-  featured: true,
-},
-
-{
-  id: 28,
-  name: "Nexon Opaque Bucket",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/nexon-opaque-bucket.webp",
-  description:
-    "Durable plastic bucket with strong construction for daily use.",
-  featured: false,
-},
-
-{
-  id: 29,
-  name: "Vienna Opaque Bucket",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/vienna-opaque-bucket.webp",
-  description:
-    "Stylish opaque plastic bucket with premium finish.",
-  featured: true,
-},
-
-{
-  id: 30,
-  name: "Vienna Transparent Bucket",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/vienna-transparent-bucket.webp",
-  description:
-    "Transparent plastic bucket offering durability and elegant design.",
-  featured: false,
-},
-
-{
-  id: 31,
-  name: "Pixel Opaque Bath Mug",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/pixel-opaque-mug.webp",
-  description:
-    "Premium plastic bath mug for household and bathroom use.",
-  featured: false,
-},
-
-{
-  id: 32,
-  name: "Nexon Opaque Bath Mug",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/nexon-opaque-mug.webp",
-  description:
-    "Strong and lightweight plastic bath mug for daily use.",
-  featured: false,
-},
-
-{
-  id: 33,
-  name: "Vienna Opaque Bath Mug",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/vienna-opaque-mug.webp",
-  description:
-    "Premium bathroom mug with elegant opaque finish.",
-  featured: false,
-},
-
-{
-  id: 34,
-  name: "Vienna Transparent Bath Mug",
-  brand: "Nakoda",
-  category: "Buckets & Mugs",
-  image: "/images/products/vienna-transparent-mug.webp",
-  description:
-    "Transparent plastic bath mug designed for everyday comfort.",
-  featured: false,
-},
 // =========================
 // NAKODA - LUNCH BOXES
 // =========================
@@ -1181,67 +1094,8 @@ export const products: Product[] = [
 
 // PATLA
 
-{
-  id: 138,
-  name: "Gajni Patla",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/gajni-patla.webp",
-  description: "Strong and durable plastic patla suitable for bathrooms, kitchens and daily household use.",
-  featured: false,
-},
-
-{
-  id: 139,
-  name: "Pixel Patla",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/pixel-patla.webp",
-  description: "Premium plastic patla with modern design and sturdy construction.",
-  featured: false,
-},
-
-{
-  id: 140,
-  name: "Nexon Patla",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/nexon-patla.webp",
-  description: "Heavy-duty plastic patla designed for everyday household use.",
-  featured: true,
-},
-
-{
-  id: 141,
-  name: "Vienna Patla",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/vienna-patla.webp",
-  description: "Elegant plastic patla with premium finish and durable construction.",
-  featured: false,
-},
-
 // STOOLS
 
-{
-  id: 142,
-  name: "Relaxo Stool",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/relaxo-stool.webp",
-  description: "Strong plastic stool suitable for home, office and commercial use.",
-  featured: true,
-},
-
-{
-  id: 143,
-  name: "Step Up Stool",
-  brand: "Nakoda",
-  category: "Stools & Patla",
-  image: "/images/products/step-up-stool.webp",
-  description: "Multi-purpose plastic step stool with sturdy and durable construction.",
-  featured: true,
-},
 // =========================
 // NAKODA - DRAWERS & RACKS
 // =========================
@@ -2209,86 +2063,9 @@ export const products: Product[] = [
   featured: true,
 },
 
-{
-  id: 233,
-  name: "Frosty Deep Tub",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/frosty-deep-tub.webp",
-  description:
-    "Strong and spacious deep tub suitable for household and commercial use.",
-  featured: false,
-},
-
-{
-  id: 235,
-  name: "Sumo Stool",
-  brand: "Excel",
-  category: "Stools & Patla",
-  image: "/images/products/sumo-stool.webp",
-  description:
-    "Heavy-duty plastic stool with strong and durable construction.",
-  featured: true,
-},
-
-{
-  id: 236,
-  name: "Jumbo Stool",
-  brand: "Excel",
-  category: "Stools & Patla",
-  image: "/images/products/jumbo-stool.webp",
-  description:
-    "Large multipurpose plastic stool designed for everyday use.",
-  featured: false,
-},
-
-{
-  id: 237,
-  name: "Round Stool",
-  brand: "Excel",
-  category: "Stools & Patla",
-  image: "/images/products/round-stool.webp",
-  description:
-    "Compact round plastic stool with sturdy construction.",
-  featured: false,
-},
-
 // =========================
 // EXCEL (CONTINUED)
 // =========================
-
-{
-  id: 238,
-  name: "Square Bath Mug",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/square-bath-mug.webp",
-  description:
-    "Premium square bath mug with ergonomic handle and durable construction.",
-  featured: false,
-},
-
-{
-  id: 239,
-  name: "Round Bath Mug",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/round-bath-mug.webp",
-  description:
-    "Classic round bath mug designed for everyday household use.",
-  featured: false,
-},
-
-{
-  id: 240,
-  name: "Frost Bath Mug",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/frost-bath-mug.webp",
-  description:
-    "Elegant frosty finish bath mug made from premium quality plastic.",
-  featured: true,
-},
 
 {
   id: 241,
@@ -2346,39 +2123,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 246,
-  name: "Crystal Frosty Bucket",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/crystal-frosty-bucket.webp",
-  description:
-    "Premium crystal finish bucket offering durability and elegant appearance.",
-  featured: true,
-},
-
-{
-  id: 247,
-  name: "Crystal Deep Tub",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/crystal-deep-tub.webp",
-  description:
-    "Crystal finish deep tub suitable for household and utility purposes.",
-  featured: false,
-},
-
-{
-  id: 248,
-  name: "Crystal Sumo Stool",
-  brand: "Excel",
-  category: "Stools & Patla",
-  image: "/images/products/crystal-sumo-stool.webp",
-  description:
-    "Heavy-duty crystal finish stool with superior strength.",
-  featured: true,
-},
-
-{
   id: 249,
   name: "Crystal Pedal Bin",
   brand: "Excel",
@@ -2387,17 +2131,6 @@ export const products: Product[] = [
   description:
     "Premium crystal finish pedal bin for hygienic waste disposal.",
   featured: true,
-},
-
-{
-  id: 250,
-  name: "Crystal Bath Mug",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/crystal-bath-mug.webp",
-  description:
-    "Crystal finish bath mug with modern styling and ergonomic grip.",
-  featured: false,
 },
 
 {
@@ -2412,28 +2145,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 252,
-  name: "Trendy Bucket",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/trendy-bucket.webp",
-  description:
-    "Stylish trendy bucket designed for modern households.",
-  featured: true,
-},
-
-{
-  id: 253,
-  name: "Trendy Deep Tub",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/trendy-deep-tub.webp",
-  description:
-    "Premium deep tub with trendy design and durable construction.",
-  featured: false,
-},
-
-{
   id: 254,
   name: "Trendy Pedal Bin",
   brand: "Excel",
@@ -2442,17 +2153,6 @@ export const products: Product[] = [
   description:
     "Modern pedal bin with stylish finish for hygienic waste disposal.",
   featured: true,
-},
-
-{
-  id: 255,
-  name: "Trendy Mug 1.5 L",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/trendy-mug-1-5l.webp",
-  description:
-    "1.5 litre bath mug with trendy styling and sturdy construction.",
-  featured: false,
 },
 
 {
@@ -2485,50 +2185,6 @@ export const products: Product[] = [
   image: "/images/products/trendy-waste-bucket.webp",
   description:
     "Stylish waste bucket suitable for homes, offices and commercial spaces.",
-  featured: false,
-},
-
-{
-  id: 259,
-  name: "Transparent Frosty Bucket",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/transparent-frosty-bucket.webp",
-  description:
-    "Transparent frosty bucket combining durability with modern aesthetics.",
-  featured: false,
-},
-
-{
-  id: 260,
-  name: "Transparent Frosty Bucket with Lid",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/transparent-frosty-bucket-with-lid.webp",
-  description:
-    "Premium transparent frosty bucket with matching lid.",
-  featured: true,
-},
-
-{
-  id: 261,
-  name: "Transparent Patla",
-  brand: "Excel",
-  category: "Stools & Patla",
-  image: "/images/products/transparent-patla.webp",
-  description:
-    "Transparent plastic patla designed for strength and comfort.",
-  featured: false,
-},
-
-{
-  id: 262,
-  name: "Transparent Bath Mug",
-  brand: "Excel",
-  category: "Buckets & Mugs",
-  image: "/images/products/transparent-bath-mug.webp",
-  description:
-    "Transparent bath mug with ergonomic handle and premium finish.",
   featured: false,
 },
 
@@ -6480,16 +6136,6 @@ export const products: Product[] = [
   category: "Kids Series",
   image: "/images/products/piggy-bank.webp",
   description: "Classic piggy bank for saving coins and small cash.",
-  featured: true,
-},
-
-{
-  id: 917,
-  name: "Marshal Tub",
-  brand: "Aristo",
-  category: "Buckets & Mugs",
-  image: "/images/products/marshal-tub.webp",
-  description: "Heavy-duty plastic tub suitable for household and utility use.",
   featured: true,
 },
 
