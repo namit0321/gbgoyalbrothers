@@ -5942,36 +5942,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 592,
-  name: "Delta Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/delta-water-bottle.webp",
-  description: "Durable plastic water bottle for indoor and outdoor use.",
-  featured: false,
-},
-
-{
-  id: 593,
-  name: "Geneva Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/geneva-water-bottle.webp",
-  description: "Premium reusable bottle designed for everyday convenience.",
-  featured: false,
-},
-
-{
-  id: 594,
-  name: "Honey Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/honey-water-bottle.webp",
-  description: "Elegant water bottle crafted for daily hydration.",
-  featured: false,
-},
-
-{
   id: 595,
   name: "Neo 550 Water Bottle",
   brand: "Jai Pet",
@@ -5979,56 +5949,6 @@ export const products: Product[] = [
   image: "/images/products/neo-550-water-bottle.webp",
   description: "550 ml plastic water bottle with a compact and modern design.",
   featured: false,
-},
-
-{
-  id: 596,
-  name: "Aqua Slim Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/aqua-slim-water-bottle.webp",
-  description: "Slim-profile water bottle designed for easy carrying.",
-  featured: true,
-},
-
-{
-  id: 597,
-  name: "Hydra Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/hydra-water-bottle.webp",
-  description: "Premium hydration bottle suitable for everyday use.",
-  featured: false,
-},
-
-{
-  id: 598,
-  name: "Puma Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/puma-water-bottle.webp",
-  description: "Strong and durable water bottle for active lifestyles.",
-  featured: false,
-},
-
-{
-  id: 599,
-  name: "Mountain 600 Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/mountain-600-water-bottle.webp",
-  description: "600 ml water bottle designed for travel and outdoor activities.",
-  featured: true,
-},
-
-{
-  id: 600,
-  name: "Scooby 700 Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/scooby-700-water-bottle.webp",
-  description: "700 ml reusable water bottle with a comfortable grip.",
-  featured: true,
 },
 
 {
@@ -6041,130 +5961,10 @@ export const products: Product[] = [
   featured: false,
 },
 
-{
-  id: 602,
-  name: "Champion Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/champion-water-bottle.webp",
-  description: "Premium reusable water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 603,
-  name: "Seoul Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/seoul-water-bottle.webp",
-  description: "Modern water bottle with a stylish contemporary design.",
-  featured: false,
-},
-
-{
-  id: 604,
-  name: "Sydney Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/sydney-water-bottle.webp",
-  description: "Premium plastic bottle suitable for daily hydration.",
-  featured: false,
-},
-
-{
-  id: 605,
-  name: "Morocco Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/morocco-water-bottle.webp",
-  description: "Elegant reusable water bottle with a premium finish.",
-  featured: false,
-},
-
-{
-  id: 606,
-  name: "Hawai Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/hawai-water-bottle.webp",
-  description: "Lightweight water bottle designed for everyday convenience.",
-  featured: false,
-},
-
-{
-  id: 607,
-  name: "Elko Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/elko-water-bottle.webp",
-  description: "Durable reusable bottle for home, office and travel.",
-  featured: false,
-},
-
-{
-  id: 608,
-  name: "Cuba Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/cuba-water-bottle.webp",
-  description: "Premium plastic water bottle for daily use.",
-  featured: false,
-},
-
-{
-  id: 609,
-  name: "Safari Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/safari-water-bottle.webp",
-  description: "Travel-friendly water bottle with a practical design.",
-  featured: true,
-},
-
-{
-  id: 610,
-  name: "Volvo Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/volvo-water-bottle.webp",
-  description: "Premium reusable water bottle built for everyday hydration.",
-  featured: false,
-},
-
 // =========================
 // JAI PET - PART 1B
 // WATER BOTTLES
 // =========================
-
-{
-  id: 611,
-  name: "Denmark Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/denmark-water-bottle.webp",
-  description: "Premium plastic water bottle designed for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 612,
-  name: "Speed Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/speed-water-bottle.webp",
-  description: "Lightweight reusable water bottle for everyday use.",
-  featured: false,
-},
-
-{
-  id: 613,
-  name: "Atlas Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/atlas-water-bottle.webp",
-  description: "Durable water bottle suitable for home, office and travel.",
-  featured: false,
-},
 
 {
   id: 614,
@@ -6197,16 +5997,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 617,
-  name: "Swiss Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/swiss-water-bottle.webp",
-  description: "Reusable plastic water bottle for everyday use.",
-  featured: false,
-},
-
-{
   id: 618,
   name: "Bentley Water Bottle",
   brand: "Jai Pet",
@@ -6214,106 +6004,6 @@ export const products: Product[] = [
   image: "/images/products/bentley-water-bottle.webp",
   description: "Premium designer water bottle with elegant styling.",
   featured: true,
-},
-
-{
-  id: 619,
-  name: "Steel Cool Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/steel-cool-water-bottle.webp",
-  description: "Stylish water bottle designed for daily hydration.",
-  featured: true,
-},
-
-{
-  id: 620,
-  name: "Aqua Cool Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/aqua-cool-water-bottle.webp",
-  description: "Modern reusable water bottle for home, school and office.",
-  featured: true,
-},
-
-{
-  id: 621,
-  name: "Lexy Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/lexy-water-bottle.webp",
-  description: "Premium plastic bottle with ergonomic design.",
-  featured: false,
-},
-
-{
-  id: 622,
-  name: "Spark Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/spark-water-bottle.webp",
-  description: "Lightweight reusable water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 623,
-  name: "Nikko Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/nikko-water-bottle.webp",
-  description: "Premium plastic water bottle with durable construction.",
-  featured: false,
-},
-
-{
-  id: 624,
-  name: "Brazil Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/brazil-water-bottle.webp",
-  description: "Reusable water bottle ideal for daily use.",
-  featured: false,
-},
-
-{
-  id: 625,
-  name: "Accord Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/accord-water-bottle.webp",
-  description: "Premium water bottle designed for everyday convenience.",
-  featured: false,
-},
-
-{
-  id: 626,
-  name: "Orbit Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/orbit-water-bottle.webp",
-  description: "Durable plastic water bottle with modern styling.",
-  featured: true,
-},
-
-{
-  id: 627,
-  name: "Twitter Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/twitter-water-bottle.webp",
-  description: "Reusable water bottle suitable for school, office and travel.",
-  featured: false,
-},
-
-{
-  id: 628,
-  name: "Twinkle Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/twinkle-water-bottle.webp",
-  description: "Elegant water bottle with premium finish.",
-  featured: false,
 },
 
 {
@@ -6337,46 +6027,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 631,
-  name: "Pyramid Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/pyramid-water-bottle.webp",
-  description: "Premium water bottle with attractive contemporary styling.",
-  featured: false,
-},
-
-{
-  id: 632,
-  name: "Crystal Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/crystal-water-bottle.webp",
-  description: "Crystal-clear reusable water bottle for daily use.",
-  featured: true,
-},
-
-{
-  id: 633,
-  name: "Fiji Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/fiji-water-bottle.webp",
-  description: "Premium plastic water bottle with elegant finish.",
-  featured: false,
-},
-
-{
-  id: 634,
-  name: "Nexa Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/nexa-water-bottle.webp",
-  description: "Durable reusable bottle designed for everyday hydration.",
-  featured: false,
-},
-
-{
   id: 635,
   name: "Turbo Water Bottle",
   brand: "Jai Pet",
@@ -6391,82 +6041,12 @@ export const products: Product[] = [
 // =========================
 
 {
-  id: 636,
-  name: "Vesta Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/vesta-water-bottle.webp",
-  description: "Premium reusable water bottle designed for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 637,
-  name: "Solo Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/solo-water-bottle.webp",
-  description: "Lightweight water bottle suitable for home, office and travel.",
-  featured: false,
-},
-
-{
-  id: 638,
-  name: "Bamboo Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/bamboo-water-bottle.webp",
-  description: "Stylish plastic water bottle with a modern finish.",
-  featured: false,
-},
-
-{
-  id: 639,
-  name: "Stella Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/stella-water-bottle.webp",
-  description: "Premium reusable bottle for everyday hydration.",
-  featured: false,
-},
-
-{
   id: 640,
   name: "Leo Water Bottle",
   brand: "Jai Pet",
   category: "Fridge Bottles",
   image: "/images/products/leo-water-bottle.webp",
   description: "Durable plastic water bottle for daily use.",
-  featured: false,
-},
-
-{
-  id: 641,
-  name: "Vega Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/vega-water-bottle.webp",
-  description: "Premium water bottle with ergonomic design.",
-  featured: false,
-},
-
-{
-  id: 642,
-  name: "Daisy Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/daisy-water-bottle.webp",
-  description: "Elegant reusable water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 643,
-  name: "Aria Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/aria-water-bottle.webp",
-  description: "Premium plastic bottle with stylish appearance.",
   featured: false,
 },
 
@@ -6491,76 +6071,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 646,
-  name: "Panama Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/panama-water-bottle.webp",
-  description: "Reusable plastic water bottle for everyday use.",
-  featured: false,
-},
-
-{
-  id: 647,
-  name: "Texas Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/texas-water-bottle.webp",
-  description: "Premium water bottle with durable construction.",
-  featured: false,
-},
-
-{
-  id: 648,
-  name: "Toronto Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/toronto-water-bottle.webp",
-  description: "Modern water bottle ideal for work, school and travel.",
-  featured: false,
-},
-
-{
-  id: 649,
-  name: "Moscow Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/moscow-water-bottle.webp",
-  description: "Premium reusable water bottle with elegant finish.",
-  featured: false,
-},
-
-{
-  id: 650,
-  name: "Metallic Beauty Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/metallic-beauty-water-bottle.webp",
-  description: "Stylish metallic-finish water bottle for everyday hydration.",
-  featured: true,
-},
-
-{
-  id: 651,
-  name: "Beauty Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/beauty-water-bottle.webp",
-  description: "Elegant reusable water bottle with premium design.",
-  featured: false,
-},
-
-{
-  id: 652,
-  name: "Tokyo Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/tokyo-water-bottle.webp",
-  description: "Modern plastic water bottle suitable for daily use.",
-  featured: false,
-},
-
-{
   id: 653,
   name: "Thunder Water Bottle",
   brand: "Jai Pet",
@@ -6571,62 +6081,12 @@ export const products: Product[] = [
 },
 
 {
-  id: 654,
-  name: "Beatiful Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/beatiful-water-bottle.webp",
-  description: "Premium designer water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 655,
-  name: "Beautiful Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/beautiful-water-bottle.webp",
-  description: "Elegant plastic water bottle with modern styling.",
-  featured: true,
-},
-
-{
-  id: 656,
-  name: "Squeezy Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/squeezy-water-bottle.webp",
-  description: "Easy-squeeze water bottle designed for active lifestyles.",
-  featured: true,
-},
-
-{
   id: 657,
   name: "Retro Water Bottle",
   brand: "Jai Pet",
   category: "School Bottles",
   image: "/images/products/retro-water-bottle.webp",
   description: "Classic reusable water bottle with timeless design.",
-  featured: false,
-},
-
-{
-  id: 658,
-  name: "Trio Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/trio-water-bottle.webp",
-  description: "Premium plastic bottle suitable for daily hydration.",
-  featured: false,
-},
-
-{
-  id: 659,
-  name: "Rocky Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/rocky-water-bottle.webp",
-  description: "Strong and durable water bottle for everyday use.",
   featured: false,
 },
 
@@ -6665,26 +6125,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 663,
-  name: "Blue Diamond Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/blue-diamond-water-bottle.webp",
-  description: "Elegant reusable water bottle for everyday use.",
-  featured: true,
-},
-
-{
-  id: 664,
-  name: "Newyork Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/newyork-water-bottle.webp",
-  description: "Premium water bottle with contemporary styling.",
-  featured: false,
-},
-
-{
   id: 665,
   name: "Boston Water Bottle",
   brand: "Jai Pet",
@@ -6715,36 +6155,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 668,
-  name: "Poland Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/poland-water-bottle.webp",
-  description: "Reusable water bottle with durable construction.",
-  featured: false,
-},
-
-{
-  id: 669,
-  name: "Greek Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/greek-water-bottle.webp",
-  description: "Premium hydration bottle with stylish appearance.",
-  featured: false,
-},
-
-{
-  id: 670,
-  name: "London Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/london-water-bottle.webp",
-  description: "Elegant reusable water bottle for everyday hydration.",
-  featured: true,
-},
-
-{
   id: 671,
   name: "Dew Water Bottle",
   brand: "Jai Pet",
@@ -6755,86 +6165,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 672,
-  name: "Blue Berry Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/blue-berry-water-bottle.webp",
-  description: "Stylish reusable water bottle for daily use.",
-  featured: false,
-},
-
-{
-  id: 673,
-  name: "Empire Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/empire-water-bottle.webp",
-  description: "Premium designer water bottle with durable finish.",
-  featured: true,
-},
-
-{
-  id: 674,
-  name: "Q5 Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/q5-water-bottle.webp",
-  description: "Reusable plastic water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 675,
-  name: "Q5 Deluxe Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/q5-deluxe-water-bottle.webp",
-  description: "Premium deluxe water bottle with modern styling.",
-  featured: true,
-},
-
-{
-  id: 676,
-  name: "Rome Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/rome-water-bottle.webp",
-  description: "Premium reusable bottle for home, office and travel.",
-  featured: false,
-},
-
-{
-  id: 677,
-  name: "Ruby Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/ruby-water-bottle.webp",
-  description: "Durable water bottle designed for everyday use.",
-  featured: false,
-},
-
-{
-  id: 678,
-  name: "Sweeden Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/sweeden-water-bottle.webp",
-  description: "Premium plastic water bottle with elegant design.",
-  featured: false,
-},
-
-{
-  id: 679,
-  name: "Paris Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/paris-water-bottle.webp",
-  description: "Modern reusable water bottle for daily hydration.",
-  featured: true,
-},
-
-{
   id: 680,
   name: "H2O Water Bottle",
   brand: "Jai Pet",
@@ -6842,16 +6172,6 @@ export const products: Product[] = [
   image: "/images/products/h2o-water-bottle.webp",
   description: "Premium water bottle suitable for everyday hydration.",
   featured: true,
-},
-
-{
-  id: 681,
-  name: "Cherry Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/cherry-water-bottle.webp",
-  description: "Stylish reusable bottle with attractive design.",
-  featured: false,
 },
 
 {
@@ -6875,16 +6195,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 684,
-  name: "Milano Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/milano-water-bottle.webp",
-  description: "Premium water bottle with contemporary styling.",
-  featured: false,
-},
-
-{
   id: 685,
   name: "Orlando Water Bottle",
   brand: "Jai Pet",
@@ -6895,16 +6205,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 686,
-  name: "Racer Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/racer-water-bottle.webp",
-  description: "Sport-inspired water bottle with ergonomic grip.",
-  featured: true,
-},
-
-{
   id: 687,
   name: "Fruitella Water Bottle",
   brand: "Jai Pet",
@@ -6912,26 +6212,6 @@ export const products: Product[] = [
   image: "/images/products/fruitella-water-bottle.webp",
   description: "Premium reusable bottle with vibrant styling.",
   featured: false,
-},
-
-{
-  id: 688,
-  name: "Refresh Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/refresh-water-bottle.webp",
-  description: "Everyday water bottle designed for convenient hydration.",
-  featured: false,
-},
-
-{
-  id: 689,
-  name: "Anytime Water Bottle",
-  brand: "Jai Pet",
-  category: "Fridge Bottles",
-  image: "/images/products/anytime-water-bottle.webp",
-  description: "Premium plastic water bottle for hydration anytime, anywhere.",
-  featured: true,
 },
 
 {
@@ -6948,56 +6228,6 @@ export const products: Product[] = [
 // JAI PET - PART 2
 // STEEL & KIDS WATER BOTTLES
 // =========================
-
-{
-  id: 691,
-  name: "Bento Steel Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/bento-steel-water-bottle.webp",
-  description: "Premium stainless steel water bottle designed to keep beverages fresh.",
-  featured: true,
-},
-
-{
-  id: 692,
-  name: "Swift Steel Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/swift-steel-water-bottle.webp",
-  description: "Durable stainless steel water bottle for everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 693,
-  name: "Jolly Steel Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/jolly-steel-water-bottle.webp",
-  description: "Stylish steel water bottle suitable for home, office and travel.",
-  featured: false,
-},
-
-{
-  id: 694,
-  name: "Sporto Steel Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/sporto-steel-water-bottle.webp",
-  description: "Sport-inspired stainless steel water bottle for active lifestyles.",
-  featured: true,
-},
-
-{
-  id: 695,
-  name: "Talent Steel Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/talent-steel-water-bottle.webp",
-  description: "Premium steel water bottle with modern design.",
-  featured: true,
-},
 
 {
   id: 696,
@@ -7030,156 +6260,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 699,
-  name: "Atlas Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/atlas-kids-water-bottle.webp",
-  description: "Durable kids bottle suitable for school and travel.",
-  featured: false,
-},
-
-{
-  id: 700,
-  name: "Scooby Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/scooby-kids-water-bottle.webp",
-  description: "Premium kids water bottle with playful design.",
-  featured: true,
-},
-
-{
-  id: 701,
-  name: "Mountain Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/mountain-kids-water-bottle.webp",
-  description: "Adventure-themed kids bottle for everyday use.",
-  featured: false,
-},
-
-{
-  id: 702,
-  name: "Energy Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/energy-kids-water-bottle.webp",
-  description: "Lightweight water bottle for active children.",
-  featured: false,
-},
-
-{
-  id: 703,
-  name: "Bunny Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/bunny-kids-water-bottle.webp",
-  description: "Cute bunny-themed water bottle for kids.",
-  featured: false,
-},
-
-{
-  id: 704,
-  name: "Penguin Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/penguin-kids-water-bottle.webp",
-  description: "Attractive penguin-themed bottle for children.",
-  featured: false,
-},
-
-{
-  id: 705,
-  name: "Ringo Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/ringo-kids-water-bottle.webp",
-  description: "Premium reusable bottle for kids.",
-  featured: false,
-},
-
-{
-  id: 706,
-  name: "Monty Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/monty-kids-water-bottle.webp",
-  description: "Stylish children's bottle with durable construction.",
-  featured: false,
-},
-
-{
-  id: 707,
-  name: "Jolly Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/jolly-kids-water-bottle.webp",
-  description: "Fun reusable bottle designed especially for kids.",
-  featured: true,
-},
-
-{
-  id: 708,
-  name: "Polly Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/polly-kids-water-bottle.webp",
-  description: "Colorful plastic bottle for children's daily hydration.",
-  featured: false,
-},
-
-{
-  id: 709,
-  name: "Funky Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/funky-kids-water-bottle.webp",
-  description: "Trendy kids bottle with playful styling.",
-  featured: false,
-},
-
-{
-  id: 710,
-  name: "Dino Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/dino-kids-water-bottle.webp",
-  description: "Dinosaur-themed bottle designed for children.",
-  featured: true,
-},
-
-{
-  id: 711,
-  name: "Mexico Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/mexico-kids-water-bottle.webp",
-  description: "Premium kids water bottle for everyday use.",
-  featured: false,
-},
-
-{
-  id: 712,
-  name: "Lily Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/lily-kids-water-bottle.webp",
-  description: "Elegant children's water bottle with durable finish.",
-  featured: false,
-},
-
-{
-  id: 713,
-  name: "Anytime Junior Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/anytime-junior-kids-water-bottle.webp",
-  description: "Compact junior water bottle for school-going children.",
-  featured: true,
-},
-
-{
   id: 714,
   name: "Mango Junior Kids Water Bottle",
   brand: "Jai Pet",
@@ -7189,70 +6269,10 @@ export const products: Product[] = [
   featured: false,
 },
 
-{
-  id: 715,
-  name: "Mellow Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/mellow-kids-water-bottle.webp",
-  description: "Premium bottle designed for children's everyday hydration.",
-  featured: false,
-},
-
-{
-  id: 716,
-  name: "OX Sipper Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/ox-sipper-kids-water-bottle.webp",
-  description: "Kids sipper bottle with easy drinking spout.",
-  featured: true,
-},
-
-{
-  id: 717,
-  name: "Juicy Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/juicy-kids-water-bottle.webp",
-  description: "Bright and colorful water bottle for children.",
-  featured: false,
-},
-
-{
-  id: 718,
-  name: "Jinny TR Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/jinny-tr-kids-water-bottle.webp",
-  description: "Durable kids bottle suitable for school and travel.",
-  featured: false,
-},
-
-{
-  id: 719,
-  name: "Johny Ice Kids Water Bottle",
-  brand: "Jai Pet",
-  category: "School Bottles",
-  image: "/images/products/johny-ice-kids-water-bottle.webp",
-  description: "Premium children's water bottle with modern design.",
-  featured: true,
-},
-
 // =========================
 // JAI PET - PART 3
 // WATER JUGS
 // =========================
-
-{
-  id: 720,
-  name: "Lyra Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/lyra-water-jug.webp",
-  description: "Premium water jug designed for serving water and beverages.",
-  featured: false,
-},
 
 {
   id: 721,
@@ -7285,16 +6305,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 724,
-  name: "Leena Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/leena-water-jug.webp",
-  description: "Premium plastic water jug for everyday hydration.",
-  featured: false,
-},
-
-{
   id: 725,
   name: "Luxury Water Jug",
   brand: "Jai Pet",
@@ -7302,36 +6312,6 @@ export const products: Product[] = [
   image: "/images/products/luxury-water-jug.webp",
   description: "Stylish serving jug with premium finish.",
   featured: true,
-},
-
-{
-  id: 726,
-  name: "Limca Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/limca-water-jug.webp",
-  description: "Modern water jug suitable for serving beverages.",
-  featured: false,
-},
-
-{
-  id: 727,
-  name: "Dazzler Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/dazzler-water-jug.webp",
-  description: "Premium serving jug with elegant styling.",
-  featured: false,
-},
-
-{
-  id: 728,
-  name: "Fiona Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/fiona-water-jug.webp",
-  description: "Durable household water jug with ergonomic handle.",
-  featured: false,
 },
 
 {
@@ -7355,92 +6335,12 @@ export const products: Product[] = [
 },
 
 {
-  id: 731,
-  name: "Polo Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/polo-water-jug.webp",
-  description: "Premium serving jug for home and office.",
-  featured: false,
-},
-
-{
-  id: 732,
-  name: "Zoya Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/zoya-water-jug.webp",
-  description: "Elegant plastic water jug with modern styling.",
-  featured: false,
-},
-
-{
-  id: 733,
-  name: "Trio Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/trio-water-jug.webp",
-  description: "Premium serving jug for daily use.",
-  featured: false,
-},
-
-{
   id: 734,
   name: "Lino Water Jug",
   brand: "Jai Pet",
   category: "Kitchenware",
   image: "/images/products/lino-water-jug.webp",
   description: "Stylish water jug designed for serving beverages.",
-  featured: false,
-},
-
-{
-  id: 735,
-  name: "Ruby Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/ruby-water-jug.webp",
-  description: "Premium reusable water jug with attractive design.",
-  featured: true,
-},
-
-{
-  id: 736,
-  name: "Opal Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/opal-water-jug.webp",
-  description: "Elegant serving jug suitable for every kitchen.",
-  featured: false,
-},
-
-{
-  id: 737,
-  name: "France Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/france-water-jug.webp",
-  description: "Modern water jug with durable plastic construction.",
-  featured: false,
-},
-
-{
-  id: 738,
-  name: "Perry Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/perry-water-jug.webp",
-  description: "Premium serving jug for home and hospitality use.",
-  featured: false,
-},
-
-{
-  id: 739,
-  name: "Sara Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/sara-water-jug.webp",
-  description: "Stylish water jug with ergonomic pouring design.",
   featured: false,
 },
 
@@ -7454,129 +6354,10 @@ export const products: Product[] = [
   featured: true,
 },
 
-{
-  id: 741,
-  name: "Zara Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/zara-water-jug.webp",
-  description: "Elegant serving jug with premium finish.",
-  featured: false,
-},
-
-{
-  id: 742,
-  name: "Bella Water Jug",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/bella-water-jug.webp",
-  description: "Premium plastic water jug for serving water and beverages.",
-  featured: true,
-},
 // =========================
 // JAI PET - PART 4A
 // ICE TRAYS + BOWLS
 // =========================
-
-{
-  id: 743,
-  name: "Stay Cool Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/stay-cool-ice-tray.webp",
-  description: "Premium ice tray for making perfectly shaped ice cubes.",
-  featured: false,
-},
-
-{
-  id: 744,
-  name: "Dew Drop Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/dew-drop-ice-tray.webp",
-  description: "Durable plastic ice tray for everyday use.",
-  featured: false,
-},
-
-{
-  id: 745,
-  name: "Fine Stick Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/fine-stick-ice-tray.webp",
-  description: "Ice tray designed for making stick-shaped ice cubes.",
-  featured: true,
-},
-
-{
-  id: 746,
-  name: "Ice Land Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/ice-land-ice-tray.webp",
-  description: "Premium ice tray with durable construction.",
-  featured: false,
-},
-
-{
-  id: 747,
-  name: "Square Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/square-ice-tray.webp",
-  description: "Square ice cube tray for everyday freezing needs.",
-  featured: false,
-},
-
-{
-  id: 748,
-  name: "Heart Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/heart-ice-tray.webp",
-  description: "Heart-shaped ice tray for creative ice cubes.",
-  featured: true,
-},
-
-{
-  id: 749,
-  name: "Candy Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/candy-ice-tray.webp",
-  description: "Multipurpose tray suitable for ice and candy molds.",
-  featured: false,
-},
-
-{
-  id: 750,
-  name: "Cube Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/cube-ice-tray.webp",
-  description: "Classic cube ice tray with easy-release design.",
-  featured: false,
-},
-
-{
-  id: 751,
-  name: "Floral Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/floral-ice-tray.webp",
-  description: "Decorative floral-shaped ice tray for unique ice cubes.",
-  featured: false,
-},
-
-{
-  id: 752,
-  name: "Diamond Ice Tray",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/diamond-ice-tray.webp",
-  description: "Diamond-shaped ice tray with premium finish.",
-  featured: true,
-},
 
 {
   id: 753,
@@ -7643,46 +6424,6 @@ export const products: Product[] = [
 // =========================
 
 {
-  id: 759,
-  name: "Blossom Bowl",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/blossom-bowl.webp",
-  description: "Premium serving bowl for everyday dining.",
-  featured: false,
-},
-
-{
-  id: 760,
-  name: "Lotus Bowl",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/lotus-bowl.webp",
-  description: "Elegant serving bowl with modern styling.",
-  featured: false,
-},
-
-{
-  id: 761,
-  name: "Pineapple Bowl",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/pineapple-bowl.webp",
-  description: "Stylish serving bowl suitable for snacks and fruits.",
-  featured: false,
-},
-
-{
-  id: 762,
-  name: "Pineapple Platter",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/pineapple-platter.webp",
-  description: "Premium serving platter for snacks and appetizers.",
-  featured: true,
-},
-
-{
   id: 763,
   name: "Clara Platter",
   brand: "Jai Pet",
@@ -7720,26 +6461,6 @@ export const products: Product[] = [
   image: "/images/products/clara-serving-set.webp",
   description: "Complete serving set designed for modern dining.",
   featured: true,
-},
-
-{
-  id: 767,
-  name: "Classic Serving Set",
-  brand: "Jai Pet",
-  category: "Kitchenware",
-  image: "/images/products/classic-serving-set.webp",
-  description: "Premium serving set for everyday and special occasions.",
-  featured: true,
-},
-
-{
-  id: 768,
-  name: "Max Storage Box",
-  brand: "Jai Pet",
-  category: "Storage Containers",
-  image: "/images/products/max-storage-box.webp",
-  description: "Multipurpose storage box for home organization.",
-  featured: false,
 },
 
 {
