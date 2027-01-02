@@ -1559,94 +1559,6 @@ export const products: Product[] = [
 // NAKODA - MULTI UTILITY STANDS
 // =========================
 
-{
-  id: 186,
-  name: "Zulu Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/zulu-multi-stand.webp",
-  description:
-    "Premium multi-purpose utility stand for organizing household essentials.",
-  featured: true,
-},
-
-{
-  id: 187,
-  name: "Zinc Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/zinc-multi-stand.webp",
-  description:
-    "Durable plastic utility stand with multiple storage compartments.",
-  featured: false,
-},
-
-{
-  id: 188,
-  name: "Caddy Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/caddy-multi-stand.webp",
-  description:
-    "Compact utility stand suitable for bathrooms, kitchens and offices.",
-  featured: true,
-},
-
-{
-  id: 189,
-  name: "Zest Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/zest-multi-stand.webp",
-  description:
-    "Modern utility stand designed for everyday organization.",
-  featured: false,
-},
-
-{
-  id: 190,
-  name: "Bolt Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/bolt-multi-stand.webp",
-  description:
-    "Heavy-duty plastic stand with spacious storage shelves.",
-  featured: false,
-},
-
-{
-  id: 191,
-  name: "Leo Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/leo-multi-stand.webp",
-  description:
-    "Premium organizer stand for home and commercial use.",
-  featured: false,
-},
-
-{
-  id: 192,
-  name: "Wave Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/wave-multi-stand.webp",
-  description:
-    "Stylish multi-purpose storage stand with modern finish.",
-  featured: false,
-},
-
-{
-  id: 193,
-  name: "Jet Multi Utility Stand",
-  brand: "Nakoda",
-  category: "Multi Utility Stands",
-  image: "/images/products/jet-multi-stand.webp",
-  description:
-    "Premium plastic utility stand designed for organized storage.",
-  featured: true,
-},
-
 // =========================
 // RUCHI - BOROSILICATE GLASSWARE
 // =========================
@@ -3617,96 +3529,6 @@ export const products: Product[] = [
   image: "/images/products/4-in-1-container.webp",
   description: "Premium multipurpose storage container for everyday organization.",
   featured: false,
-},
-
-{
-  id: 473,
-  name: "Signet Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/signet-multipurpose-stand.webp",
-  description: "Multi-purpose stand for organizing bathroom and kitchen essentials.",
-  featured: false,
-},
-
-{
-  id: 474,
-  name: "Accura Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/accura-multipurpose-stand.webp",
-  description: "Durable multipurpose stand for organized storage.",
-  featured: false,
-},
-
-{
-  id: 475,
-  name: "Omax Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/omax-multipurpose-stand.webp",
-  description: "Premium utility stand for home organization.",
-  featured: false,
-},
-
-{
-  id: 476,
-  name: "Atlas Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/atlas-multipurpose-stand.webp",
-  description: "Heavy-duty multipurpose stand for household storage.",
-  featured: false,
-},
-
-{
-  id: 477,
-  name: "Venus Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/venus-multipurpose-stand.webp",
-  description: "Modern utility stand designed for kitchens and bathrooms.",
-  featured: true,
-},
-
-{
-  id: 478,
-  name: "Avion Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/avion-multipurpose-stand.webp",
-  description: "Premium organizer stand with versatile storage.",
-  featured: false,
-},
-
-{
-  id: 479,
-  name: "Onyx Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/onyx-multipurpose-stand.webp",
-  description: "Elegant multipurpose storage stand for modern homes.",
-  featured: true,
-},
-
-{
-  id: 480,
-  name: "Ruby Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/ruby-multipurpose-stand.webp",
-  description: "Compact utility stand for organized storage.",
-  featured: false,
-},
-
-{
-  id: 481,
-  name: "Tulip Multipurpose Stand",
-  brand: "Plasto Craft",
-  category: "Multi Utility Stands",
-  image: "/images/products/tulip-multipurpose-stand.webp",
-  description: "Stylish multipurpose stand suitable for every home.",
-  featured: true,
 },
 
 {
@@ -6021,16 +5843,6 @@ export const products: Product[] = [
   category: "Kitchenware",
   image: "/images/products/jade-kitchen-basket.webp",
   description: "Durable kitchen basket for storing vegetables and groceries.",
-  featured: false,
-},
-
-{
-  id: 897,
-  name: "Kwid Multipurpose Stand",
-  brand: "Aristo",
-  category: "Multi Utility Stands",
-  image: "/images/products/kwid-multipurpose-stand.webp",
-  description: "Compact utility stand with multiple storage levels.",
   featured: false,
 },
 
