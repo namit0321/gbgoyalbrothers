@@ -4,7 +4,6 @@ import MainLayout from "../layouts/MainLayout";
 import HeroSlider, { type Slide } from "../components/store/HeroSlider";
 import ProductRail from "../components/store/ProductRail";
 import BrandTicker from "../components/store/BrandTicker";
-import TheEdit, { type EditPick } from "../components/store/TheEdit";
 import NumbersBand from "../components/store/NumbersBand";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
@@ -20,9 +19,6 @@ const pick = (list: Product[], count: number) => [
 
 const dustbins = products.filter((product) => product.category === "Dustbins");
 const kolorr = products.filter((product) => product.brand === "Kolorr");
-const storage = products.filter(
-  (product) => product.category === "Storage Containers" || product.category === "Kitchenware"
-);
 
 const firstImage = (category: string) =>
   (pick(products.filter((product) => product.category === category), 1)[0] ?? products[0]).image;
@@ -54,30 +50,6 @@ const slides: Slide[] = [
     imageAlt: "Lunch box set",
     href: categoryPath("Lunch Boxes"),
     tone: "light",
-  },
-];
-
-const picks: EditPick[] = [
-  {
-    eyebrow: "Kolorr thermosteel",
-    title: "Hot or cold, all day",
-    image: thumbOf(byId(2023)?.image ?? kolorr[0].image),
-    href: categoryPath("Steel Bottles & Flasks"),
-    tone: "tile",
-  },
-  {
-    eyebrow: "Lunch boxes",
-    title: "Packed for the day",
-    image: thumbOf(byId(2008)?.image ?? firstImage("Lunch Boxes")),
-    href: categoryPath("Lunch Boxes"),
-    tone: "sand",
-  },
-  {
-    eyebrow: "Fridge bottles",
-    title: "Chilled, in colour",
-    image: thumbOf(firstImage("Fridge Bottles")),
-    href: categoryPath("Fridge Bottles"),
-    tone: "tile",
   },
 ];
 
@@ -172,10 +144,8 @@ export default function Home() {
         products={pick(dustbins, 10)}
       />
 
-      <TheEdit picks={picks} />
-
       {/* Two banners */}
-      <section className="bg-paper pb-4">
+      <section className="bg-paper pb-12 md:pb-16">
         <div data-reveal className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:gap-6">
           <Link to="/quote" className="group flex min-h-[300px] flex-col">
             {/* Striped shop awning over the banner */}
@@ -217,19 +187,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      <ProductRail
-        title="New arrivals: Kolorr"
-        subtitle="Thermosteel, lunch boxes, Active and Kids bottles"
-        href="/products?brand=Kolorr"
-        products={pick(kolorr, 12)}
-      />
-
-      <ProductRail
-        title="Storage & kitchen"
-        href={categoryPath("Storage Containers")}
-        products={pick(storage, 10)}
-      />
 
       <NumbersBand figures={figures} />
 
