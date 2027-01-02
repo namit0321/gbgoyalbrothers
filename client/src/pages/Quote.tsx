@@ -80,9 +80,9 @@ ${form.message}`
       />
 
       {/* Quote Form */}
-      <section className="surface-cream py-14 md:py-20">
+      <section className="surface-cream py-8 md:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="rounded-none bg-white p-6 shadow-xl shadow-black/10 ring-1 ring-neutral-200 sm:p-10">
+          <div className="rounded-none bg-white p-6 shadow-xl shadow-black/10 ring-1 ring-neutral-200 sm:p-8">
             <form
               className="space-y-6"
               onSubmit={(e) => {

@@ -39,9 +39,9 @@ export default function About() {
       />
 
       {/* About */}
-      <section className="bg-paper py-16 md:py-24">
+      <section className="bg-paper py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
             <div>
               <SectionHeading
                 align="left"
@@ -57,7 +57,7 @@ export default function About() {
                 schools, hotels, hospitals, offices and businesses across Delhi NCR.
               </p>
 
-              <dl className="mt-10 grid grid-cols-2 gap-4">
+              <dl className="mt-8 grid grid-cols-2 gap-4">
                 {highlights.map((item, index) => (
                   <div
                     key={item.label}
@@ -73,7 +73,7 @@ export default function About() {
 
               <Button
                 asChild
-                className="mt-10 h-12 rounded-none bg-black px-7 text-base font-semibold text-white hover:bg-neutral-800"
+                className="mt-8 h-12 rounded-none bg-black px-7 text-base font-semibold text-white hover:bg-neutral-800"
               >
                 <Link to="/products">
                   Explore Products
@@ -115,11 +115,11 @@ export default function About() {
       </section>
 
       {/* Brands */}
-      <section className="surface-cream py-16 md:py-24">
+      <section className="surface-cream py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading tone="dark" eyebrow="OUR BRANDS" title="Brands We Deal In" />
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {brands.map((brand) => (
               <div
                 key={brand}

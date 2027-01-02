@@ -153,7 +153,7 @@ export default function Products() {
     <MainLayout>
       {/* Header */}
       <section className="border-b border-ink/10 bg-paper">
-        <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-12">
+        <div className="mx-auto max-w-7xl px-4 pb-7 pt-6 sm:px-6 md:pb-9 md:pt-8">
           <nav
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
@@ -194,7 +194,7 @@ export default function Products() {
       </section>
 
       <section className="bg-paper">
-        <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+        <div className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
           {/* Sidebar (desktop) */}
           <aside className="hidden lg:block" aria-label="Filters">
             <div className="no-scrollbar sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto py-8 pr-1">
@@ -272,7 +272,7 @@ export default function Products() {
               <ProductGrid products={shownProducts} onReset={resetFilters} />
 
               {visible < totalProducts && (
-                <div className="mx-auto mt-14 flex max-w-xs flex-col items-center gap-4 text-center">
+                <div className="mx-auto mt-10 flex max-w-xs flex-col items-center gap-4 text-center">
                   <p className="text-sm text-neutral-500">
                     Showing {Math.min(visible, totalProducts)} of {totalProducts} products
                   </p>

@@ -117,7 +117,7 @@ export default function Home() {
       <BrandTicker />
 
       {/* Shop by category */}
-      <section className="bg-paper pt-20 md:pt-28">
+      <section className="bg-paper pt-12 md:pt-16">
         <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -135,7 +135,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="no-scrollbar -mx-5 mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0">
+          <div className="no-scrollbar -mx-5 mt-8 flex snap-x gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0">
             {tiles.map((category, i) => (
               <Link
                 key={category}
@@ -177,7 +177,7 @@ export default function Home() {
       {/* Two banners */}
       <section className="bg-paper pb-4">
         <div data-reveal className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:gap-6">
-          <Link to="/quote" className="group flex min-h-[340px] flex-col">
+          <Link to="/quote" className="group flex min-h-[300px] flex-col">
             {/* Striped shop awning over the banner */}
             <div aria-hidden="true" className="awning" />
             <div aria-hidden="true" className="awning-edge relative z-10" />
@@ -195,7 +195,7 @@ export default function Home() {
 
           <Link
             to={categoryPath("School Bottles")}
-            className="group relative flex min-h-[340px] flex-col justify-end overflow-hidden bg-sand p-8 text-ink sm:p-12"
+            className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden bg-sand p-8 text-ink sm:p-12"
           >
             <img
               src={thumbOf(firstImage("School Bottles"))}
@@ -234,13 +234,13 @@ export default function Home() {
       <NumbersBand figures={figures} />
 
       {/* Shop by brand */}
-      <section className="bg-paper py-16 md:py-24">
+      <section className="bg-paper py-12 md:py-16">
         <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
           <p className="eyebrow text-clay">The brands we carry</p>
           <h2 className="font-display mt-3 text-[40px] leading-none text-ink sm:text-[52px]">
             Shop by <em>brand</em>
           </h2>
-          <div className="mt-10 grid grid-cols-2 border-l border-t border-ink/10 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 border-l border-t border-ink/10 sm:grid-cols-3 lg:grid-cols-6">
             {brandNames.map((brand) => (
               <Link
                 key={brand}
@@ -256,7 +256,7 @@ export default function Home() {
 
       {/* Why buy from us */}
       <section className="border-t border-ink/10 bg-tile">
-        <div data-reveal className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 py-14 sm:px-8 md:grid-cols-4">
+        <div data-reveal className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4">
           {features.map((item) => {
             const Icon = item.icon;
             return (

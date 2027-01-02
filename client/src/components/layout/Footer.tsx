@@ -20,7 +20,7 @@ export default function Footer() {
 
   return (
     <footer className="grain bg-ink text-neutral-400">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
@@ -110,7 +110,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© {year} Goyal Brothers. All Rights Reserved. GSTIN: {site.gstin}</p>
           <p>
             Website Designed &amp; Developed by{" "}

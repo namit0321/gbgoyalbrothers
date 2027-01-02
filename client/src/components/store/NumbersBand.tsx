@@ -7,7 +7,7 @@ export interface Figure {
 export default function NumbersBand({ figures }: { figures: Figure[] }) {
   return (
     <section aria-label="Goyal Brothers in numbers" className="grain bg-ink text-paper">
-      <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 py-16 sm:px-8 md:grid-cols-4 md:py-20">
+      <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 py-12 sm:px-8 md:grid-cols-4 md:py-14">
         {figures.map((figure, i) => (
           <div
             key={figure.label}

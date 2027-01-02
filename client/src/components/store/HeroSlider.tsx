@@ -69,7 +69,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
               aria-hidden={!isActive}
               className={cn("w-full shrink-0", isDark ? "grain bg-ink text-paper" : "bg-tile text-ink")}
             >
-              <div className="mx-auto grid min-h-[600px] max-w-7xl items-center gap-8 px-5 pb-24 pt-10 sm:px-8 md:min-h-[680px] md:grid-cols-[1fr_1fr] md:gap-12 md:py-16">
+              <div className="mx-auto grid min-h-[540px] max-w-7xl items-center gap-6 px-5 pb-20 pt-8 sm:px-8 md:min-h-[600px] md:grid-cols-[1fr_1fr] md:gap-12 md:py-16">
                 <div className="order-2 md:order-1">
                   <p
                     {...rise(0)}

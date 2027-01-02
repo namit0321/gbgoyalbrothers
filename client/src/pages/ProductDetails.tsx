@@ -115,7 +115,7 @@ Thank you.`
   return (
     <MainLayout>
       <section className="bg-paper">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-10">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -139,7 +139,7 @@ Thank you.`
             <span className="font-medium text-neutral-800">{product.name}</span>
           </nav>
 
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
             {/* Product Image */}
             <div className="lg:sticky lg:top-28 lg:self-start">
               <button
@@ -233,7 +233,7 @@ Thank you.`
               </div>
 
               {/* Features */}
-              <div className="mt-10 rounded-none border border-neutral-200 p-6">
+              <div className="mt-8 rounded-none border border-neutral-200 p-6">
                 <h2 className="text-lg font-semibold text-neutral-900">Product Features</h2>
 
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -278,7 +278,7 @@ Thank you.`
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="surface-cream py-14 md:py-20">
+        <section className="surface-cream py-10 md:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="font-display text-4xl text-ink sm:text-5xl">

@@ -44,10 +44,10 @@ export default function Contact() {
       />
 
       {/* Contact Section */}
-      <section className="surface-cream py-14 md:py-20">
+      <section className="surface-cream py-8 md:py-12">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[1fr_1.15fr]">
           {/* Contact Information */}
-          <div className="rounded-none bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-10">
+          <div className="rounded-none bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8">
             <h2 className="font-display text-4xl text-ink">Get in Touch</h2>
 
             <p className="mt-3 leading-7 text-neutral-500">
@@ -86,7 +86,7 @@ export default function Contact() {
               </InfoRow>
             </div>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
               <Button
                 asChild
                 className="h-11 rounded-full bg-[#25D366] font-semibold text-white hover:bg-[#1ebe5b]"
@@ -118,7 +118,7 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-none bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-10">
+          <div className="rounded-none bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8">
             <h2 className="font-display text-4xl text-ink">Send us a Message</h2>
 
             <form className="mt-8 space-y-5">
@@ -157,7 +157,7 @@ export default function Contact() {
       </section>
 
       {/* Map link */}
-      <section className="surface-cream pb-16">
+      <section className="surface-cream pb-10 md:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <a
             href={site.mapsUrl}

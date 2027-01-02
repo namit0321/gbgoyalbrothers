@@ -13,7 +13,7 @@ export interface EditPick {
 // Editorial block: one large pick beside two smaller ones
 export default function TheEdit({ picks }: { picks: EditPick[] }) {
   return (
-    <section className="bg-paper py-16 md:py-24">
+    <section className="bg-paper py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div data-reveal>
           <p className="eyebrow text-clay">Our picks</p>
@@ -22,7 +22,7 @@ export default function TheEdit({ picks }: { picks: EditPick[] }) {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 md:grid-rows-2 md:gap-6">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 md:grid-rows-2 md:gap-6">
           {picks.map((pick, i) => {
             const big = i === 0;
             return (
@@ -34,7 +34,7 @@ export default function TheEdit({ picks }: { picks: EditPick[] }) {
                 className={cn(
                   "group relative flex overflow-hidden",
                   pick.tone === "sand" ? "bg-sand" : "bg-tile",
-                  big ? "min-h-[420px] md:row-span-2 md:min-h-[640px]" : "min-h-[260px] md:min-h-0"
+                  big ? "min-h-[380px] md:row-span-2 md:min-h-[560px]" : "min-h-[260px] md:min-h-0"
                 )}
               >
                 <img
