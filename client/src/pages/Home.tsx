@@ -3,10 +3,13 @@ import { ArrowRight, BadgeCheck, Boxes, Tag, Truck } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
 import HeroSlider, { type Slide } from "../components/store/HeroSlider";
 import ProductRail from "../components/store/ProductRail";
+import BrandTicker from "../components/store/BrandTicker";
+import TheEdit, { type EditPick } from "../components/store/TheEdit";
+import NumbersBand from "../components/store/NumbersBand";
 import { products } from "@/data/products";
 import type { Product } from "@/types/product";
-import { brandNames } from "@/lib/site";
-import { thumbOf } from "@/lib/catalog";
+import { brandNames, site } from "@/lib/site";
+import { categoryList, thumbOf } from "@/lib/catalog";
 import { categoryPath } from "@/lib/seo";
 
 const byId = (id: number) => products.find((product) => product.id === id);
@@ -54,6 +57,38 @@ const slides: Slide[] = [
   },
 ];
 
+const picks: EditPick[] = [
+  {
+    eyebrow: "Kolorr thermosteel",
+    title: "Hot or cold, all day",
+    image: thumbOf(byId(2023)?.image ?? kolorr[0].image),
+    href: categoryPath("Steel Bottles & Flasks"),
+    tone: "tile",
+  },
+  {
+    eyebrow: "Lunch boxes",
+    title: "Packed for the day",
+    image: thumbOf(byId(2008)?.image ?? firstImage("Lunch Boxes")),
+    href: categoryPath("Lunch Boxes"),
+    tone: "sand",
+  },
+  {
+    eyebrow: "Fridge bottles",
+    title: "Chilled, in colour",
+    image: thumbOf(firstImage("Fridge Bottles")),
+    href: categoryPath("Fridge Bottles"),
+    tone: "tile",
+  },
+];
+
+// Figures worked out from the catalogue, so they stay true as it changes
+const figures = [
+  { value: `${Math.floor(products.length / 100) * 100}+`, label: "Products" },
+  { value: `${categoryList.length}`, label: "Categories" },
+  { value: `${brandNames.length}+`, label: "Brands" },
+  { value: `${site.established}`, label: "Since" },
+];
+
 const tiles = [
   "Dustbins",
   "Lunch Boxes",
@@ -79,6 +114,7 @@ export default function Home() {
         Goyal Brothers: Household, Storage, Kitchen &amp; Utility Products
       </h1>
       <HeroSlider slides={slides} />
+      <BrandTicker />
 
       {/* Shop by category */}
       <section className="bg-paper pt-20 md:pt-28">
@@ -136,6 +172,8 @@ export default function Home() {
         products={pick(dustbins, 10)}
       />
 
+      <TheEdit picks={picks} />
+
       {/* Two banners */}
       <section className="bg-paper pb-4">
         <div data-reveal className="mx-auto grid max-w-7xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:gap-6">
@@ -192,6 +230,8 @@ export default function Home() {
         href={categoryPath("Storage Containers")}
         products={pick(storage, 10)}
       />
+
+      <NumbersBand figures={figures} />
 
       {/* Shop by brand */}
       <section className="bg-paper py-16 md:py-24">
