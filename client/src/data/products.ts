@@ -8199,20 +8199,40 @@ export const products: Product[] = [
 // CABINETS, DRAWERS & RACKS
 // =========================
 
-{
-  id: 814,
-  name: "Vintage Cabinet",
-  brand: "Aristo",
-  category: "Drawers & Racks",
-  image: "/images/products/aristo-vintage-cabinet.webp",
-  description: "Modern storage cabinet offering durable and spacious organization for everyday use.",
-  featured: false,
-},
-
 // =========================
 // ARISTO - PART 2
 // KITCHENWARE
 // =========================
+
+{
+  id: 816,
+  name: "Everest Drawers",
+  brand: "Aristo",
+  category: "Drawers & Racks",
+  image: "/images/products/aristo-everest-drawers.webp",
+  description: "Premium multi-tier drawer storage solution with durable plastic construction.",
+  featured: false,
+},
+
+{
+  id: 818,
+  name: "Stanza Drawers",
+  brand: "Aristo",
+  category: "Drawers & Racks",
+  image: "/images/products/aristo-stanza-drawers.webp",
+  description: "Stylish plastic drawer cabinet suitable for homes and offices.",
+  featured: false,
+},
+
+{
+  id: 819,
+  name: "Zodiac Drawers",
+  brand: "Aristo",
+  category: "Drawers & Racks",
+  image: "/images/products/aristo-zodiac-drawers.webp",
+  description: "Heavy-duty drawer storage unit designed for organized living spaces.",
+  featured: true,
+},
 
 {
   id: 831,
@@ -8345,16 +8365,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 844,
-  name: "Italy Storage Container",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/italy-storage-container.webp",
-  description: "Modern airtight container with a sleek Italian-inspired design.",
-  featured: false,
-},
-
-{
   id: 845,
   name: "Super Storage Container",
   brand: "Aristo",
@@ -8365,16 +8375,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 846,
-  name: "Kitty Storage Container",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/kitty-storage-container.webp",
-  description: "Compact kitchen storage container for daily food essentials.",
-  featured: false,
-},
-
-{
   id: 848,
   name: "Bread Box",
   brand: "Aristo",
@@ -8382,36 +8382,6 @@ export const products: Product[] = [
   image: "/images/products/bread-box.webp",
   description: "Bread storage box designed to keep bread fresh and protected.",
   featured: true,
-},
-
-{
-  id: 849,
-  name: "Glory Kitchen Container",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/glory-kitchen-container.webp",
-  description: "Kitchen storage container for organized pantry essentials.",
-  featured: false,
-},
-
-{
-  id: 850,
-  name: "Anchor Kitchen Container",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/anchor-kitchen-container.webp",
-  description: "Durable kitchen container suitable for everyday storage.",
-  featured: false,
-},
-
-{
-  id: 852,
-  name: "Storewell",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/storewell.webp",
-  description: "Premium kitchen storage solution for dry food organization.",
-  featured: false,
 },
 
 {
@@ -8434,16 +8404,6 @@ export const products: Product[] = [
   featured: false,
 },
 
-{
-  id: 868,
-  name: "Victoria Serving Tray",
-  brand: "Aristo",
-  category: "Kitchenware",
-  image: "/images/products/victoria-serving-tray.webp",
-  description: "Elegant serving tray designed for everyday dining.",
-  featured: false,
-},
-
 // =========================
 // ARISTO - PART 3
 // BASKETS, STANDS & KITCHEN TOOLS
@@ -8460,52 +8420,12 @@ export const products: Product[] = [
 },
 
 {
-  id: 896,
-  name: "Polo Multipurpose Stand",
-  brand: "Aristo",
-  category: "Multi Utility Stands",
-  image: "/images/products/polo-multipurpose-stand.webp",
-  description: "Multipurpose storage stand for home and office organization.",
-  featured: true,
-},
-
-{
   id: 897,
   name: "Kwid Multipurpose Stand",
   brand: "Aristo",
   category: "Multi Utility Stands",
   image: "/images/products/kwid-multipurpose-stand.webp",
   description: "Compact utility stand with multiple storage levels.",
-  featured: false,
-},
-
-{
-  id: 899,
-  name: "Ultima Multipurpose Stand",
-  brand: "Aristo",
-  category: "Multi Utility Stands",
-  image: "/images/products/ultima-multipurpose-stand.webp",
-  description: "Heavy-duty multipurpose stand for everyday use.",
-  featured: false,
-},
-
-{
-  id: 900,
-  name: "Elantra Multipurpose Stand",
-  brand: "Aristo",
-  category: "Multi Utility Stands",
-  image: "/images/products/elantra-multipurpose-stand.webp",
-  description: "Modern storage stand for kitchens and utility areas.",
-  featured: false,
-},
-
-{
-  id: 902,
-  name: "Liberty Multipurpose Stand",
-  brand: "Aristo",
-  category: "Multi Utility Stands",
-  image: "/images/products/liberty-multipurpose-stand.webp",
-  description: "Versatile storage stand for modern homes.",
   featured: false,
 },
 
@@ -8638,46 +8558,6 @@ export const products: Product[] = [
 // =========================
 
 {
-  id: 932,
-  name: "Kolin Gun",
-  brand: "Aristo",
-  category: "Cleaning",
-  image: "/images/products/kolin-gun.webp",
-  description: "Spray gun suitable for household and commercial cleaning.",
-  featured: false,
-},
-
-{
-  id: 939,
-  name: "Cosmos Dustpan",
-  brand: "Aristo",
-  category: "Cleaning",
-  image: "/images/products/cosmos-dustpan.webp",
-  description: "Durable dustpan designed for everyday cleaning.",
-  featured: false,
-},
-
-{
-  id: 940,
-  name: "Unique Dustpan",
-  brand: "Aristo",
-  category: "Cleaning",
-  image: "/images/products/unique-dustpan.webp",
-  description: "Lightweight plastic dustpan for household use.",
-  featured: false,
-},
-
-{
-  id: 942,
-  name: "Plunger",
-  brand: "Aristo",
-  category: "Cleaning",
-  image: "/images/products/plunger.webp",
-  description: "Heavy-duty plunger for clearing blocked drains.",
-  featured: false,
-},
-
-{
   id: 950,
   name: "Mop Bucket",
   brand: "Aristo",
@@ -8696,26 +8576,6 @@ export const products: Product[] = [
 // ARISTO - PART 6
 // PLANTERS, CRATES, DRUMS & ICE BOXES
 // =========================
-
-{
-  id: 991,
-  name: "Dyna Drum",
-  brand: "Aristo",
-  category: "Drums",
-  image: "/images/products/aristo-dyna-drum.webp",
-  description: "Heavy-duty plastic storage drum designed for commercial and industrial use.",
-  featured: true,
-},
-
-{
-  id: 992,
-  name: "Storage Drum With Lid",
-  brand: "Aristo",
-  category: "Drums",
-  image: "/images/products/aristo-storage-drum-with-lid.webp",
-  description: "Plastic storage drum with secure lid for bulk storage applications.",
-  featured: true,
-},
 
 {
   id: 993,
