@@ -4,10 +4,11 @@ import MainLayout from "../layouts/MainLayout";
 import { Button } from "@/components/ui/button";
 import PageHero from "../components/common/PageHero";
 import { MessageCircle } from "lucide-react";
+import { btnInk } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
-const inputClass =
-  "h-12 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-base text-neutral-900 transition placeholder:text-neutral-500 focus:border-black focus:bg-white focus:outline-none focus:ring-4 focus:ring-neutral-200";
-const labelClass = "mb-2 block text-sm font-semibold text-neutral-700";
+const inputClass = "field";
+const labelClass = "field-label";
 
 export default function Quote() {
   const [searchParams] = useSearchParams();
@@ -82,7 +83,7 @@ ${form.message}`
       {/* Quote Form */}
       <section className="surface-cream py-8 md:py-12">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="rounded-none bg-white p-6 shadow-xl shadow-black/10 ring-1 ring-neutral-200 sm:p-8">
+          <div className="bg-paper p-6 ring-1 ring-ink/10 shadow-[0_40px_80px_-50px_rgba(60,45,30,0.35)] sm:p-10">
             <form
               className="space-y-6"
               onSubmit={(e) => {
@@ -186,17 +187,17 @@ ${form.message}`
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-4 rounded-none bg-neutral-100 p-5 ring-1 ring-neutral-200 transition hover:ring-black">
+              <label className="flex cursor-pointer items-start gap-4 bg-tile p-5 ring-1 ring-ink/10 transition hover:ring-ink">
                 <input
                   type="checkbox"
                   name="requestPhotos"
                   checked={form.requestPhotos}
                   onChange={handleChange}
-                  className="mt-1 h-5 w-5 cursor-pointer accent-brand-700"
+                  className="mt-1 h-4 w-4 cursor-pointer accent-[#141414]"
                 />
 
                 <div>
-                  <p className="font-semibold text-neutral-900">Request More Product Photos</p>
+                  <p className="font-display text-xl text-ink">Request More Product Photos</p>
 
                   <p className="mt-1 text-sm leading-6 text-neutral-500">
                     Select this option if you would like additional images of the
@@ -222,9 +223,9 @@ ${form.message}`
 
               <Button
                 type="submit"
-                className="h-13 w-full rounded-full bg-black text-lg font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800"
+                className={cn(btnInk, "h-13 w-full")}
               >
-                <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 Submit Quote Request
               </Button>
 

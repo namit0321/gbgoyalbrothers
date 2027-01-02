@@ -16,6 +16,8 @@ import { Button } from "@/components/ui/button";
 import ProductCard from "../components/products/ProductCard";
 import AddToQuoteButton from "../components/quote/AddToQuoteButton";
 import { site } from "@/lib/site";
+import { btnInk, btnLine, btnWhatsapp } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { categoryPath } from "@/lib/seo";
 
 const features = [
@@ -68,7 +70,7 @@ export default function ProductDetails() {
 
           <Button
             asChild
-            className="mt-8 h-11 rounded-none bg-black px-6 text-white hover:bg-neutral-800"
+            className={cn(btnInk, "mt-8")}
           >
             <Link to="/products">Back to Products</Link>
           </Button>
@@ -120,42 +122,42 @@ Thank you.`
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
+            className="mb-8 flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.26em] text-neutral-500"
           >
             <Link to="/" className="hover:text-black">
               Home
             </Link>
-            <ChevronRight aria-hidden="true" className="h-4 w-4" />
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
             <Link to="/products" className="hover:text-black">
               Products
             </Link>
-            <ChevronRight aria-hidden="true" className="h-4 w-4" />
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
             <Link
               to={categoryPath(product.category)}
               className="hover:text-black"
             >
               {product.category}
             </Link>
-            <ChevronRight aria-hidden="true" className="h-4 w-4" />
-            <span className="font-medium text-neutral-800">{product.name}</span>
+            <ChevronRight aria-hidden="true" className="h-3 w-3" />
+            <span className="text-ink">{product.name}</span>
           </nav>
 
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             {/* Product Image */}
             <div className="lg:sticky lg:top-28 lg:self-start">
               <button
                 type="button"
                 onClick={() => setShowImage(true)}
                 aria-label={`Enlarge image of ${product.name}`}
-                className="group relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-none bg-[#f1f0ec] p-8 cursor-zoom-in"
+                className="group relative flex aspect-[4/5] w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-t-[999px] bg-tile p-10 sm:aspect-square sm:p-16"
               >
                 <img
                   src={product.image}
                   alt={product.name}
                   fetchPriority="high"
-                  className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
+                  className="max-h-full w-auto max-w-full object-contain mix-blend-multiply transition duration-[1200ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105"
                 />
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-black shadow ring-1 ring-neutral-200 backdrop-blur">
+                <span className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 bg-paper/90 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.24em] text-ink backdrop-blur">
                   <Expand aria-hidden="true" className="h-3.5 w-3.5" />
                   Tap to enlarge
                 </span>
@@ -165,34 +167,34 @@ Thank you.`
             {/* Product Details */}
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-black ring-1 ring-neutral-200">
+                <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-clay">
                   {product.brand}
                 </span>
                 <Link
                   to={categoryPath(product.category)}
-                  className="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-500 transition hover:bg-neutral-100"
+                  className="link-draw text-[10px] font-medium uppercase tracking-[0.28em] text-neutral-500 before:mr-2 before:text-neutral-300 before:content-['/'] hover:text-ink"
                 >
                   {product.category}
                 </Link>
               </div>
 
-              <h1 className="font-display mt-4 text-4xl leading-[1.02] text-balance text-ink sm:text-5xl lg:text-6xl">
+              <h1 className="font-display mt-5 text-[44px] leading-[0.95] text-balance text-ink sm:text-[60px] lg:text-[76px]">
                 {product.name}
               </h1>
 
-              <p className="mt-5 text-lg leading-8 text-neutral-500">
+              <p className="mt-6 text-lg leading-8 text-neutral-600">
                 {product.description}
               </p>
 
               {/* Actions */}
-              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              <div className="mt-10 grid gap-3 sm:grid-cols-2">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-black text-base font-semibold text-white shadow-lg shadow-black/10 hover:bg-neutral-800 sm:col-span-2"
+                  className={cn(btnInk, "group sm:col-span-2")}
                 >
                   <Link to={quoteLink}>
                     Request Quote
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </Button>
 
@@ -205,7 +207,7 @@ Thank you.`
 
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-[#25D366] text-base font-semibold text-white hover:bg-[#1ebe5b]"
+                  className={btnWhatsapp}
                 >
                   <a
                     href={`https://wa.me/${site.whatsappNumber}?text=${whatsappMessage}`}
@@ -220,7 +222,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800"
+                  className={btnLine}
                 >
                   <a href={site.phoneHref}>
                     <Phone aria-hidden="true" className="h-4 w-4" />
@@ -231,7 +233,7 @@ Thank you.`
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-neutral-300 text-base font-semibold text-neutral-800 sm:col-span-2"
+                  className={cn(btnLine, "sm:col-span-2")}
                 >
                   <a href={`mailto:${site.email}?subject=${emailSubject}&body=${emailBody}`}>
                     <Mail aria-hidden="true" className="h-4 w-4" />
@@ -241,14 +243,14 @@ Thank you.`
               </div>
 
               {/* Features */}
-              <div className="mt-8 rounded-none border border-neutral-200 p-6">
-                <h2 className="text-lg font-semibold text-neutral-900">Product Features</h2>
+              <div className="mt-12 border-t border-ink/10 pt-8">
+                <h2 className="font-display text-[32px] leading-none text-ink">Product Features</h2>
 
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-x-6 sm:grid-cols-2">
                   {features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3 text-neutral-700">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-black ring-1 ring-neutral-200">
-                        <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                    <li key={feature} className="flex items-center gap-3 border-b border-ink/[0.07] py-3 text-neutral-700">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-clay/40 text-clay">
+                        <Check aria-hidden="true" className="h-3 w-3" strokeWidth={2} />
                       </span>
                       {feature}
                     </li>
@@ -256,14 +258,14 @@ Thank you.`
                 </ul>
               </div>
 
-              <div className="mt-5 rounded-none border border-neutral-200 p-6">
-                <h2 className="text-lg font-semibold text-neutral-900">Ideal For</h2>
+              <div className="mt-10">
+                <h2 className="font-display text-[32px] leading-none text-ink">Ideal For</h2>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {idealFor.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full bg-neutral-100 px-4 py-1.5 text-sm font-medium text-neutral-700"
+                      className="border border-ink/15 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-ink"
                     >
                       {item}
                     </span>
@@ -271,10 +273,10 @@ Thank you.`
                 </div>
               </div>
 
-              <div className="surface-dark mt-5 rounded-none p-6 text-black">
-                <h2 className="text-xl font-bold">Need Bulk Orders?</h2>
+              <div className="grain mt-10 bg-ink p-8 text-paper">
+                <h2 className="font-display text-[36px] leading-none">Need Bulk Orders?</h2>
 
-                <p className="mt-2 leading-7 text-neutral-500">
+                <p className="mt-3 leading-7 text-neutral-400">
                   Contact Goyal Brothers for wholesale pricing, dealership
                   enquiries and bulk purchase requirements.
                 </p>
@@ -286,22 +288,22 @@ Thank you.`
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (
-        <section className="surface-cream py-10 md:py-14">
+        <section className="border-t border-ink/10 bg-paper py-14 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-4xl text-ink sm:text-5xl">
+              <h2 className="font-display text-[44px] leading-[0.92] text-ink sm:text-[72px]">
                 More in {product.category}
               </h2>
               <Link
                 to={categoryPath(product.category)}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:text-black"
+                className="link-draw group inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-ink"
               >
                 View all
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
               {relatedProducts.map((item) => (
                 <ProductCard key={item.id} product={item} />
               ))}

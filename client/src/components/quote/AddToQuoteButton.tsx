@@ -40,7 +40,7 @@ export default function AddToQuoteButton({ productId, productName, variant, clas
           "h-10 w-full bg-paper/90 text-[10px] tracking-[0.24em] text-ink backdrop-blur hover:bg-ink hover:text-paper",
         variant === "inline" && "text-[10px] tracking-[0.2em] text-ink underline decoration-clay/50 underline-offset-4",
         variant === "page" &&
-          "h-12 w-full rounded-full border border-ink bg-paper text-[11px] tracking-[0.22em] text-ink hover:bg-ink hover:text-paper",
+          "h-12 w-full rounded-none border border-ink bg-transparent text-[11px] tracking-[0.26em] text-ink hover:bg-ink hover:text-paper",
         className
       )}
     >

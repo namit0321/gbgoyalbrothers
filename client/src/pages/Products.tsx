@@ -152,11 +152,11 @@ export default function Products() {
   return (
     <MainLayout>
       {/* Header */}
-      <section className="border-b border-ink/10 bg-paper">
+      <section className="border-b border-ink/10 bg-tile">
         <div className="mx-auto max-w-7xl px-4 pb-7 pt-6 sm:px-6 md:pb-9 md:pt-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-sm text-neutral-500"
+            className="flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.28em] text-neutral-500"
           >
             <Link to="/" className="hover:text-black">
               Home
@@ -177,16 +177,16 @@ export default function Products() {
 
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <h1 className="font-display text-5xl leading-[0.95] text-ink sm:text-6xl lg:text-7xl">
+              <h1 className="font-display text-[52px] leading-[0.92] text-ink text-balance sm:text-[76px] lg:text-[112px]">
                 {pageTitle}
               </h1>
-              <p className="mt-4 text-base leading-7 text-neutral-500 sm:text-lg">
+              <p className="mt-5 text-base leading-7 text-neutral-600 sm:text-lg">
                 {pageDescription}
               </p>
             </div>
 
-            <p className="text-sm text-neutral-500">
-              <span className="font-semibold text-black">{totalProducts}</span>{" "}
+            <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-neutral-500">
+              <span className="font-display mr-1 align-[-0.35em] text-[40px] normal-case tracking-normal text-ink">{totalProducts}</span>{" "}
               {totalProducts === 1 ? "product" : "products"}
             </p>
           </div>
@@ -213,12 +213,12 @@ export default function Products() {
                 <button
                   type="button"
                   onClick={() => setFiltersOpen(true)}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-none border border-neutral-300 px-5 text-sm font-semibold text-neutral-900 transition hover:border-black sm:flex-none lg:hidden"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-none border border-ink/25 px-5 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition hover:border-ink sm:flex-none lg:hidden"
                 >
                   <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
                   Filters
                   {activeCount > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1.5 text-[11px] text-white">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[10px] tracking-normal text-paper">
                       {activeCount}
                     </span>
                   )}
@@ -229,7 +229,7 @@ export default function Products() {
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as Sort)}
-                    className="h-12 w-full appearance-none rounded-full border border-neutral-300 bg-white pl-5 pr-10 text-sm font-semibold text-neutral-900 transition hover:border-black focus:border-black focus:outline-none focus:ring-4 focus:ring-neutral-200 sm:w-auto"
+                    className="h-12 w-full appearance-none rounded-none border border-ink/25 bg-transparent pl-5 pr-10 text-[11px] font-medium uppercase tracking-[0.22em] text-ink transition hover:border-ink focus:border-ink focus:outline-none sm:w-auto"
                   >
                     {sortOptions.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -259,7 +259,7 @@ export default function Products() {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="shrink-0 px-2 text-sm font-semibold text-neutral-500 underline underline-offset-4 hover:text-black"
+                    className="link-draw shrink-0 px-2 text-[10px] font-medium uppercase tracking-[0.24em] text-neutral-600 hover:text-ink"
                   >
                     Clear all
                   </button>
@@ -273,19 +273,19 @@ export default function Products() {
 
               {visible < totalProducts && (
                 <div className="mx-auto mt-10 flex max-w-xs flex-col items-center gap-4 text-center">
-                  <p className="text-sm text-neutral-500">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.26em] text-neutral-500">
                     Showing {Math.min(visible, totalProducts)} of {totalProducts} products
                   </p>
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-100">
+                  <div className="h-px w-full overflow-hidden bg-ink/10">
                     <div
-                      className="h-full rounded-full bg-black transition-[width]"
+                      className="h-full bg-ink transition-[width] duration-500"
                       style={{ width: `${(Math.min(visible, totalProducts) / totalProducts) * 100}%` }}
                     />
                   </div>
                   <button
                     type="button"
                     onClick={showMore}
-                    className="h-12 rounded-none bg-black px-8 text-sm font-semibold text-white transition hover:bg-neutral-800"
+                    className="h-12 rounded-none border border-ink px-10 text-[11px] font-medium uppercase tracking-[0.26em] text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
                   >
                     Load more
                   </button>
@@ -305,8 +305,8 @@ export default function Products() {
           />
 
           <div className="absolute inset-y-0 left-0 flex h-dvh w-[88%] max-w-sm flex-col bg-paper shadow-2xl [animation:slideInLeft_250ms_ease-out]">
-            <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
-              <h2 className="text-lg font-semibold">Filters</h2>
+            <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
+              <h2 className="font-display text-3xl">Filters</h2>
               <button
                 type="button"
                 aria-label="Close filters"
@@ -319,18 +319,18 @@ export default function Products() {
 
             <div className="flex-1 overflow-y-auto px-3 py-6">{filterPanel}</div>
 
-            <div className="flex gap-3 border-t border-neutral-200 p-4">
+            <div className="flex gap-3 border-t border-ink/10 p-4">
               <button
                 type="button"
                 onClick={resetFilters}
-                className="h-12 flex-1 rounded-full border border-neutral-300 text-sm font-semibold text-neutral-900"
+                className="h-12 flex-1 rounded-none border border-ink/25 text-[11px] font-medium uppercase tracking-[0.2em] text-ink"
               >
                 Clear all
               </button>
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="h-12 flex-[2] rounded-full bg-black text-sm font-semibold text-white"
+                className="h-12 flex-[2] rounded-none bg-ink text-[11px] font-medium uppercase tracking-[0.2em] text-paper"
               >
                 Show {totalProducts} products
               </button>
@@ -344,13 +344,13 @@ export default function Products() {
 
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neutral-100 py-1.5 pl-3 pr-1.5 text-sm font-medium text-neutral-900">
+    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-ink/15 bg-paper py-1.5 pl-3 pr-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ink">
       {label}
       <button
         type="button"
         aria-label={`Remove ${label}`}
         onClick={onRemove}
-        className="rounded-full p-0.5 text-neutral-500 transition hover:bg-neutral-100 hover:text-black"
+        className="rounded-full p-0.5 text-neutral-500 transition hover:text-ink"
       >
         <X aria-hidden="true" className="h-3.5 w-3.5" />
       </button>

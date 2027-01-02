@@ -10,17 +10,17 @@ interface ProductGridProps {
 export default function ProductGrid({ products, onReset }: ProductGridProps) {
   if (products.length === 0) {
     return (
-      <div className="rounded-none border border-dashed border-ink/15 bg-paper px-6 py-20 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-none bg-neutral-100 text-neutral-500">
-          <SearchX aria-hidden="true" className="h-7 w-7" />
+      <div className="rounded-none border border-ink/10 bg-tile px-6 py-20 text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-ink/15 text-clay">
+          <SearchX aria-hidden="true" className="h-6 w-6" strokeWidth={1.4} />
         </span>
-        <h3 className="mt-5 text-2xl font-semibold text-neutral-900">No Products Found</h3>
-        <p className="mt-2 text-neutral-500">Try another search or category.</p>
+        <h3 className="font-display mt-6 text-[40px] leading-none text-ink">No Products Found</h3>
+        <p className="mt-3 text-neutral-600">Try another search or category.</p>
         {onReset && (
           <button
             type="button"
             onClick={onReset}
-            className="mt-6 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-800"
+            className="mt-8 h-12 rounded-none bg-ink px-9 text-[11px] font-medium uppercase tracking-[0.26em] text-paper transition-colors hover:bg-black"
           >
             Clear all filters
           </button>

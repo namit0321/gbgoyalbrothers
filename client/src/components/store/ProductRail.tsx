@@ -20,12 +20,12 @@ export default function ProductRail({ title, subtitle, href, products }: Product
   };
 
   return (
-    <section className="bg-paper py-12 md:py-16">
+    <section className="bg-paper py-14 md:py-24">
       <div data-reveal className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex items-end justify-between gap-4">
           <div>
             {subtitle && <p className="eyebrow text-clay">{subtitle}</p>}
-            <h2 className="font-display mt-3 text-[40px] leading-none text-ink sm:text-[52px]">{title}</h2>
+            <h2 className="font-display mt-4 text-[52px] leading-[0.9] text-ink sm:text-[80px] lg:text-[104px]">{title}</h2>
           </div>
 
           <div className="flex items-center gap-2">
@@ -57,7 +57,7 @@ export default function ProductRail({ title, subtitle, href, products }: Product
 
         <div
           ref={track}
-          className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:gap-6 sm:px-8"
+          className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 sm:-mx-8 sm:gap-6 sm:px-8"
         >
           {products.map((product) => (
             <div key={product.id} className="w-[62%] shrink-0 snap-start sm:w-[34%] lg:w-[23%]">

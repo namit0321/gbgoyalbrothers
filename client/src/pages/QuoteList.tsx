@@ -2,6 +2,8 @@ import { useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import MainLayout from "../layouts/MainLayout";
+import { btnInk, btnWhatsapp } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import PageHero from "../components/common/PageHero";
 import { thumbOf } from "@/lib/catalog";
 import {
@@ -12,9 +14,8 @@ import {
   type QuoteContact,
 } from "@/lib/quoteList";
 
-const inputClass =
-  "h-12 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-base text-neutral-900 transition placeholder:text-neutral-500 focus:border-black focus:bg-white focus:outline-none focus:ring-4 focus:ring-neutral-200";
-const labelClass = "mb-2 block text-sm font-semibold text-neutral-700";
+const inputClass = "field";
+const labelClass = "field-label";
 
 const fields: { name: keyof QuoteContact; label: string; type: string; placeholder: string; required?: boolean; autoComplete: string }[] = [
   { name: "company", label: "Company Name", type: "text", placeholder: "ABC Pvt Ltd", autoComplete: "organization" },
@@ -50,14 +51,14 @@ export default function QuoteList() {
       <section className="surface-cream py-8 md:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {lines.length === 0 ? (
-            <div className="mx-auto max-w-lg bg-white p-8 text-center ring-1 ring-neutral-200 sm:p-10">
+            <div className="mx-auto max-w-lg bg-paper p-8 text-center ring-1 ring-ink/10 sm:p-12">
               <p className="font-display text-3xl text-ink">Your quote list is empty</p>
               <p className="mt-3 text-neutral-500">
                 Press "Add to quote" on any product, and it will wait here until you send your list.
               </p>
               <Link
                 to="/products"
-                className="group mt-7 inline-flex h-12 items-center gap-3 bg-ink px-8 text-[11px] font-medium uppercase tracking-[0.24em] text-paper"
+                className={cn(btnInk, "group mt-7")}
               >
                 Browse products
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -66,8 +67,8 @@ export default function QuoteList() {
           ) : (
             <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
               {/* Items */}
-              <div className="bg-white ring-1 ring-neutral-200">
-                <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4 sm:px-6">
+              <div className="bg-paper ring-1 ring-ink/10">
+                <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4 sm:px-6">
                   <p className="text-sm text-neutral-600">
                     {lines.length} {lines.length === 1 ? "product" : "products"}, {totalQty} pieces in all
                   </p>
@@ -80,7 +81,7 @@ export default function QuoteList() {
                   </button>
                 </div>
 
-                <ul className="divide-y divide-neutral-200">
+                <ul className="divide-y divide-ink/10">
                   {lines.map(({ product, qty }) => (
                     <li key={product.id} className="flex items-center gap-4 px-5 py-4 sm:px-6">
                       <Link to={`/products/${product.id}`} className="shrink-0 bg-tile">
@@ -102,7 +103,7 @@ export default function QuoteList() {
                         <p className="mt-0.5 truncate text-xs text-neutral-500">{product.category}</p>
                       </div>
 
-                      <div className="flex items-center border border-neutral-300">
+                      <div className="flex items-center border border-ink/20">
                         <button
                           type="button"
                           aria-label={`Fewer ${product.name}`}
@@ -119,7 +120,7 @@ export default function QuoteList() {
                           value={qty}
                           aria-label={`Quantity of ${product.name}`}
                           onChange={(e) => quoteList.setQty(product.id, Number(e.target.value))}
-                          className="h-10 w-14 border-x border-neutral-300 bg-transparent text-center text-sm tabular-nums text-ink focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                          className="h-10 w-14 border-x border-ink/20 bg-transparent text-center text-sm tabular-nums text-ink focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
                         />
                         <button
                           type="button"
@@ -143,7 +144,7 @@ export default function QuoteList() {
                   ))}
                 </ul>
 
-                <div className="border-t border-neutral-200 px-5 py-4 sm:px-6">
+                <div className="border-t border-ink/10 px-5 py-4 sm:px-6">
                   <Link to="/products" className="link-draw text-[11px] font-medium uppercase tracking-[0.22em] text-ink">
                     Add more products
                   </Link>
@@ -152,7 +153,7 @@ export default function QuoteList() {
 
               {/* Contact details and send */}
               <form
-                className="bg-white p-6 ring-1 ring-neutral-200 sm:p-8 lg:sticky lg:top-28"
+                className="bg-paper p-6 ring-1 ring-ink/10 sm:p-8 lg:sticky lg:top-28"
                 onSubmit={(e) => {
                   e.preventDefault();
                   send();
@@ -197,7 +198,7 @@ export default function QuoteList() {
 
                 <button
                   type="submit"
-                  className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-base font-semibold text-white transition hover:bg-[#1ebe5b]"
+                  className={cn(btnWhatsapp, "mt-8 w-full")}
                 >
                   <MessageCircle aria-hidden="true" className="h-4 w-4" />
                   Send quote list on WhatsApp
@@ -207,7 +208,7 @@ export default function QuoteList() {
                 </p>
 
                 {sent && (
-                  <div role="status" className="mt-5 border-t border-neutral-200 pt-5 text-center">
+                  <div role="status" className="mt-5 border-t border-ink/10 pt-5 text-center">
                     <p className="text-sm text-neutral-600">Sent your list on WhatsApp?</p>
                     <button
                       type="button"

@@ -4,7 +4,9 @@ import MainLayout from "../layouts/MainLayout";
 import PageHero from "../components/common/PageHero";
 import SectionHeading from "../components/common/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { brandNames as brands, tileTints } from "@/lib/site";
+import { brandNames as brands } from "@/lib/site";
+import { btnInk } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 
 const highlights = [
@@ -49,7 +51,7 @@ export default function About() {
                 title="About Goyal Brothers"
               />
 
-              <p className="mt-6 text-lg leading-8 text-neutral-500">
+              <p className="mt-6 text-lg leading-8 text-neutral-600">
                 Goyal Brothers is a Delhi-based distributor and wholesale
                 supplier of premium household, kitchenware, storage and
                 commercial plastic products. Since 2011, we have been supplying
@@ -57,47 +59,49 @@ export default function About() {
                 schools, hotels, hospitals, offices and businesses across Delhi NCR.
               </p>
 
-              <dl className="mt-8 grid grid-cols-2 gap-4">
+              <dl className="mt-10 grid grid-cols-2 border-l border-t border-ink/10">
                 {highlights.map((item, index) => (
                   <div
                     key={item.label}
-                    className={`rounded-none ${tileTints[index % tileTints.length]} p-6`}
+                    data-reveal
+                    style={{ ["--reveal-delay" as string]: `${index * 90}ms` }}
+                    className="flex flex-col border-b border-r border-ink/10 p-6 sm:p-8"
                   >
-                    <dd className="font-display text-4xl text-ink sm:text-5xl">
+                    <dd className="font-display order-1 text-[44px] leading-none text-ink sm:text-[60px]">
                       {item.value}
                     </dd>
-                    <dt className="mt-1 text-sm font-medium text-neutral-500">{item.label}</dt>
+                    <dt className="order-2 mt-3 text-[10px] font-medium uppercase tracking-[0.24em] text-clay">{item.label}</dt>
                   </div>
                 ))}
               </dl>
 
               <Button
                 asChild
-                className="mt-8 h-12 rounded-none bg-black px-7 text-base font-semibold text-white hover:bg-neutral-800"
+                className={cn(btnInk, "group mt-10")}
               >
                 <Link to="/products">
                   Explore Products
-                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Button>
             </div>
 
-            <div className="surface-cream rounded-none p-6 ring-1 ring-neutral-200 sm:p-8 lg:self-start">
-              <h2 className="text-xl font-semibold text-neutral-900">Company Information</h2>
+            <div className="bg-tile p-6 ring-1 ring-ink/10 sm:p-10 lg:self-start">
+              <h2 className="font-display text-[36px] leading-none text-ink">Company Information</h2>
 
-              <dl className="mt-6 divide-y divide-neutral-200">
+              <dl className="mt-8 divide-y divide-ink/10">
                 {companyInfo.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div key={item.label} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-black shadow-sm">
-                        <Icon aria-hidden="true" className="h-5 w-5" />
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 text-clay">
+                        <Icon aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
                       </span>
                       <div>
-                        <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-500">
+                        <dt className="text-[10px] font-medium uppercase tracking-[0.24em] text-neutral-500">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 font-medium leading-7 text-neutral-900">
+                        <dd className="mt-1 leading-7 text-ink">
                           {item.value.map((line) => (
                             <span key={line} className="block">
                               {line}
@@ -119,13 +123,13 @@ export default function About() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading tone="dark" eyebrow="OUR BRANDS" title="Brands We Deal In" />
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 border-l border-t border-ink/10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {brands.map((brand) => (
               <div
                 key={brand}
-                className="line-border flex h-20 items-center justify-center bg-white px-4 text-center transition duration-500 hover:-translate-y-1 hover:bg-ink hover:text-paper"
+                className="flex h-28 items-center justify-center border-b border-r border-ink/10 px-4 text-center transition-colors duration-500 hover:bg-ink hover:text-paper"
               >
-                <h3 className="font-display text-2xl">{brand}</h3>
+                <h3 className="font-display text-[26px]">{brand}</h3>
               </div>
             ))}
           </div>

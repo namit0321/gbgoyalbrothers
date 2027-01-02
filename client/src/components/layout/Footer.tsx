@@ -20,7 +20,7 @@ export default function Footer() {
 
   return (
     <footer className="grain bg-ink text-neutral-400">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 md:pt-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
@@ -47,7 +47,7 @@ export default function Footer() {
           {/* Pages */}
           <div>
             <h3 className={headingClass}>Company</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-5 space-y-3 text-sm">
               {navLinks.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className={linkClass}>
@@ -66,7 +66,7 @@ export default function Footer() {
           {/* Categories */}
           <div>
             <h3 className={headingClass}>Shop</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-5 space-y-3 text-sm">
               {footerCategories.map((category) => (
                 <li key={category}>
                   <Link to={categoryPath(category)} className={linkClass}>
@@ -80,7 +80,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className={headingClass}>Get in touch</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-5 space-y-3 text-sm">
               <li>
                 <a href={site.phoneHref} className={linkClass}>
                   {site.phoneDisplay}
@@ -110,7 +110,15 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
+        {/* Oversized wordmark, in the way a lookbook signs off */}
+        <p
+          aria-hidden="true"
+          className="font-display mt-14 select-none whitespace-nowrap text-center text-[15vw] leading-[0.8] text-paper/90 md:mt-20 lg:text-[188px]"
+        >
+          Goyal <em>Brothers</em>
+        </p>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© {year} Goyal Brothers. All Rights Reserved. GSTIN: {site.gstin}</p>
           <p>
             Website Designed &amp; Developed by{" "}
