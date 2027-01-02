@@ -2200,17 +2200,6 @@ export const products: Product[] = [
 },
 
 {
-  id: 264,
-  name: "Storage Drum",
-  brand: "Excel",
-  category: "Drums",
-  image: "/images/products/storage-drum.webp",
-  description:
-    "Heavy-duty plastic storage drum suitable for bulk storage and industrial applications.",
-  featured: true,
-},
-
-{
   id: 265,
   name: "Pedal Bin",
   brand: "Excel",
